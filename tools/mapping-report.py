@@ -13,6 +13,7 @@ that can be pasted into ``docs/03-MIXINS.md`` and checked against the sources in
 
 from __future__ import annotations
 
+import re
 import sys
 from collections import defaultdict
 
@@ -42,52 +43,103 @@ DETAIL_CLASSES = {
 MAX_DUMP = 90
 
 
+CLASS_RE = re.compile(r"^class_\d+$")
+MEMBER_RE = re.compile(r"^(method|field)_\d+$")
+DESC_RE = re.compile(r"^[\[(].*[\])]$")
+INTER_RE = re.compile(r"^(class|method|field)_\d+$")
+IDENT_RE = re.compile(r"^[A-Za-z_$][\w$]*$")
+
+
+def first_matching(fields, pattern):
+    for value in fields:
+        if pattern.match(value):
+            return value
+    return None
+
+
+def last(fields):
+    return fields[-1] if fields else ""
+
+
+def named_for_class(fields, inter: str) -> str:
+    """Class lines carry a qualified internal name: c <inter> <path>."""
+    for value in reversed(fields):
+        if value and value != inter and ("/" in value or "." in value):
+            return value
+    tail = [v for v in fields if v and v != inter]
+    return tail[-1] if tail else "### NO NAME"
+
+
+def named_for_member(fields, inter: str) -> str:
+    """Member lines are <owner> <inter> <desc> <named> [ <argIndex> <argName> ]*.
+
+    Walk back over complete argument pairs first, then take the last column that
+    is a plain identifier and is not itself an intermediary token.
+    """
+    tail = list(fields)
+    while len(tail) >= 2 and tail[-2].isdigit() and IDENT_RE.match(tail[-1]):
+        del tail[-2:]
+    for value in reversed(tail):
+        if not value or value == inter:
+            continue
+        if INTER_RE.match(value):
+            continue
+        if IDENT_RE.match(value):
+            return value
+    tail = [v for v in tail if v and v != inter and not INTER_RE.match(v)]
+    return tail[-1] if tail else "### NO NAME"
+
+
 def parse(path: str):
-    """Return (format, classes, members). members maps (owner, name) -> info."""
+    """Return (format, classes, members). members maps (owner, name) -> info.
+
+    The columns are located by pattern rather than by fixed index: yarn's tiny
+    output has shipped with an official/intermediary/named header, which shifts
+    every column, and an index-based reader silently resolves nothing.
+    """
     classes: dict[str, str] = {}
     members: dict[tuple[str, str], tuple[str, str, str]] = {}
     fmt = None
     header = ""
+    current = None
     with open(path, encoding="utf-8", errors="replace") as handle:
         for raw in handle:
             line = raw.rstrip("\n")
             if not line or line.startswith("#"):
                 continue
             fields = line.split("\t")
-            if fields[0] == "v1":
-                fmt = "v1"
-                header = line
+            head = fields[0]
+            if head == "v1":
+                fmt, header = "v1", line
                 continue
-            if fields[0] == "tiny" and len(fields) > 1 and fields[1] == "v2":
-                fmt = "v2"
-                header = line
+            if head == "tiny" and len(fields) > 1 and fields[1] == "v2":
+                fmt, header = "v2", line
                 continue
-            if fmt == "v1":
-                kind = fields[0]
-                if kind == "c" and len(fields) >= 3:
-                    classes[fields[1]] = fields[-1]
-                elif kind in ("f", "m") and len(fields) >= 5:
-                    members[(fields[1], fields[2])] = (
-                        "method" if kind == "m" else "field",
-                        fields[4],
-                        fields[3],
+            kind = head
+            if kind == "c":
+                inter = first_matching(fields, CLASS_RE)
+                if inter:
+                    classes[inter] = named_for_class(fields, inter)
+                    current = inter
+                continue
+            if kind in ("f", "m", "1", "2"):
+                inter = first_matching(fields, MEMBER_RE)
+                owner = first_matching(fields, CLASS_RE) or current
+                if inter and owner:
+                    members[(owner, inter)] = (
+                        "method" if kind in ("m", "1") else "field",
+                        named_for_member(fields, inter),
+                        first_matching(fields, DESC_RE) or "",
                     )
-            elif fmt == "v2":
-                kind = fields[0]
-                if kind == "c" and len(fields) >= 3:
-                    classes[fields[1]] = fields[-1]
-                elif kind in ("1", "2") and len(fields) >= 5:
-                    members[(fields[1], fields[2])] = (
-                        "method" if kind == "1" else "field",
-                        fields[4],
-                        fields[3],
-                    )
-            else:
-                # Unknown header: recover by looking for the intermediary column.
-                for index, value in enumerate(fields):
-                    if value.startswith("class_"):
-                        classes[value] = fields[-1]
-                        break
+                continue
+            # an indented continuation line (tiny v1 members hang off their class)
+            inter = first_matching(fields, MEMBER_RE)
+            if inter and current:
+                members[(current, inter)] = (
+                    "method" if inter.startswith("method_") else "field",
+                    named_for_member(fields, inter),
+                    first_matching(fields, DESC_RE) or "",
+                )
     return fmt or "unknown", header, classes, members
 
 
@@ -122,6 +174,15 @@ def main(argv: list[str]) -> int:
         entries.sort()
 
     out: list[str] = ["## Verified intermediary → Yarn names", ""]
+    out.append("### Raw sample (tabs shown as ⇥)")
+    out.append("```")
+    with open(source, encoding="utf-8", errors="replace") as handle:
+        for index, line in enumerate(handle):
+            if index >= 14:
+                break
+            out.append(line.rstrip("\n").replace("\t", " ⇥ ")[:150])
+    out.append("```")
+    out.append("")
     out.append(f"- Mapping format: `{fmt}`")
     out.append(f"- Header: `{header[:90] or '(none)'}`")
     out.append(f"- Classes resolved: {len(classes)} · members resolved: {len(members)}")
