@@ -587,7 +587,7 @@
   border-radius: var(--r-md);
   box-shadow: var(--shadow);
   padding: 6px;
-  animation: pop 140ms var(--t);
+  animation: pop 140ms var(--ease);
 }
 @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 .menu-item {
@@ -639,7 +639,7 @@
   border-radius: var(--r-lg);
   box-shadow: var(--shadow);
   padding: 14px;
-  animation: slidein 180ms var(--t);
+  animation: slidein 180ms var(--ease);
 }
 @keyframes slidein { from { opacity: 0; transform: translateX(10px); } }
 .panel h3 { margin: 4px 4px 12px; font-size: var(--f-md); font-weight: 650; letter-spacing: var(--ls); display: flex; align-items: center; gap: 8px; }
@@ -747,15 +747,15 @@
   font: 600 var(--f-sm)/1 var(--font);
   cursor: pointer;
   box-shadow: var(--shadow);
-  animation: pop 220ms var(--t);
+  animation: pop 220ms var(--ease);
 }
 .reopen .mk { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
 .reopen:hover { color: var(--ink); border-color: var(--accent-line); }
 .linkish { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
 
 /* cards reveal their rows; the grid reveals itself on tab change */
-.rows { animation: reveal 180ms var(--t); }
-.mod { animation: reveal 200ms var(--t) backwards; }
+.rows { animation: reveal 180ms var(--ease); }
+.mod { animation: reveal 200ms var(--ease) backwards; }
 .grid .mod:nth-child(2n) { animation-delay: 24ms; }
 .grid .mod:nth-child(3n) { animation-delay: 48ms; }
 @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
@@ -774,7 +774,7 @@
   box-shadow: var(--shadow);
   font-size: var(--f-sm);
   color: var(--ink);
-  animation: toast 240ms var(--t);
+  animation: toast 240ms var(--ease);
 }
 .toast svg { width: 15px; height: 15px; color: var(--accent); }
 @keyframes toast { from { opacity: 0; transform: translateY(12px); } }

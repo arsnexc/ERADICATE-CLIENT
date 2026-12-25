@@ -47,7 +47,10 @@ type Action =
 /** the widgets that make the client visible on first run */
 export const seedEnabled = (): Record<string, boolean> => {
   const on: Record<string, boolean> = {}
-  for (const id of ['watermark', 'module-list', 'fps', 'ping', 'tps', 'coordinates', 'clock']) {
+  for (const id of ['watermark', 'module-list', 'fps', 'ping', 'tps', 'coordinates', 'clock',
+                    // two combat modules so the default tab opens on live cards,
+                    // the way the reference menu shows its enabled set
+                    'auto-totem', 'aim-assist']) {
     if (byId.has(id)) on[id] = true
   }
   return on
