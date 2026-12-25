@@ -98,7 +98,7 @@
    glyph — never a filled white tile */
 .tab:hover { color: var(--ink-2); }
 .tab[aria-selected='true'] {
-  background: var(--card-on);
+  background: var(--card-on);  /* measured #131313 on a #0e0e0e canvas */
   color: var(--ink);
 }
 /* the reference rail carries no counters */
@@ -257,8 +257,10 @@
   margin: 0;
   color: var(--ink-4);
 }
-/* the reference shows no subtitle under the category name */
+/* the reference shows no subtitle and no count under the category name */
 .canvas-head p { display: none; }
+.canvas-head .chip { opacity: 0; transition: opacity var(--t); }
+.canvas-head:hover .chip { opacity: 1; }
 .head-tools { display: flex; align-items: center; gap: 8px; opacity: 0; transition: opacity var(--t); }
 .canvas-head:hover .head-tools, .head-tools:focus-within { opacity: 1; }
 .seg {
@@ -323,7 +325,8 @@
   position: relative;
 }
 .mod:hover { background: linear-gradient(180deg, #171717, #131313); border-color: var(--hair); }
-.mod.on { background: linear-gradient(180deg, #171717, #131313); }
+/* measured: an enabled card is only ~1 level above a disabled one */
+.mod.on { background: linear-gradient(180deg, #151515, #111111); }
 .mod.open { opacity: 1; }
 
 /* icon box 32 (glyph 20) + 10 gap => title lands 72px from the card edge, measured */

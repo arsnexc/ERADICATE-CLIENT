@@ -40,30 +40,62 @@ await page.goto(base, { waitUntil: 'load' })
 await page.waitForSelector('.app, #root', { timeout: 30000 })
 await page.waitForTimeout(700)
 
-// tokens as the browser actually resolved them — this is the numbers-only proof
-await attempt('read computed tokens', async () => {
+// tokens and element boxes as the browser actually resolved them: this is the
+// numbers-only comparison against the reference probe (tools/ref-measure.py)
+await attempt('read computed styles', async () => {
   const got = await page.evaluate(() => {
-    const read = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
+    const cs = (el, pseudo) => getComputedStyle(el, pseudo ?? null)
+    const read = (n) => cs(document.documentElement).getPropertyValue(n).trim()
     const names = ['--bg', '--bg-2', '--bg-3', '--panel', '--card', '--card-top', '--card-bot',
-      '--field', '--field-2', '--track', '--thumb', '--line', '--hair', '--ink', '--ink-2',
-      '--ink-3', '--ink-4', '--r-lg', '--rail', '--topbar', '--gap', '--gap-x', '--card-pad',
-      '--row-h', '--f-xl', '--f-lg', '--tile', '--ctl-h']
-    const out = {}
-    for (const n of names) out[n] = read(n)
-    const mod = document.querySelector('.mod')
-    const sw = document.querySelector('.sw')
-    const title = document.querySelector('.mod-title')
+      '--field', '--field-2', '--track', '--thumb', '--line', '--hair', '--card-line', '--ink',
+      '--ink-2', '--ink-3', '--ink-4', '--r-lg', '--rail', '--topbar', '--gap', '--gap-x',
+      '--card-pad', '--row-h', '--f-xl', '--f-lg', '--tile', '--ctl-h']
+    const tokens = {}
+    for (const n of names) tokens[n] = read(n)
+    const box = (sel, props, pseudo) => {
+      const el = document.querySelector(sel)
+      if (!el) return null
+      const r = el.getBoundingClientRect()
+      const c = cs(el, pseudo)
+      const out = { w: +r.width.toFixed(1), h: +r.height.toFixed(1), x: Math.round(r.x), y: Math.round(r.y) }
+      for (const p of props) out[p] = c[p]
+      return out
+    }
     return {
-      tokens: out,
-      measured: {
-        mod: mod ? { w: mod.getBoundingClientRect().width, radius: getComputedStyle(mod).borderRadius, bg: getComputedStyle(mod).backgroundImage.slice(0, 90) } : null,
-        sw: sw ? { w: sw.getBoundingClientRect().width, h: sw.getBoundingClientRect().height, bg: getComputedStyle(sw).backgroundColor } : null,
-        title: title ? { size: getComputedStyle(title).fontSize, color: getComputedStyle(title).color } : null,
+      tokens,
+      elements: {
+        brand: box('.brand-mark', ['borderRadius', 'backgroundColor']),
+        search: box('.search', ['borderRadius', 'backgroundColor', 'borderColor']),
+        folder: box('.folder-chip', ['borderRadius', 'backgroundColor']),
+        iconBtn: box('.icon-btn', ['borderRadius', 'backgroundColor', 'color']),
+        avatar: box('.avatar', ['borderRadius']),
+        tab: box(".tab[aria-selected='true']", ['borderRadius', 'backgroundColor', 'color']),
+        tabGlyph: box(".tab[aria-selected='true'] svg", []),
+        canvas: box('.canvas', ['paddingLeft', 'paddingTop']),
+        head: box('.canvas-head h1', ['fontSize', 'color']),
+        grid: box('.grid', ['columnGap', 'rowGap']),
+        mod: box('.mod', ['borderRadius', 'backgroundColor', 'borderColor', 'padding']),
+        modHead: box('.mod-head', ['minHeight']),
+        modTitle: box('.mod-title', ['fontSize', 'color', 'fontWeight']),
+        modIco: box('.mod-ico', ['width', 'color']),
+        rows: box('.rows', ['marginTop']),
+        row: box('.row', ['minHeight']),
+        rowLabel: box('.row-label', ['fontSize', 'color']),
+        sw: box('.sw', ['borderRadius', 'backgroundColor']),
+        swThumb: box('.sw', ['width', 'height', 'backgroundColor', 'transform'], '::after'),
+        slider: box('.slider', ['width']),
+        sliderTrack: box('.slider-track', ['height', 'backgroundColor']),
+        sliderKnob: box('.slider-knob', ['width', 'backgroundColor']),
+        value: box('.value', ['width', 'height', 'backgroundColor', 'color', 'borderRadius', 'textAlign']),
+        pill: box('.pill', ['width', 'height', 'backgroundColor', 'borderColor', 'borderRadius', 'color']),
+        check: box('.check', ['width', 'height', 'backgroundColor', 'borderRadius']),
       },
     }
   })
   writeFileSync('shots/tokens.json', JSON.stringify(got, null, 2))
-  log(`tokens: ${JSON.stringify(got.measured)}`)
+  for (const [k, v] of Object.entries(got.elements)) {
+    if (v) log(`${k.padEnd(11)} ${JSON.stringify(v)}`)
+  }
 })
 
 const tab = async (label) => {
