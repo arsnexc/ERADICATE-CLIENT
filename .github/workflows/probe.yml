@@ -45,16 +45,33 @@ jobs:
 
       - name: Download the tiny mappings
         run: |
-          set -euo pipefail
-          curl -fsS -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-tiny.jar"
-          mkdir -p yarn && (cd yarn && unzip -qo ../yarn.jar)
-          find yarn -name '*.tiny' | head
-          wc -l yarn/mappings/mappings.tiny 2>/dev/null || true
+          set -uo pipefail
+          echo "yarn version: [$YARN]"
+          if [ -z "$YARN" ] || [ "$YARN" = "NONE" ]; then
+            echo "::error::no yarn build published for Minecraft $MC"
+            curl -fsS "https://meta.fabricmc.net/v2/versions/game" \
+              | python3 -c 'import json,sys;d=json.load(sys.stdin);print("known game versions:", ", ".join(x["version"] for x in d[:14]))'
+            exit 1
+          fi
+          ENC=${YARN//+/%2B}
+          for url in \
+            "https://maven.fabricmc.net/net/fabricmc/yarn/${ENC}/yarn-${YARN}-tiny.jar" \
+            "https://maven.fabricmc.net/net/fabricmc/yarn/${ENC}/yarn-${YARN}.jar" \
+            "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-tiny.jar"; do
+            echo "trying $url"
+            if curl -fsSL "$url" -o yarn.jar; then echo "MAPPING_URL=$url" >> "$GITHUB_ENV"; break; fi
+          done
+          if [ ! -s yarn.jar ]; then echo "::error::could not download yarn mappings for $YARN"; exit 1; fi
+          ls -la yarn.jar
+          mkdir -p yarn && (cd yarn && unzip -qo ../yarn.jar >/dev/null)
+          find yarn -name '*.tiny' | tee tiny-paths.txt
+          cp "$(head -1 tiny-paths.txt)" mappings.tiny
+          wc -l mappings.tiny
 
       - name: Print the names the client will compile against
         run: |
           set -euo pipefail
-          M=yarn/mappings/mappings.tiny
+          M=mappings.tiny
           CLASSES="class_310 class_636 class_638 class_329 class_332 class_327 class_437 class_746 class_1657 class_1799 class_243 class_2818 class_2371 class_2350 class_2917 class_2248 class_757 class_854 class_4587 class_4530 class_9652 class_9779 class_6916 class_3560 class_3558 class_3556 class_3754 class_2893 class_634 class_8314 class_8870 class_9211 class_2596 class_2535 class_310 class_5020 class_1802 class_2252 class_1937 class_2378 class_4597 class_383 class_4183 class_2561 class_2562 class_9411 class_9207 class_9238"
           {
             echo '### Verified Yarn names (intermediary → yarn)'
@@ -74,7 +91,7 @@ jobs:
       - name: Dump the members of the classes the GUI needs
         run: |
           set -euo pipefail
-          M=yarn/mappings/mappings.tiny
+          M=mappings.tiny
           for c in class_310 class_332 class_327 class_437 class_329 class_757 class_746 class_634 class_636; do
             echo "==================== $c ===================="
             awk -v cls="$c" '
