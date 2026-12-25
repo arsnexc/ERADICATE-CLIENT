@@ -7,7 +7,7 @@ export function unitFor(s: Setting): string {
   if (/fov|field of view|angle|yaw|pitch|rotation|arc|tilt/.test(l)) return '°'
   if (/tick|delay|interval|cooldown|hold/.test(l) && (s.max ?? 0) <= 120) return 't'
   if (/range|distance|radius|depth|height|reach|pixel|size|length/.test(l) && (s.max ?? 0) >= 2) return 'm'
-  if (/hp|health|hearts/.test(l)) return '♥'
+  if (/hp|health|hearts/.test(l)) return ' HP'
   return ''
 }
 
@@ -38,7 +38,7 @@ export function clampStep(v: number, s: Setting): number {
 
 const KEYS: Record<string, string> = {
   ' ': 'SPACE', Control: 'CTRL', Shift: 'SHIFT', Alt: 'ALT', Tab: 'TAB', Escape: 'ESC', Enter: 'ENTER',
-  ArrowUp: '▲', ArrowDown: '▼', ArrowLeft: '◀', ArrowRight: '▶', Backspace: '⌫',
+  ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Backspace: '⌫',
   Button_1: 'MOUSE 1', Button_2: 'MOUSE 2', Button_3: 'MOUSE 3',
 }
 

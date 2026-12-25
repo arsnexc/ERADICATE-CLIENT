@@ -103,7 +103,7 @@ export function TopBar() {
       <button className="profile" onClick={() => setPanel('account')} title="Account">
         <span className="who top-meta">
           <b>
-            {state.theme.username} <span className="spark">✦</span>
+            {state.theme.username} <Icon name="sparkles" className="spark" />
           </b>
           <span>{humanDate()}</span>
         </span>

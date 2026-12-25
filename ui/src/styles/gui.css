@@ -234,7 +234,8 @@
 .profile .who { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
 .profile .who b { font-size: var(--f-lg); font-weight: 500; color: var(--ink); }
 .profile .who span { font-size: 11px; color: var(--ink-4); font-family: var(--mono); letter-spacing: 0; }
-.spark { color: var(--ink); font-size: 10px; }
+/* an SVG, never a typed ✦: the emoji fallback paints blue and orange */
+.spark { width: 11px; height: 11px; stroke-width: 0; fill: currentColor; color: var(--ink); vertical-align: 1px; }
 
 /* ------------------------------------------------------------- canvas */
 .canvas {
