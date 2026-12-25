@@ -86,7 +86,8 @@ export function applyTheme(t: Theme) {
   el.style.setProperty('--anim-accent', `linear-gradient(90deg, ${mix(t.accent, -0.18)}, ${t.accent}, ${mix(t.accent, -0.18)})`)
   el.style.setProperty('--r-lg', `${t.radius}px`)
   el.style.setProperty('--r-md', `${Math.max(8, t.radius - 4)}px`)
-  el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 7)}px`)
+  // the reference's dropdown corner decays over ~8px at the default card radius
+  el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 8)}px`)
   el.style.setProperty('--hud-opacity', String(t.hudOpacity))
   el.style.zoom = String(t.scale)
 }

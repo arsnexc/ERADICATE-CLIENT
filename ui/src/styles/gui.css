@@ -168,7 +168,10 @@
   align-items: center;
   gap: 10px;
   height: var(--tile);
-  padding: 0 18px;
+  /* measured 205x60 with the label held left, so a short config name keeps the
+     same footprint as the reference's */
+  min-width: 205px;
+  padding: 0 22px;
   border-radius: var(--r-lg);
   border: 1px solid var(--hair);
   background: var(--panel);
