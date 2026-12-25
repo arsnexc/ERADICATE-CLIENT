@@ -112,9 +112,43 @@ def probe(path: str, dpr: float = 2.0) -> dict:
         for start, ln in runs(white, y=y, lo=int(w * 0.15)):
             if 40 <= ln <= 110 and pill_height(start, y, white, start, ln) >= 24:
                 on.append((start, y, ln))
-    # rows clip the pill's rounded ends, so the widest run is the true width
-    out['switch_off'] = max(off, key=lambda t: t[2]) if off else None
-    out['switch_on'] = max(on, key=lambda t: t[2]) if on else None
+    # a run at an arbitrary row clips the thumb, so re-measure each candidate at the
+    # shape's own vertical centre: outer width = the whole pill, inner = the thumb
+    def at_centre(cand, pred, other):
+        x, y, ln = cand
+        mid = y
+        top = mid
+        while top > 0 and pred(px[mid, top - 1]):
+            top -= 1
+        bot = mid
+        while bot < h - 1 and pred(px[mid, bot + 1]):
+            bot += 1
+        yc = (top + bot) // 2
+        limit = int(60 * dpr)          # nothing pill-shaped is wider than ~48 css
+        left = x
+        while left > x - limit and left > 0 and (pred(px[left - 1, yc]) or other(px[left - 1, yc])):
+            left -= 1
+        right = x + ln
+        while right < x + ln + limit and right < w - 1 and (pred(px[right + 1, yc]) or other(px[right + 1, yc])):
+            right += 1
+        thumb = 0
+        i = left
+        while i < right:
+            if other(px[i, yc]):
+                j = i
+                while j < right and other(px[j, yc]):
+                    j += 1
+                thumb = max(thumb, j - i)
+                i = j
+            i += 1
+        return (left, yc, right - left + 1, thumb)
+
+    grey = near((90, 90, 90), 18)          # the reference's off thumb is #5a5a5a
+    black = near((4, 4, 4), 10)            # its on thumb is #000000; #121212 card must not match
+    best = max(off, key=lambda t: t[2]) if off else None
+    out['switch_off'] = at_centre(best, near((39, 39, 39), 7), grey) if best else None
+    best = max(on, key=lambda t: t[2]) if on else None
+    out['switch_on'] = at_centre(best, near((255, 255, 255), 8), black) if best else None
 
     # ---- ink levels: brightest greys that actually carry text
     inks = collections.Counter()
@@ -158,12 +192,11 @@ def show(tag: str, m: dict) -> None:
     print("palette      :", ", ".join(f"{c} {p:.1f}%" for c, p in m['palette'][:6]))
     print("coloured px  :", f"{m['coloured_share']:.3f}% of the image", m['colours_top'][:3])
     print("ink ramp     :", " ".join(m['ink'][:8]))
-    if m['switch_off']:
-        s, y, ln = m['switch_off']
-        print("switch off   : w", css(ln, dpr), "css at y", css(y, dpr))
-    if m['switch_on']:
-        s, y, ln = m['switch_on']
-        print("switch on    : w", css(ln, dpr), "css at y", css(y, dpr))
+    for key, label in (('switch_off', 'switch off '), ('switch_on', 'switch on  ')):
+        got = m.get(key)
+        if got:
+            x, y, ln, th = got
+            print(f"{label}    : pill w {css(ln, dpr)} css, thumb w {css(th, dpr)} css, at y {css(y, dpr)} css")
     prof = m['canvas_profile']
     if prof:
         print("canvas ramp  :", " -> ".join(f"{y}:{c}" for y, c in prof[:5]))
@@ -188,11 +221,16 @@ def main(argv):
         extra = b['coloured_share'] - a['coloured_share']
         verdict = 'OK' if extra <= 0.02 else f"DIFF +{extra:.3f}% {b['colours_top'][:3]}"
         print(f"  coloured pixels: {a['coloured_share']:.3f}% -> {b['coloured_share']:.3f}%   {verdict}")
-        for key, label in (('switch_off', 'switch track'), ('switch_on', 'switch fill')):
-            va = css(a[key][2], a['dpr']) if a[key] else None
-            vb = css(b[key][2], b['dpr']) if b[key] else None
-            if va or vb:
-                print(f"  {label} width : {va} -> {vb} css")
+        # NOTE: this is a raw pixel run, not a pill width. the track colour stops where
+        # the thumb begins and the thumb's own tone varies with antialiasing, so these
+        # numbers only say "a pill of track colour exists near this row". The switch's
+        # real geometry is measured in the browser and lives in shots/tokens.json
+        # (elements.sw / elements.swThumb), which is what box-diff should be read against.
+        for key, label in (('switch_off', 'off track run'), ('switch_on', 'on track run')):
+            ga, gb = a.get(key), b.get(key)
+            va = css(ga[2], a['dpr']) if ga else 'none'
+            vb = css(gb[2], b['dpr']) if gb else 'none'
+            print(f"  {label:16s}: {va} -> {vb} css  (informational; see tokens.json)")
     return 0
 
 
