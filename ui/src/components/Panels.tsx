@@ -4,18 +4,11 @@ import { CLIENT, MODULES } from '../lib/data'
 import { useApp } from '../lib/store'
 import { blip } from '../lib/audio'
 import { ACCENTS, ACCENT_MODES, SOUND_PACKS, THEMES, type Theme } from '../lib/theme'
-import { COMMAND_MODULES, download, isShielded, loadJSON, mergeImport, saveJSON, serialize } from '../lib/config'
+import { COMMAND_MODULES, download, isShielded, loadJSON, mergeImport, readSaved, saveJSON, savedChanged, serialize, KEY_CONFIGS, type SavedConfig } from '../lib/config'
 import { keyName } from '../lib/format'
 
-const KEY_CONFIGS = 'eradicate.v2.configs'
 
-interface Saved {
-  name: string
-  savedAt: string
-  enabled: string[]
-  values: Record<string, unknown>
-  binds: Record<string, string>
-}
+type Saved = SavedConfig
 
 const PRESETS: { name: string; icon: string; ids: string[] }[] = [
   {
@@ -57,6 +50,13 @@ function ConfigPanel() {
   const file = useRef<HTMLInputElement>(null)
 
   useEffect(() => saveJSON(KEY_CONFIGS, configs), [configs])
+
+  // a save from the top-bar tile has to show up here without reopening the panel
+  useEffect(() => {
+    const on = () => setConfigs(readSaved())
+    savedChanged.addEventListener('change', on)
+    return () => savedChanged.removeEventListener('change', on)
+  }, [])
 
   const snapshot = (): Saved => {
     const s = serialize({
@@ -202,7 +202,7 @@ function ConfigPanel() {
 
 /* -------------------------------------------------------------------- theme */
 function ThemePanel() {
-  const { state, setTheme, setLayout, toast } = useApp()
+  const { state, setTheme, setLayout, setHud, toast } = useApp()
   const t = state.theme
   const row = (label: string, node: ReactNode) => (
     <div className="row" key={label}>
@@ -307,6 +307,12 @@ function ThemePanel() {
         {row('GUI scale', <MiniSlider value={t.scale} min={0.85} max={1.25} step={0.05} suffix="x" onChange={(scale) => setTheme({ scale })} />)}
         {row('Corner radius', <MiniSlider value={t.radius} min={0} max={26} step={1} suffix="px" onChange={(radius) => setTheme({ radius })} />)}
         {row('HUD opacity', <MiniSlider value={t.hudOpacity} min={0.2} max={1} step={0.04} onChange={(hudOpacity) => setTheme({ hudOpacity })} />)}
+        {row(
+          'HUD layer',
+          <button className="check" role="checkbox" aria-checked={state.hud} onClick={() => setHud(!state.hud)}>
+            <Icon name="eye" />
+          </button>,
+        )}
         {row(
           'Motion',
           <button className="check" role="checkbox" aria-checked={t.motion} onClick={() => setTheme({ motion: !t.motion })}>

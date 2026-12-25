@@ -121,9 +121,9 @@ function useScene() {
       t += state.theme.motion ? 0.0035 : 0
       // neutral stand-in for the game frame — no hue anywhere
       const g = ctx.createLinearGradient(0, 0, 0, h)
-      g.addColorStop(0, '#111113')
-      g.addColorStop(0.55, '#0d0d0e')
-      g.addColorStop(1, '#08080a')
+      g.addColorStop(0, '#111111')
+      g.addColorStop(0.55, '#0d0d0d')
+      g.addColorStop(1, '#080808')
       ctx.fillStyle = g
       ctx.fillRect(0, 0, w, h)
       ctx.save()
@@ -132,7 +132,7 @@ function useScene() {
         const x = ((i * 137 + t * 900) % (w + 240)) - 120
         const y = h * 0.62 + Math.sin(i * 1.7 + t * 2) * 12 + i * 3
         const s = 22 + (i % 5) * 12
-        ctx.fillStyle = i % 3 === 0 ? '#1a1a1c' : i % 3 === 1 ? '#202023' : '#151517'
+        ctx.fillStyle = i % 3 === 0 ? '#1a1a1a' : i % 3 === 1 ? '#202020' : '#151515'
         ctx.fillRect(x, y, s, s)
       }
       ctx.restore()

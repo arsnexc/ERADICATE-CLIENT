@@ -4,9 +4,10 @@ import { MODULES, byId } from '../lib/data'
 import { useApp } from '../lib/store'
 import { humanDate } from '../lib/format'
 import { blip } from '../lib/audio'
+import { saveSessionConfig } from '../lib/config'
 
 export function TopBar() {
-  const { state, setQuery, setLayout, setPanel, setHud } = useApp()
+  const { state, setQuery, setPanel, toast } = useApp()
   const input = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -81,24 +82,22 @@ export function TopBar() {
         <Icon name="palette" />
       </button>
       <button
-        className={`icon-btn${state.hud ? ' on' : ''}`}
-        title="Toggle the in-game HUD preview"
+        className="icon-btn"
+        title="Save the session into the configurations list"
         onClick={() => {
-          setHud(!state.hud)
+          const entry = saveSessionConfig({
+            name: state.activeConfig,
+            from: state.theme.username,
+            enabled: state.enabled,
+            values: state.values,
+            binds: state.binds,
+          })
+          toast(`Saved “${entry.name}” · ${entry.enabled.length} on`, 'save')
           blip('tick', state.theme)
         }}
       >
-        <Icon name="eye" />
+        <Icon name="save" />
       </button>
-
-      <div className="seg" role="group" aria-label="Layout">
-        <button aria-pressed={state.layout === 'grid'} onClick={() => setLayout('grid')} title="Panel layout">
-          <Icon name="grid" />
-        </button>
-        <button aria-pressed={state.layout === 'list'} onClick={() => setLayout('list')} title="List layout">
-          <Icon name="list" />
-        </button>
-      </div>
 
       {/* the reference puts the handle above the date, then the avatar last */}
       <button className="profile" onClick={() => setPanel('account')} title="Account">

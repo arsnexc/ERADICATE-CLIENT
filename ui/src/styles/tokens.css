@@ -111,39 +111,39 @@
 
 /* ---------- theme: frost (light counterpart, same neutral ramp) ---------- */
 [data-theme='frost'] {
-  --bg: #f4f4f5;
+  --bg: #f4f4f4;
   --bg-2: #fafafa;
-  --bg-3: #ececee;
+  --bg-3: #ececec;
   --panel: #ffffff;
   --card: #ffffff;
   --card-top: #ffffff;
   --card-bot: #fafafa;
   --card-hi: #ffffff;
   --card-on: #ffffff;
-  --field: #f2f2f3;
-  --field-2: #f2f2f3;
-  --track: #e0e0e2;
-  --thumb: #9a9aa0;
-  --line: #e6e6e8;
-  --line-2: #d8d8db;
+  --field: #f2f2f2;
+  --field-2: #f2f2f2;
+  --track: #e0e0e0;
+  --thumb: #9a9a9a;
+  --line: #e6e6e6;
+  --line-2: #d8d8d8;
   --hair: #e8e8ea;
   --card-line: #efeff1;
-  --ink: #0c0c0d;
-  --ink-2: #3f3f45;
-  --ink-3: #6c6c72;
-  --ink-4: #9a9aa0;
+  --ink: #0c0c0c;
+  --ink-2: #3f3f3f;
+  --ink-3: #6c6c6c;
+  --ink-4: #9a9a9a;
   --on-accent: #ffffff;
   --accent: #141415;
   --accent-2: #000000;
   --accent-soft: rgba(0, 0, 0, 0.05);
   --accent-line: rgba(0, 0, 0, 0.14);
-  --anim-accent: linear-gradient(90deg, #2b2b2d, #0b0b0c, #2b2b2d);
+  --anim-accent: linear-gradient(90deg, #2b2b2b, #0b0b0b, #2b2b2b);
   --glass: rgba(255, 255, 255, 0.9);
   --shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.18);
   --shadow-sm: 0 12px 28px -24px rgba(0, 0, 0, 0.16);
-  --warn: #4b4b4f;
-  --good: #1d1d1f;
-  --bad: #6f6f74;
+  --warn: #4b4b4b;
+  --good: #1d1d1d;
+  --bad: #6f6f6f;
 }
 
 /* ---------- accent modes: sheen and dim, both monochrome ---------- */

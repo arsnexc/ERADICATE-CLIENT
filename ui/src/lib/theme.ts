@@ -41,7 +41,7 @@ export const ACCENTS = [
   { hex: '#8a8a8a', label: 'Grey' },
   { hex: '#5c5c5c', label: 'Dim' },
   { hex: '#ffffff', label: 'Pure white' },
-  { hex: '#e8e6e2', label: 'Warm white' },
+  { hex: '#e8e8e8', label: 'Warm white' },
 ]
 
 export const THEMES = [

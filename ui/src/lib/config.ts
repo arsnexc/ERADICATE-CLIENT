@@ -7,6 +7,7 @@ export const KEY_VALUES = `${NS}.values`
 export const KEY_BINDS = `${NS}.binds`
 export const KEY_THEME = `${NS}.theme`
 export const KEY_CONFIG = `${NS}.config`
+export const KEY_CONFIGS = `${NS}.configs`
 
 export interface ConfigMeta {
   name: string
@@ -100,6 +101,48 @@ export function serialize(opts: {
     values,
     skipped: skipped.length ? skipped : undefined,
   }
+}
+
+/**
+ * The saved-config list, shared by the Configurations panel and the save tile in
+ * the top bar so both write the same record. Saving goes through serialize(), so
+ * a local snapshot follows the same shielded-module policy as a share file.
+ */
+export interface SavedConfig {
+  name: string
+  savedAt: string
+  enabled: string[]
+  values: Record<string, unknown>
+  binds: Record<string, string>
+}
+
+export const savedChanged = new EventTarget()
+
+const stamp = () => new Date().toISOString().slice(0, 16).replace('T', ' ')
+
+export function readSaved(): SavedConfig[] {
+  return loadJSON<SavedConfig[]>(KEY_CONFIGS, [])
+}
+
+export function saveSessionConfig(opts: {
+  name: string
+  from: string
+  enabled: Record<string, boolean>
+  values: Record<string, unknown>
+  binds: Record<string, string>
+}): SavedConfig {
+  const s = serialize(opts)
+  const entry: SavedConfig = {
+    name: s.name,
+    savedAt: stamp(),
+    enabled: s.enabled,
+    values: s.values,
+    binds: s.binds,
+  }
+  const rest = readSaved().filter((c) => c.name !== entry.name)
+  saveJSON(KEY_CONFIGS, [...rest, entry])
+  savedChanged.dispatchEvent(new Event('change'))
+  return entry
 }
 
 export interface ImportResult {
