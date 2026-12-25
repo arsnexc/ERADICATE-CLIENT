@@ -1,0 +1,6214 @@
+{
+ "client": "Eradicate",
+ "origin": "SOBER CLIENT FREE (ACTIVITIY) YEPESTEIN.jar",
+ "version": "2.0.0",
+ "modules": [
+  {
+   "id": "auto-tool",
+   "name": "Auto Tool",
+   "description": "Switches to the best tool in your hotbar while mining.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/AutoTool",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Switch Back",
+     "help": "Goes back to your old slot when you stop mining.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Anti Break",
+     "help": "Never uses tools that are about to break.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Min Durability",
+     "help": "Durability a tool needs to still be used.",
+     "default": 10,
+     "min": 1,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Prefer Silk Touch",
+     "help": "Takes silk touch tools when they mine just as fast.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "freecam",
+   "name": "Freecam",
+   "description": "Fly the camera freely while your player stays where it is.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/Freecam",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Speed",
+     "help": "Flying speed in blocks per second. Use the mouse wheel to change it while active.",
+     "default": 20,
+     "min": 1,
+     "max": 200,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Scroll Speed",
+     "help": "Change the speed with the mouse wheel while flying.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Fly Where You Look",
+     "help": "Moving forward also goes up or down with your view.",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Smoothness",
+     "help": "0 stops instantly, higher values glide a little.",
+     "default": 0,
+     "min": 0,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Show All Chunks",
+     "help": "Renders every loaded chunk, also behind walls, so nothing pops in while flying.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Sneak",
+     "help": "Your player sneaks while the camera flies around.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Show Hands",
+     "help": "Keeps your hands and what you hold, like totems, on screen while the camera flies.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "freelook",
+   "name": "Freelook",
+   "description": "Look around your player without turning. The camera goes through walls and zooms with the mouse wheel.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/Freelook",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Distance",
+     "help": "Camera distance in blocks. Use the mouse wheel to change it while active.",
+     "default": 4,
+     "min": 1,
+     "max": 50,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Through Walls",
+     "help": "The camera goes through blocks instead of getting pushed in front of them.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Smoothness",
+     "help": "How smooth the zoom with the mouse wheel feels.",
+     "default": 6,
+     "min": 0,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Animation",
+     "help": "The camera glides smoothly out of your head when Freelook turns on, and back when it turns off.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "light-finder",
+   "name": "Light Finder",
+   "description": "Finds torches, lanterns and other placed lights underground, through walls, for base finding.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/LightFinder",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Render",
+     "count": 4
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Max Y",
+     "help": "Only show light below this Y level.",
+     "default": 0,
+     "min": -64,
+     "max": 320,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Min Light",
+     "help": "Minimum block light level to show.",
+     "default": 1,
+     "min": 1,
+     "max": 15,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Range",
+     "help": "Horizontal range in chunks.",
+     "default": 8,
+     "min": 1,
+     "max": 32,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Max Blocks",
+     "help": "Limit of rendered blocks to keep the framerate up.",
+     "default": 20000,
+     "min": 100,
+     "max": 100000,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Update Interval",
+     "help": "Ticks between light scans.",
+     "default": 20,
+     "min": 1,
+     "max": 200,
+     "step": 1
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Show",
+     "options": [
+      "Sources",
+      "Lit Area"
+     ],
+     "default": "Sources",
+     "help": "Sources marks each light (torch, lantern, glowstone). Lit Area outlines the space they light up.",
+     "section": "Render"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Shape Mode",
+     "options": [
+      "Sides",
+      "Both"
+     ],
+     "default": "Sides",
+     "help": "How the lit area is drawn.",
+     "section": "Render"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Dim Color",
+     "help": "Color for light level 1.",
+     "default": "#ffaa3c",
+     "alpha": 0.16,
+     "section": "Render"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Bright Color",
+     "help": "Color for light level 15.",
+     "default": "#ffd65a",
+     "alpha": 0.59,
+     "section": "Render"
+    }
+   ]
+  },
+  {
+   "id": "player-esp",
+   "name": "Player ESP",
+   "description": "Highlights other players and notifies you when someone shows up.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/PlayerESP",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Render",
+     "count": 6
+    },
+    {
+     "title": "Alerts",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Shape Mode",
+     "options": [
+      "Both"
+     ],
+     "default": "Both",
+     "help": "How players are drawn.",
+     "section": "Render"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Color",
+     "help": "Color of the player boxes.",
+     "default": "#b08cf0",
+     "alpha": 1.0,
+     "section": "Render"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Distance Color",
+     "help": "Close players turn red, far ones stay in your color.",
+     "default": true,
+     "section": "Render"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Tracers",
+     "help": "Line from your crosshair to every player.",
+     "default": false,
+     "section": "Render"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Through Walls",
+     "help": "Boxes are visible through blocks.",
+     "default": true,
+     "section": "Render"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Invisible Players",
+     "help": "Also shows players with an invisibility effect or potion.",
+     "default": true,
+     "section": "Render"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Notify",
+     "help": "Notification when a player comes into render distance.",
+     "default": true,
+     "section": "Alerts"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Notify Leave",
+     "help": "Notification when a player leaves render distance.",
+     "default": false,
+     "section": "Alerts"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Cooldown",
+     "help": "Seconds before the same player can notify again.",
+     "default": 30,
+     "min": 0,
+     "max": 300,
+     "step": 1,
+     "section": "Alerts"
+    }
+   ]
+  },
+  {
+   "id": "spawner-beam",
+   "name": "Spawner Beam",
+   "description": "Shoots a beacon like beam into the sky above every mob spawner.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/SpawnerBeam",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Beam",
+     "count": 8
+    },
+    {
+     "title": "Alerts",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Beam Color",
+     "help": "Color of the beam above spawners.",
+     "default": "#aa6eff",
+     "alpha": 1.0,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Rainbow",
+     "help": "Rainbow colored beams.",
+     "default": false,
+     "section": "Beam"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Beam Height",
+     "help": "Height of the beam in blocks.",
+     "default": 120,
+     "min": 10,
+     "max": 320,
+     "step": 1,
+     "section": "Beam"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Beam Width",
+     "help": "Thickness of the beam in tenths of a block.",
+     "default": 4,
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Pulse",
+     "help": "The beam slowly breathes.",
+     "default": true,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Outline",
+     "help": "Box around the spawner itself.",
+     "default": true,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Through Walls",
+     "help": "Beams are visible through blocks.",
+     "default": true,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Tracers",
+     "help": "Line from your crosshair to every spawner.",
+     "default": false,
+     "section": "Beam"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Notify",
+     "help": "Notification when a new spawner is found.",
+     "default": true,
+     "section": "Alerts"
+    }
+   ]
+  },
+  {
+   "id": "sus-chunks",
+   "name": "Sus Chunks",
+   "description": "Finds where players spent hours from how far the amethyst geodes round them grew since the seed made them.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dev/sober/modules/SusChunks",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Seed",
+     "help": "World seed of the server.",
+     "default": "6608149111735331168"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Sensitivity",
+     "help": "Higher marks spots where people spent less time. Amethyst is fully grown after about 3 to 6 hours, so 1 marks only geodes that are surely full; 10 marks half an hour.",
+     "default": 6,
+     "min": 1,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Mined Geodes",
+     "help": "Also count geodes someone broke amethyst out of (they were right there).",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Fill Opacity",
+     "help": "How strong the marked ground is filled in, in percent.",
+     "default": 22,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Edge Opacity",
+     "help": "How strong the glowing edge is, in percent.",
+     "default": 85,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Color",
+     "help": "Color of sus chunks.",
+     "default": "#ffba48",
+     "alpha": 1.0
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Show Geodes",
+     "help": "Show every geode in range with how long players have been near it.",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Marker Y",
+     "help": "The height the flat chunk markers sit at.",
+     "default": 64,
+     "min": -64,
+     "max": 320,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Labels",
+     "help": "Floating text over the markers. Off: just the flat chunk markers.",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Notifications",
+     "help": "Say in chat when a new sus area is found.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "cord-finder",
+   "name": "Cord Finder",
+   "description": "Enter X Y Z for each dimension. Blank disables a target.",
+   "category": "world",
+   "rawCategory": "BASE_FINDING",
+   "klass": "dusk/cord/CordFinder",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Appearance",
+     "count": 3
+    },
+    {
+     "title": "Elytra - hold sneak to pause",
+     "count": 7
+    }
+   ],
+   "settings": [
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Color",
+     "help": "Beam and guide color",
+     "default": "#35e6ff",
+     "alpha": 1.0,
+     "section": "Appearance"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Beam",
+     "options": [
+      "Beacon",
+      "Post",
+      "Lightning"
+     ],
+     "default": "Beacon",
+     "help": "Destination marker",
+     "section": "Appearance"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Path",
+     "options": [
+      "Arrows",
+      "Off",
+      "Tunnel"
+     ],
+     "default": "Arrows",
+     "help": "Direct line through terrain",
+     "section": "Appearance"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Fly",
+     "help": "Cruise at target Y and climb over water. Enable Block Dodge for terrain.",
+     "default": false,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Block Dodge",
+     "help": "Steer around terrain during Auto Fly. Water checks stay on.",
+     "default": false,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Rockets",
+     "help": "Paced boosts at checkpoints and on slow detours.",
+     "default": false,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Boost gap",
+     "help": "Minimum seconds between rockets",
+     "default": 3,
+     "min": 2,
+     "max": 8,
+     "step": 1,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Refill",
+     "help": "Swap inventory rockets into the chosen slot when the hotbar runs out",
+     "default": false,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Rocket slot",
+     "help": "Hotbar position, counted from the left",
+     "default": 9,
+     "min": 1,
+     "max": 9,
+     "step": 1,
+     "section": "Elytra - hold sneak to pause"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Block coordinates, e.g. -120 64 350. Clear to remove.",
+     "default": "",
+     "section": "Elytra - hold sneak to pause"
+    }
+   ]
+  },
+  {
+   "id": "click-gui",
+   "name": "Click GUI",
+   "description": "Opens the module menu.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/gui/MenuOptions",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Interface",
+     "count": 15
+    },
+    {
+     "title": "Theme",
+     "count": 10
+    },
+    {
+     "title": "Fonts",
+     "count": 4
+    },
+    {
+     "title": "Sounds",
+     "count": 7
+    },
+    {
+     "title": "Animations",
+     "count": 1
+    },
+    {
+     "title": "Keybinds",
+     "count": 1
+    },
+    {
+     "title": "Reset",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Module Settings",
+     "options": [
+      "Side"
+     ],
+     "default": "Side",
+     "help": "How a module's settings open: a panel beside the menu, a small popover at the module, their own page, or in the list.",
+     "section": "Interface"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Theme",
+     "options": [
+      "Sakura",
+      "Custom"
+     ],
+     "default": "Sakura",
+     "help": "Colors of the menu and the launcher. Frost is milky white glass, Noir is pure black and white, Custom uses your own color.",
+     "section": "Interface"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Theme Color",
+     "help": "Accent color of the Custom theme.",
+     "default": "#ffaad2",
+     "alpha": 1.0,
+     "section": "Interface"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Launcher",
+     "help": "Opens the menu on the petal launcher with your categories around your head. Off goes straight to the module window.",
+     "default": true,
+     "section": "Interface"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Menu Style",
+     "options": [
+      "Panel"
+     ],
+     "default": "Panel",
+     "help": "Panel is one window with tabs and the modules as cards. Dropdown shows the floating category panels.",
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Panel Width",
+     "help": "Width of the Panel window in percent of your screen. You can also drag its bottom right corner.",
+     "default": 68,
+     "min": 35,
+     "max": 100,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Panel Height",
+     "help": "Height of the Panel window in percent of your screen. You can also drag its bottom right corner.",
+     "default": 74,
+     "min": 35,
+     "max": 100,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Panel Scale",
+     "help": "Size of the text and everything inside the Panel, in percent. Ctrl and the mouse wheel change it too.",
+     "default": 46,
+     "min": 35,
+     "max": 160,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Favorites",
+     "default": "",
+     "section": "Interface"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Format",
+     "options": [
+      "Standard",
+      "Liquid Glass"
+     ],
+     "default": "Standard",
+     "help": "Look of the dropdown menu, the HUD and the start menu. Liquid Glass draws clear see-through glass panels with a light rim and a soft shine.",
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Glass Tint",
+     "help": "How strongly the Liquid Glass is tinted in your accent color, in percent. 0 is clear glass.",
+     "default": 45,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Shimmer",
+     "help": "Now and then a soft light runs over the glass panels.",
+     "default": true,
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "GUI Scale",
+     "help": "Size of the panel relative to your screen in percent. It always fits every resolution and Minecraft GUI scale.",
+     "default": 100,
+     "min": 50,
+     "max": 100,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Glass Opacity",
+     "help": "Opacity of the panel in percent.",
+     "default": 88,
+     "min": 55,
+     "max": 100,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Background Dim",
+     "help": "Darkness behind the panel in percent.",
+     "default": 45,
+     "min": 0,
+     "max": 90,
+     "step": 1,
+     "section": "Interface"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Accent Mode",
+     "options": [
+      "Static"
+     ],
+     "default": "Static",
+     "help": "Static color, flowing rainbow or a galaxy shimmer.",
+     "section": "Theme"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Accent",
+     "help": "Accent color of the GUI, HUD and notifications.",
+     "default": "#8b5cf6",
+     "alpha": 1.0,
+     "section": "Theme"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Accent Speed",
+     "help": "Speed of the rainbow and galaxy accent.",
+     "default": 5,
+     "min": 1,
+     "max": 20,
+     "step": 1,
+     "section": "Theme"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Panel Color",
+     "help": "Background color of panels and notifications.",
+     "default": "#181030",
+     "alpha": 1.0,
+     "section": "Theme"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Panel Opacity",
+     "help": "How solid the panel backgrounds are, in percent. Module rows stay the same. 100 makes the background fully opaque.",
+     "default": 88,
+     "min": 10,
+     "max": 100,
+     "step": 1,
+     "section": "Theme"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Text Color",
+     "help": "Main text color.",
+     "default": "#ffffff",
+     "alpha": 1.0,
+     "section": "Theme"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Style Version",
+     "default": 0,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Theme"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Look Version",
+     "default": 0,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Theme"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Uppercase",
+     "help": "Writes module and panel names in capitals.",
+     "default": false,
+     "section": "Theme"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Background Blur",
+     "help": "Blurs the game behind the menu for a frosted glass look. Uses the blur strength from the video settings.",
+     "default": true,
+     "section": "Theme"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Menu Font",
+     "options": [
+      "Ubuntu",
+      "Inter",
+      "Xuong",
+      "Geist",
+      "Montserrat"
+     ],
+     "default": "Ubuntu",
+     "help": "Font of the Click GUI menus, notifications and the region map. Ubuntu is the default. The HUD always uses Ubuntu.",
+     "section": "Fonts"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Menu Weight",
+     "options": [
+      "Medium",
+      "Regular"
+     ],
+     "default": "Medium",
+     "help": "Thickness of the GUI font.",
+     "section": "Fonts"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Game Font",
+     "options": [
+      "Ubuntu",
+      "Inter",
+      "Xuong",
+      "Geist",
+      "Montserrat"
+     ],
+     "default": "Inter",
+     "help": "Font for the whole game: chat, menus, tooltips and signs.",
+     "section": "Fonts"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Game Weight",
+     "options": [
+      "Medium",
+      "Regular"
+     ],
+     "default": "Regular",
+     "help": "Thickness of the game font.",
+     "section": "Fonts"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Master Volume",
+     "help": "Volume of all GUI sounds in percent.",
+     "default": 70,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Sounds"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Sound Pack",
+     "options": [
+      "Glass",
+      "Pulse",
+      "Glide"
+     ],
+     "default": "Glass",
+     "help": "Glass is the iOS style pack: soft glassy ticks, switch clicks, airy open and close chimes and a chime for the Dynamic Island. Glide plays a soft rising tone when the menu opens, a falling one when it closes, a small click when modules turn on or off and calm, soft tones for clicks, switches and typing. Pulse plays a tick with a soft tone when modules turn on or off, a light swish for clicks and a short tock when the menu opens. Silk plays soft, clean tones. Minecraft uses the game sounds.",
+     "section": "Sounds"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Open/Close",
+     "help": "Sound when the GUI opens or closes.",
+     "default": true,
+     "section": "Sounds"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Hover",
+     "help": "Soft tick when hovering modules.",
+     "default": true,
+     "section": "Sounds"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Hover Sound",
+     "options": [
+      "Glide"
+     ],
+     "default": "Glide",
+     "help": "Which sound plays when you hover a module. Changing it plays a preview. Classic is the old sound.",
+     "section": "Sounds"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Clicks & Toggles",
+     "help": "Sound when clicking and toggling.",
+     "default": true,
+     "section": "Sounds"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Module On/Off",
+     "help": "Sound when you turn a module on or off in the menu. With Glide and Pulse it only plays in the menu, not on keybinds.",
+     "default": false,
+     "section": "Sounds"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Animation Speed",
+     "help": "Speed of all GUI animations in percent.",
+     "default": 100,
+     "min": 25,
+     "max": 300,
+     "step": 1,
+     "section": "Animations"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Override Keys",
+     "help": "Keys you bind to modules only toggle the module and no longer trigger Minecraft or server actions, for example G for the DonutSMP quick actions menu.",
+     "default": true,
+     "section": "Keybinds"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Reset All",
+     "help": "Resets SoberClient completely, like the very first start: every module, every setting, every keybind, the HUD and menu layout, your saved configs, friends and areas. Press it twice within 5 seconds. Your old files are moved to config/sober-backups, nothing is deleted.",
+     "default": false,
+     "section": "Reset"
+    }
+   ]
+  },
+  {
+   "id": "name-protect",
+   "name": "Name Protect",
+   "description": "Hides your Minecraft username and shows the name you type below everywhere instead. Only changes what you see.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/NameProtect",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Customize Your Name",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Fake Name",
+     "help": "The name shown instead of your username.",
+     "default": "Player",
+     "section": "Customize Your Name"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "description": "The time on its own glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScClock",
+   "base": "ScWidget",
+   "sections": [
+    {
+     "title": "Clock",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "12 Hour",
+     "help": "Shows the time as 12 hour with AM and PM.",
+     "default": false,
+     "section": "Clock"
+    }
+   ]
+  },
+  {
+   "id": "coordinates",
+   "name": "Coordinates",
+   "description": "Your block coordinates on a glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScCoords",
+   "base": "ScWidget",
+   "sections": [
+    {
+     "title": "Coordinates",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Facing",
+     "help": "Adds the direction you face.",
+     "default": true,
+     "section": "Coordinates"
+    }
+   ]
+  },
+  {
+   "id": "effects",
+   "name": "Effects",
+   "description": "Active potion effects with time left on a glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScEffects",
+   "base": "ScWidget",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "fps",
+   "name": "FPS",
+   "description": "Frame rate on its own glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScFps",
+   "base": "ScWidget",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "module-list",
+   "name": "Module List",
+   "description": "Active modules on a glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScModuleList",
+   "base": "ScWidget",
+   "sections": [
+    {
+     "title": "Module List",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Sort",
+     "options": [
+      "Length"
+     ],
+     "default": "Length",
+     "help": "How the list is ordered.",
+     "section": "Module List"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Module Info",
+     "help": "Shows each module's extra info next to its name.",
+     "default": true,
+     "section": "Module List"
+    }
+   ]
+  },
+  {
+   "id": "ping",
+   "name": "Ping",
+   "description": "Your ping on its own glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScPing",
+   "base": "ScWidget",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "speed",
+   "name": "Speed",
+   "description": "Horizontal blocks per second on its own glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScSpeed",
+   "base": "ScWidget",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "tps",
+   "name": "TPS",
+   "description": "Server tick rate on its own glass card, when the server sends it.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScTps",
+   "base": "ScWidget",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "watermark",
+   "name": "Watermark",
+   "description": "SC logo and the client name on a glass card.",
+   "category": "interface",
+   "rawCategory": "CLIENT",
+   "klass": "dev/sober/modules/sc/ScWatermark",
+   "base": "ScWidget",
+   "sections": [
+    {
+     "title": "Watermark",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Player Name",
+     "help": "Shows your name under the client name.",
+     "default": true,
+     "section": "Watermark"
+    }
+   ]
+  },
+  {
+   "id": "aim-assist",
+   "name": "Aim Assist",
+   "description": "Track a nearby player with separate yaw and pitch speeds",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AimAssistModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 10
+    },
+    {
+     "title": "Timing",
+     "count": 2
+    },
+    {
+     "title": "Options",
+     "count": 4
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only slot",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Slot",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only item",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "item",
+     "label": "Item",
+     "default": "",
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "On left click",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "select",
+     "source": "choice",
+     "label": "Aim at",
+     "options": [
+      "Chest",
+      "Head"
+     ],
+     "default": "Chest",
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Stop vertical",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Stop horizontal",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Radius",
+     "default": 32.0,
+     "min": 0.1,
+     "max": 64.0,
+     "step": 0.1,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Fov",
+     "default": 180.0,
+     "min": 5.0,
+     "max": 360.0,
+     "step": 1.0,
+     "section": "Options"
+    },
+    {
+     "kind": "range",
+     "source": "range",
+     "label": "Vertical speed",
+     "min": 0,
+     "max": 10.0,
+     "step": 0.1,
+     "default": [
+      2.0,
+      4.0
+     ],
+     "section": "Timing"
+    },
+    {
+     "kind": "range",
+     "source": "range",
+     "label": "Horizontal speed",
+     "min": 0,
+     "max": 10.0,
+     "step": 0.1,
+     "default": [
+      2.0,
+      4.0
+     ],
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Filter FOV",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Visible only",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Horizontal",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Vertical",
+     "default": true,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "anchor-macro",
+   "name": "Anchor Macro",
+   "description": "Charge and use a targeted anchor while holding use",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AnchorMacroModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Timing",
+     "count": 3
+    },
+    {
+     "title": "Options",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Charge delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Detonate delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Detonate slot",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "auto-crystal",
+   "name": "Auto Crystal",
+   "description": "Place or break crystals under the crosshair",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoCrystalModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Controls",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "key",
+     "source": "key",
+     "label": "Action key",
+     "default": "",
+     "section": "Controls"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Stop on kill",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Place delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Break delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    }
+   ]
+  },
+  {
+   "id": "auto-double-hand",
+   "name": "Auto Double Hand",
+   "description": "Select a hotbar totem when a chosen condition triggers",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoDoubleHandModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 5
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Skip while blocking",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "When offhand missing",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "When low health",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "When airborne",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Health threshold",
+     "default": 2.0,
+     "min": 1.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "auto-hit-crystal",
+   "name": "Auto Hit Crystal",
+   "description": "Switch from a weapon to obsidian and crystals",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoHitCrystalModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Controls",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 2
+    },
+    {
+     "title": "Options",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "key",
+     "source": "key",
+     "label": "Action key",
+     "default": "",
+     "section": "Controls"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Check place",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Place delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Work with totem",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Work with crystal",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Sword swap",
+     "default": true,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "auto-inventory-totem",
+   "name": "Auto Inventory Totem",
+   "description": "Refill offhand and hotbar from the inventory screen",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoInvTotemModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 6
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "choice",
+     "label": "Mode",
+     "options": [
+      "Always",
+      "On Pop"
+     ],
+     "default": "Always",
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Hotbar",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Totem slot",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Auto switch",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Force totem",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Auto open",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Stay open for",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "auto-jump-reset",
+   "name": "Auto Jump Reset",
+   "description": "Time jumps after combat hits",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoJumpResetModule",
+   "base": "SoberModule",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "auto-totem",
+   "name": "Auto Totem",
+   "description": "Move an inventory totem to the offhand",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/AutoTotemModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "choice",
+     "label": "Mode",
+     "options": [
+      "Always",
+      "On Pop"
+     ],
+     "default": "Always",
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Delay",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 5.0,
+     "step": 1.0,
+     "section": "Timing"
+    }
+   ]
+  },
+  {
+   "id": "crystal-optimizer",
+   "name": "Crystal Optimizer",
+   "description": "Remove struck crystals locally",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/CrystalOptimizerModule",
+   "base": "SoberModule",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "double-anchor",
+   "name": "Double Anchor",
+   "description": "Run a two-anchor placement sequence",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/DoubleAnchorModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Controls",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "key",
+     "source": "key",
+     "label": "Action key",
+     "default": "",
+     "section": "Controls"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Totem slot",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "elytra-swap-combat",
+   "name": "Elytra Swap (Combat)",
+   "description": "Switch between wings and chest armor",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/ElytraSwapModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Controls",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "key",
+     "source": "key",
+     "label": "Action key",
+     "default": "",
+     "section": "Controls"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Switch back",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Move to slot",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Elytra slot",
+     "default": 9.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "hit-box",
+   "name": "Hit Box",
+   "description": "Adjust player targeting margins",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/HitBoxModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Expansion",
+     "default": 0.5,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.05,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Render expansion",
+     "default": true,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "hover-totem",
+   "name": "Hover Totem",
+   "description": "Equip a hovered inventory totem",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/HoverTotemModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Tick delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Hotbar totem",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Hotbar slot",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 1.0,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Auto switch",
+     "default": false,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "mace-bomber",
+   "name": "Mace Bomber",
+   "description": "Track a target in flight and switch for a mace strike",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/MaceBomberModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 4
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "choice",
+     "label": "Priority",
+     "options": [
+      "Nearest",
+      "Named"
+     ],
+     "default": "Nearest",
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "text",
+     "label": "Target name",
+     "default": "",
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Ignore friends",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "text",
+     "label": "Skip players",
+     "default": "",
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "mace-swap",
+   "name": "Mace Swap",
+   "description": "Equip a mace during a falling attack",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/MaceSwapModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 5
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Wind burst",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Breach",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only sword",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only axe",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Switch back",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    }
+   ]
+  },
+  {
+   "id": "no-hit-delay",
+   "name": "No Hit Delay",
+   "description": "Filter missed attacks and block swings",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/NoHitDelayModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 4
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only item",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "item",
+     "label": "Item",
+     "default": "",
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Air",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Blocks",
+     "default": false,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "shield-breaker",
+   "name": "Shield Breaker",
+   "description": "Switch to an axe against a blocking player",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/ShieldBreakerModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Controls",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "choice",
+     "label": "Mode",
+     "options": [
+      "Automatic"
+     ],
+     "default": "Automatic",
+     "section": "Options"
+    },
+    {
+     "kind": "key",
+     "source": "key",
+     "label": "Action key",
+     "default": "",
+     "section": "Controls"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Switch back",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 3.0,
+     "step": 1.0,
+     "section": "Timing"
+    }
+   ]
+  },
+  {
+   "id": "spear-swap",
+   "name": "Spear Swap",
+   "description": "Switch to a spear for an attack",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/SpearSwapModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 5
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Lunge",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Sharpness",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only sword",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only axe",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Switch back",
+     "default": true,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 1.0,
+     "section": "Timing"
+    }
+   ]
+  },
+  {
+   "id": "static-hit-boxes",
+   "name": "Static Hit Boxes",
+   "description": "Keep other players at standing dimensions",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/StaticHitBoxesModule",
+   "base": "SoberModule",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "totem-offhand",
+   "name": "Totem Offhand",
+   "description": "Switch to a hotbar totem and equip it offhand",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/TotemOffhandModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Timing",
+     "count": 2
+    },
+    {
+     "title": "Options",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Switch delay",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 5.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Equip delay",
+     "default": 1.0,
+     "min": 1.0,
+     "max": 5.0,
+     "step": 1.0,
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Switch back",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Health check",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "slider",
+     "source": "number",
+     "label": "Health threshold",
+     "default": 2.0,
+     "min": 2.0,
+     "max": 20.0,
+     "step": 0.5,
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "trigger-bot",
+   "name": "Trigger Bot",
+   "description": "Attack a valid target under the crosshair",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/combat/TriggerBotModule",
+   "base": "SoberModule",
+   "sections": [
+    {
+     "title": "Options",
+     "count": 1
+    },
+    {
+     "title": "Timing",
+     "count": 1
+    },
+    {
+     "title": "Options",
+     "count": 8
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "On left click",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "range",
+     "source": "range",
+     "label": "Hit delay",
+     "min": 0,
+     "max": 20.0,
+     "step": 1.0,
+     "default": [
+      9.0,
+      11.0
+     ],
+     "section": "Timing"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Check shield",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only crit",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "While ascending",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "All entities",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Same player",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Only item",
+     "default": false,
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "item",
+     "label": "Item",
+     "default": "",
+     "section": "Options"
+    },
+    {
+     "kind": "text",
+     "source": "text",
+     "label": "Skip players",
+     "default": "",
+     "section": "Options"
+    }
+   ]
+  },
+  {
+   "id": "fast-use",
+   "name": "Fast Use",
+   "description": "Removes the delay between placing blocks and throwing items while you hold right click.",
+   "category": "combat",
+   "rawCategory": "COMBAT",
+   "klass": "dev/sober/modules/FastUse",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "All",
+      "Xp Bottles"
+     ],
+     "default": "All",
+     "help": "All places and throws every item as fast as possible. Xp Bottles only speeds up throwing experience bottles."
+    }
+   ]
+  },
+  {
+   "id": "configs",
+   "name": "Configs",
+   "description": "Saved module switches",
+   "category": "interface",
+   "rawCategory": "CONFIG",
+   "klass": "dev/sober/gui/ConfigPanel",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "auction-sniper",
+   "name": "Auction Sniper",
+   "description": "Snipes cheap items from the auction house.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AuctionSniper",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "API",
+     "count": 3
+    },
+    {
+     "title": "Resell",
+     "count": 2
+    },
+    {
+     "title": "Webhook",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "item",
+     "source": "ItemSetting",
+     "label": "Item",
+     "help": "Item to snipe (item id, e.g. elytra).",
+     "default": "",
+     "placeholder": "minecraft:item"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Enchantments",
+     "help": "Enchantments the item must have, comma separated (e.g. mending, unbreaking).",
+     "default": ""
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Blacklist",
+     "help": "Enchantments the item must not have, comma separated (e.g. binding_curse).",
+     "default": ""
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Max Price",
+     "help": "Maximum price per item, e.g. 500, 1.5k, 2m.",
+     "default": "1k"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Manual",
+      "Api"
+     ],
+     "default": "Manual",
+     "help": "Manual keeps refreshing the /ah GUI. Api polls the DonutSMP API and only opens /ah on a hit."
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Quick Buy",
+     "help": "Shift-click to skip the confirm screen (Donut+ rank). Risky.",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Refresh Delay",
+     "help": "Ticks between /ah refreshes.",
+     "default": 2,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Buy Delay",
+     "help": "Ticks to wait before clicking a found item.",
+     "default": 2,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Api Key",
+     "help": "Get it with /api in game.",
+     "default": "",
+     "section": "API"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Api Refresh Rate",
+     "help": "Milliseconds between API requests.",
+     "default": 250,
+     "min": 10,
+     "max": 5000,
+     "step": 1,
+     "section": "API"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Api Notifications",
+     "help": "Show API hits and errors as notifications.",
+     "default": true,
+     "section": "API"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Resell",
+     "help": "Puts sniped items back on the auction house.",
+     "default": false,
+     "section": "Resell"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Resell Price",
+     "help": "Resell price per item.",
+     "default": "1k",
+     "section": "Resell"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Webhook Url",
+     "help": "Discord webhook that gets a message for every sniped item (empty = off).",
+     "default": "",
+     "section": "Webhook"
+    }
+   ]
+  },
+  {
+   "id": "auto-log",
+   "name": "Auto Log",
+   "description": "Leaves the server when a player comes near you or your health gets low.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AutoLog",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Off",
+     "help": "Turns Auto Log off after it logged you out, so you can join again.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "auto-mine",
+   "name": "Auto Mine",
+   "description": "Keeps mining the block you look at, like holding left click, until you turn the module off. Pauses while a menu is open.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AutoMine",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "auto-reconnect",
+   "name": "Auto Reconnect",
+   "description": "Joins the server again a few seconds after you were kicked or lost the connection.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AutoReconnect",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Delay",
+     "help": "Seconds to wait before joining again.",
+     "default": 5,
+     "min": 1,
+     "max": 60,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "auto-sell",
+   "name": "Auto Sell",
+   "description": "Automatically sells the chosen item via /sell or /order.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AutoSell",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Sell",
+      "Order"
+     ],
+     "default": "Sell",
+     "help": "Sell: /sell GUI. Order: deliver to the best paying /order."
+    },
+    {
+     "kind": "item",
+     "source": "ItemSetting",
+     "label": "Item",
+     "help": "Item to sell (item id, e.g. sea_pickle).",
+     "default": "",
+     "placeholder": "minecraft:item"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Order Player",
+     "help": "Only deliver to orders of this player (empty = anyone).",
+     "default": ""
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Delay",
+     "help": "Delay in ticks between moving stacks.",
+     "default": 2,
+     "min": 0,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Quick Deliver",
+     "help": "Move all matching stacks in a single tick.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "auto-shop",
+   "name": "Auto Shop",
+   "description": "Automatically buys the chosen item from /shop.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/AutoShop",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "item",
+     "source": "ItemSetting",
+     "label": "Item",
+     "help": "Item to buy from /shop (item id, e.g. ender_pearl).",
+     "default": "",
+     "placeholder": "minecraft:item"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Drop"
+     ],
+     "default": "Drop",
+     "help": "Drop: throw the bought items. Order: deliver them to the best paying /order."
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Amount",
+     "help": "Stacks of 64 to buy before emptying the inventory.",
+     "default": 36,
+     "min": 1,
+     "max": 36,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Delay",
+     "help": "Ticks between actions.",
+     "default": 2,
+     "min": 0,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Drop Delay",
+     "help": "Ticks between dropped stacks.",
+     "default": 1,
+     "min": 0,
+     "max": 20,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "fake-pay",
+   "name": "Fake Pay",
+   "description": "While it is on, /pay <player> <amount> is not sent to the server and only shows the pay message in your own chat and action bar. /fakepay send and /fakepay receive show a message without paying. Nothing is sent and nobody else sees it.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/FakePay",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Messages",
+     "count": 5
+    }
+   ],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Icon",
+     "help": "Text put in front of the player name where %icon% is used, for example a rank.",
+     "default": ""
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Chat Paid",
+     "help": "Chat line after /pay. Use %player%, %amount%, %amount_grouped% and %icon%, & color codes and &#RRGGBB. Empty shows nothing.",
+     "default": "&fYou paid %icon%%player% &a$ %amount%",
+     "section": "Messages"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Action Bar Paid",
+     "help": "Action bar text after /pay. Empty shows nothing.",
+     "default": "&fYou paid %player% &a$ %amount%",
+     "section": "Messages"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Chat Received",
+     "help": "Chat line for /fakepay receive. Empty shows nothing.",
+     "default": "&f%icon%%player% paid you &a$ %amount%",
+     "section": "Messages"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Action Bar Received",
+     "help": "Action bar text for /fakepay receive. Empty shows nothing.",
+     "default": "&f%player% paid you &a$ %amount%",
+     "section": "Messages"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Amounts",
+     "help": "Amounts suggested when you press Tab in /fakepay, separated by commas.",
+     "default": "100, 1000, 10000, 100000, 1000000",
+     "section": "Messages"
+    }
+   ]
+  },
+  {
+   "id": "fake-stats",
+   "name": "Fake Stats",
+   "description": "Changes your money, shards, kills, deaths and playtime on the scoreboard. Only you see it.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/FakeStats",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Values",
+     "count": 5
+    },
+    {
+     "title": "Lines",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Money",
+     "help": "Money shown on the scoreboard, for example 25.4B. Empty keeps your real money.",
+     "default": "",
+     "section": "Values"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Shards",
+     "help": "Shards shown on the scoreboard. Empty keeps your real shards.",
+     "default": "",
+     "section": "Values"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Kills",
+     "help": "Kills shown on the scoreboard. Empty keeps your real kills.",
+     "default": "",
+     "section": "Values"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Deaths",
+     "help": "Deaths shown on the scoreboard. Empty keeps your real deaths.",
+     "default": "",
+     "section": "Values"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Playtime",
+     "help": "Playtime shown on the scoreboard, for example 30d 4h. Empty keeps your real playtime.",
+     "default": "",
+     "section": "Values"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Show Line Numbers",
+     "help": "Writes the line number in front of every scoreboard line, so you know which number to pick below. Turn it off again afterwards.",
+     "default": false,
+     "section": "Lines"
+    }
+   ]
+  },
+  {
+   "id": "gamble",
+   "name": "Gamble",
+   "description": "Ask to open DonutGlint in your browser.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/Gamble",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "home-reset",
+   "name": "Home Reset",
+   "description": "Deletes a home and sets it again where you stand, with one key press.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/HomeReset",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Home",
+     "help": "Name or number of the home that gets reset.",
+     "default": "1"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Delay",
+     "help": "Ticks between /delhome and /sethome.",
+     "default": 10,
+     "min": 0,
+     "max": 60,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "key-homesetter",
+   "name": "Key Homesetter",
+   "description": "Sets a home where you stand each time you press the key.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/KeyHomesetter",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Cycle Homes",
+     "help": "Each press sets the next home number, from 1 up to Homes, then starts at 1 again.",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Homes",
+     "help": "How many home numbers Cycle Homes goes through.",
+     "default": 3,
+     "min": 1,
+     "max": 10,
+     "step": 1
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Home",
+     "help": "Name or number of the home that gets set.",
+     "default": "1"
+    }
+   ]
+  },
+  {
+   "id": "netherite-finder",
+   "name": "Netherite Finder",
+   "description": "Boxes Nether chunk sections hiding ancient debris.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/NetheriteFinder",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Near Color",
+     "default": "#8b5cf6"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Far Color",
+     "default": "#8b5cf6"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Fade Distance",
+     "default": 192.0,
+     "min": 32.0,
+     "max": 512.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Range",
+     "default": 512.0,
+     "min": 64.0,
+     "max": 1024.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Chunk Tracers",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Tracer Count",
+     "default": 3.0,
+     "min": 1.0,
+     "max": 8.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Advanced Finder",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Show Probes",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Dots",
+     "options": [
+      "Dots",
+      "Cubes",
+      "Pulses"
+     ],
+     "default": "Pulses"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Mark Missing From %",
+     "default": 60.0,
+     "min": 30.0,
+     "max": 100.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "relog-method",
+   "name": "Relog Method",
+   "description": "Logs out when you reach a set height or press your relog key, and joins again right away.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/RelogMethod",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Height",
+      "Keybind"
+     ],
+     "default": "Height",
+     "help": "Height relogs when you pass a Y level. Keybind relogs when you press your relog key."
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Relog Key",
+     "help": "Relogs when you press it. Click and press a key. Right click removes it.",
+     "default": ""
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Height",
+     "help": "Y level that triggers the relog.",
+     "default": 0,
+     "min": -64,
+     "max": 320,
+     "step": 1
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Trigger",
+     "options": [
+      "Below"
+     ],
+     "default": "Below",
+     "help": "Relog when you go below or above the height."
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Rejoin",
+     "help": "Joins the server again right after the logout.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Rejoin Delay",
+     "help": "Milliseconds to wait before joining again.",
+     "default": 1000,
+     "min": 0,
+     "max": 10000,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Auto Off",
+     "help": "Turns Relog Method off after one relog. Off keeps it running for the next relog.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "rtp-method",
+   "name": "RTP Method",
+   "description": "Runs a random teleport command again and again until you land as close to 0 0 as it gets.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/RtpMethod",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Command",
+     "count": 4
+    },
+    {
+     "title": "Good Coordinates",
+     "count": 4
+    },
+    {
+     "title": "Messages",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Command",
+     "help": "Command that gets sent, without the slash. For example rtp east, rtp west or rtp nether.",
+     "default": "rtp east",
+     "section": "Command"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Delay",
+     "help": "Seconds between two tries. Set it to the rtp cooldown of the server, a cooldown message in chat is detected automatically.",
+     "default": 12,
+     "min": 3,
+     "max": 120,
+     "step": 1,
+     "section": "Command"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Teleport Timeout",
+     "help": "Seconds to wait for the teleport before trying again.",
+     "default": 20,
+     "min": 5,
+     "max": 60,
+     "step": 1,
+     "section": "Command"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Max Tries",
+     "help": "Stops after this many tries. 0 means no limit.",
+     "default": 50,
+     "min": 0,
+     "max": 500,
+     "step": 1,
+     "section": "Command"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Smart"
+     ],
+     "default": "Smart",
+     "help": "Smart looks at a few test spots first and then stops at the first spot that is closer to 0 0 than all spots before. It does not have to be perfect, just as close as it gets. Max Distance only stops inside the max distance.",
+     "section": "Good Coordinates"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Test Tries",
+     "help": "Spots Smart only looks at to learn how close the rtp usually gets.",
+     "default": 5,
+     "min": 1,
+     "max": 30,
+     "step": 1,
+     "section": "Good Coordinates"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Square Distance",
+     "help": "Measures the distance like a square (the bigger one of X and Z) instead of a circle around 0 0.",
+     "default": false,
+     "section": "Good Coordinates"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "No Ocean",
+     "help": "Skips spots in oceans, rivers or water.",
+     "default": false,
+     "section": "Good Coordinates"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Notify Tries",
+     "help": "Shows every spot that gets skipped, its distance to 0 0 and the closest spot so far.",
+     "default": true,
+     "section": "Messages"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Sound",
+     "help": "Plays a sound when good coordinates are found.",
+     "default": true,
+     "section": "Messages"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Copy Coords",
+     "help": "Copies the good coordinates to your clipboard.",
+     "default": false,
+     "section": "Messages"
+    }
+   ]
+  },
+  {
+   "id": "staff-live",
+   "name": "Staff Live",
+   "description": "Notifies you when Pastagamer08, W1zox_ or Munkerlich goes live on TikTok or YouTube.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dev/sober/modules/StaffLive",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Pastagamer08",
+     "help": "Notifies when Pastagamer08 goes live on TikTok or YouTube.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "W1zox_",
+     "help": "Notifies when W1zox_ goes live on YouTube.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Munkerlich",
+     "help": "Notifies when Munkerlich goes live on YouTube.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Interval",
+     "help": "Minutes between two checks.",
+     "default": 2,
+     "min": 1,
+     "max": 15,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Chat Link",
+     "help": "Also writes a clickable link to the stream into your chat.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "HUD",
+     "help": "Shows who is live as a card in your HUD. Move and resize it in the HUD editor while the chat is open.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "fake-roles",
+   "name": "Fake Roles",
+   "description": "Preview a local role beside your name in Tab.",
+   "category": "server",
+   "rawCategory": "DONUT",
+   "klass": "dusk/PlayerTools$Roles",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Role",
+     "options": [
+      "Developer"
+     ],
+     "default": "Developer",
+     "help": "Only your own Tab entry changes."
+    }
+   ]
+  },
+  {
+   "id": "panic-pay",
+   "name": "Panic Order/Pay",
+   "description": "Sells your whole inventory and armor with /sell, then pays all your money to one player.",
+   "category": "server",
+   "rawCategory": "DONUT_MACROS",
+   "klass": "dev/sober/modules/PanicPay",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Pay To",
+     "default": ""
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Sell Armor",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Sell Offhand",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "emote-music",
+   "name": "Emote Music",
+   "description": "Loop a local track while dancing.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/StreamHud$Songs",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Volume (%)",
+     "help": "Also follows the Jukebox volume.",
+     "default": 45,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "auto-jump",
+   "name": "Auto Jump",
+   "description": "Automatically jumps.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/AutoJump",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Jump",
+     "options": [
+      "Jump",
+      "LowHop"
+     ],
+     "default": "LowHop"
+    },
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Always",
+     "options": [
+      "Sprinting",
+      "Walking",
+      "Always"
+     ],
+     "default": "Always"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Velocity Height",
+     "default": 0.25,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "auto-walk",
+   "name": "Auto Walk",
+   "description": "Automatically walks forward.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/AutoWalk",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Forwards",
+     "options": [
+      "Forwards",
+      "Backwards",
+      "Left",
+      "Right"
+     ],
+     "default": "Right"
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Disable On Input",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Disable On Y Change",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "No Unloaded Chunks",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "boat-noclip",
+   "name": "Boat Noclip",
+   "description": "Fly your boat through blocks and entities.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/BoatNoclip",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Speed",
+     "default": 10.0,
+     "min": 0.0,
+     "max": 50.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Speed Inside Blocks",
+     "default": 5.0,
+     "min": 0.0,
+     "max": 50.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Vertical Speed",
+     "default": 6.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Fall Speed",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "boatfly",
+   "name": "Boatfly",
+   "description": "Fly with a boat. WASD moves, hold the sprint key (Ctrl) and look up or down to change height, jump (Space) gets you out. All keys can be changed in the settings. Servers that do not allow flying can kick you after a few seconds in the air.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Boatfly",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Keys",
+     "count": 8
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Speed",
+     "help": "Horizontal flying speed, in blocks per second.",
+     "default": 20,
+     "min": 1,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Vertical Speed",
+     "help": "How fast you rise or sink with the height key, the up key or the down key, in blocks per second.",
+     "default": 10,
+     "min": 1,
+     "max": 60,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Phase",
+     "help": "Flies through blocks with the boat. Only works on servers that do not check vehicle movement, otherwise the boat gets pulled back.",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Face Look Direction",
+     "help": "Turns the boat to where you are looking.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "All Vehicles",
+     "help": "Also flies with horses, pigs, striders and other rideable mobs, not only boats.",
+     "default": false
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Forward Key",
+     "help": "Flies forward. Click and press a key. Right click resets it to your Minecraft key.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Back Key",
+     "help": "Flies backwards. Click and press a key. Right click resets it to your Minecraft key.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Left Key",
+     "help": "Flies to the left. Click and press a key. Right click resets it to your Minecraft key.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Right Key",
+     "help": "Flies to the right. Click and press a key. Right click resets it to your Minecraft key.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Height Key",
+     "help": "Hold it and look up to rise or look down to sink. Default is your sprint key (Ctrl).",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Up Key",
+     "help": "Optional key that always rises while held. Right click removes it.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Down Key",
+     "help": "Optional key that always sinks while held. Right click removes it.",
+     "default": "",
+     "section": "Keys"
+    },
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Exit Key",
+     "help": "Gets you out of the boat. Default is your jump key (Space).",
+     "default": "",
+     "section": "Keys"
+    }
+   ]
+  },
+  {
+   "id": "click-tp",
+   "name": "Click TP",
+   "description": "Teleports you to the block you click on.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/ClickTp",
+   "base": "BusModule",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "criticals",
+   "name": "Criticals",
+   "description": "Every hit on the ground lands as a critical hit.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Criticals",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "elytra-fly",
+   "name": "Elytra Fly",
+   "description": "Gives you more control over your elytra.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/ElytraFly",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Vanilla",
+     "options": [
+      "Vanilla",
+      "Pitch40",
+      "Bounce"
+     ],
+     "default": "Bounce"
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Auto Take Off",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Fall Multiplier",
+     "default": 0.01,
+     "min": 0.0,
+     "max": 2.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Horizontal Speed",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Vertical Speed",
+     "default": 1.0,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Acceleration",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Acceleration Step",
+     "default": 1.0,
+     "min": 0.1,
+     "max": 5.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Acceleration Start",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Stop In Water",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "No Unloaded Chunks",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Auto Hover",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "No Crash",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Crash Look Ahead",
+     "default": 5.0,
+     "min": 1.0,
+     "max": 15.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Pitch40 Lower Bounds",
+     "default": 180.0,
+     "min": -128.0,
+     "max": 360.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Pitch40 Upper Bounds",
+     "default": 220.0,
+     "min": -128.0,
+     "max": 360.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Pitch40 Rotate Speed Up",
+     "default": 5.45,
+     "min": 1.0,
+     "max": 20.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Pitch40 Rotate Speed Down",
+     "default": 0.9,
+     "min": 0.5,
+     "max": 2.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Auto Jump",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Smart",
+     "options": [
+      "Smart",
+      "Simple",
+      "None"
+     ],
+     "default": "None"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Yaw",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 360.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Pitch Lock",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Pitch",
+     "default": 85.0,
+     "min": 0.0,
+     "max": 90.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Restart",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Restart Delay",
+     "default": 7.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Sprint Constantly",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Manual Takeoff",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Elytra Replace",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Replace Durability",
+     "default": 2.0,
+     "min": 1.0,
+     "max": 431.0,
+     "step": 0.1
+    },
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Never",
+     "options": [
+      "Always",
+      "Never",
+      "WaitForGround"
+     ],
+     "default": "WaitForGround"
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Replenish Fireworks",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Replenish Slot",
+     "default": 9.0,
+     "min": 1.0,
+     "max": 9.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Auto Pilot",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Use Fireworks",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Firework Delay",
+     "default": 8.0,
+     "min": 1.0,
+     "max": 20.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Minimum Height",
+     "default": 120.0,
+     "min": -128.0,
+     "max": 260.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "elytra-swap",
+   "name": "Elytra Swap",
+   "description": "Swaps between your chestplate and elytra with one key.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/ElytraSwap",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "key",
+     "source": "KeySetting",
+     "label": "Key",
+     "default": ""
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Swap Back on Landing",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Landing Delay",
+     "default": 4.0,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "entity-control",
+   "name": "Entity Control",
+   "description": "Lets you control rideable entities without a saddle.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/EntityControl",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Boats",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Horses",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Camels",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Pigs",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Striders",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Nautiluses",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Happy Ghasts",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Spoof Saddle",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Max Jump",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Lock Yaw",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Cancel Server Packets",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "entity-speed",
+   "name": "Entity Speed",
+   "description": "Makes you go faster horizontally when riding entities.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/EntitySpeed",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Horizontal Speed",
+     "default": 10.0,
+     "min": 0.0,
+     "max": 50.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Only On Ground",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "In Water",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "fly",
+   "name": "Fly",
+   "description": "Lets you fly.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Fly",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Abilities",
+     "options": [
+      "Abilities",
+      "Velocity"
+     ],
+     "default": "Velocity"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Speed",
+     "default": 0.1,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Vertical Speed Match",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "No Sneak",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "fly-speed",
+   "name": "Fly Speed",
+   "description": "Fly faster with an elytra and in creative mode.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/FlySpeed",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Elytra",
+     "count": 4
+    },
+    {
+     "title": "Creative",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Elytra Boost",
+     "help": "Pushes you forward while gliding with an elytra.",
+     "default": true,
+     "section": "Elytra"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Elytra Speed",
+     "help": "Top speed while gliding, in blocks per second.",
+     "default": 45,
+     "min": 15,
+     "max": 150,
+     "step": 1,
+     "section": "Elytra"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Acceleration",
+     "help": "How fast you reach the top speed.",
+     "default": 6,
+     "min": 1,
+     "max": 30,
+     "step": 1,
+     "section": "Elytra"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Hold Forward",
+     "help": "Only boosts while you hold the forward key.",
+     "default": true,
+     "section": "Elytra"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Creative Flight",
+     "help": "Faster flying in creative and spectator mode.",
+     "default": true,
+     "section": "Creative"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Creative Speed",
+     "help": "Creative flying speed in percent.",
+     "default": 250,
+     "min": 100,
+     "max": 1000,
+     "step": 1,
+     "section": "Creative"
+    }
+   ]
+  },
+  {
+   "id": "jesus",
+   "name": "Jesus",
+   "description": "Walk on liquids and powder snow like Jesus.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Jesus",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Powder Snow",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Solid",
+     "options": [
+      "Solid",
+      "Ignore"
+     ],
+     "default": "Ignore"
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Dip If Burning",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Water Dip On Sneak",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Water Dip On Fall",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Water Dip Fall Height",
+     "default": 4.0,
+     "min": 1.0,
+     "max": 255.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Dip If Resistant",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Lava Dip On Sneak",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Lava Dip On Fall",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Lava Dip Fall Height",
+     "default": 4.0,
+     "min": 1.0,
+     "max": 255.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "kill-aura",
+   "name": "Kill Aura",
+   "description": "Hits the closest player or mob around you on its own.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/KillAura",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Targets",
+     "count": 5
+    },
+    {
+     "title": "Behaviour",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Range",
+     "help": "Players and mobs within this many blocks get hit.",
+     "default": 4,
+     "min": 2,
+     "max": 6,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Charge",
+     "help": "Hits once your attack is charged this many percent. 100 gives full damage.",
+     "default": 100,
+     "min": 10,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Players",
+     "help": "Hits players.",
+     "default": true,
+     "section": "Targets"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Ignore Friends",
+     "help": "Never hits players on your friend list.",
+     "default": true,
+     "section": "Targets"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Mobs",
+     "help": "Hits hostile mobs.",
+     "default": true,
+     "section": "Targets"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Animals",
+     "help": "Hits animals and other peaceful mobs.",
+     "default": false,
+     "section": "Targets"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Through Walls",
+     "help": "Also hits what you cannot see.",
+     "default": false,
+     "section": "Targets"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Rotate",
+     "help": "Turns your view to the target before every hit.",
+     "default": true,
+     "section": "Behaviour"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Weapons Only",
+     "help": "Only hits while you hold a sword, axe, mace or trident.",
+     "default": false,
+     "section": "Behaviour"
+    }
+   ]
+  },
+  {
+   "id": "no-fall",
+   "name": "No Fall",
+   "description": "You take no fall damage.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/NoFall",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "no-jump-delay",
+   "name": "No Jump Delay",
+   "description": "Removes the delay between jumps.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/NoJumpDelay",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Cooldown",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 9.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Variance",
+     "default": 0.0,
+     "min": 0.0,
+     "max": 4.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "name": "Reach",
+   "description": "Lets you hit players and reach blocks from further away.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Reach",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Entity Reach",
+     "help": "Extra reach for hitting players and mobs, in tenths of a block.",
+     "default": 5,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Block Reach",
+     "help": "Extra reach for breaking and placing blocks, in tenths of a block.",
+     "default": 5,
+     "min": 0,
+     "max": 30,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "sneak",
+   "name": "Sneak",
+   "description": "Sneaks for you.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Sneak",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Vanilla",
+     "options": [
+      "Packet",
+      "Vanilla"
+     ],
+     "default": "Vanilla"
+    }
+   ]
+  },
+  {
+   "id": "speed-movement",
+   "name": "Speed",
+   "description": "Modifies your movement speed when moving on the ground.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Speed",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "ModeSetting",
+     "label": "Vanilla",
+     "options": [
+      "Strafe",
+      "Vanilla"
+     ],
+     "default": "Vanilla"
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Vanilla Speed",
+     "default": 5.6,
+     "min": 0.0,
+     "max": 20.0,
+     "step": 0.1
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Strafe Speed",
+     "default": 1.6,
+     "min": 0.0,
+     "max": 3.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Speed Limit",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Timer",
+     "default": 1.0,
+     "min": 0.01,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "In Liquids",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "When Sneaking",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Only On Ground",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "speed-mine",
+   "name": "Speed Mine",
+   "description": "Mines blocks faster. Servers with an anticheat can flag it, so keep the speed low there.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/SpeedMine",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mode",
+     "options": [
+      "Damage",
+      "Haste",
+      "Finish"
+     ],
+     "default": "Damage",
+     "help": "Damage mines every block faster by the speed below. Early Finish breaks the block as soon as it reaches the progress below. Haste gives you a Haste effect that only you can see."
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Speed",
+     "help": "How much faster you mine in percent. 100 is normal speed.",
+     "default": 140,
+     "min": 100,
+     "max": 300,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Finish At",
+     "help": "Progress in percent at which the block breaks.",
+     "default": 75,
+     "min": 40,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Haste Level",
+     "help": "Level of the Haste effect.",
+     "default": 2,
+     "min": 1,
+     "max": 4,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "No Break Delay",
+     "help": "Removes the short pause before you can start on the next block.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "spider",
+   "name": "Spider",
+   "description": "Allows you to climb walls like a spider.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Spider",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Climb Speed",
+     "default": 0.2,
+     "min": 0.0,
+     "max": 10.0,
+     "step": 0.1
+    }
+   ]
+  },
+  {
+   "id": "sprint",
+   "name": "Sprint",
+   "description": "Keeps you sprinting while you move forward, like vanilla Toggle Sprint.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Sprint",
+   "base": "BusModule",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "trident-boost",
+   "name": "Trident Boost",
+   "description": "Boosts you when using riptide with a trident.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/TridentBoost",
+   "base": "BusModule",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "NumberSetting",
+     "label": "Boost",
+     "default": 2.0,
+     "min": 0.1,
+     "max": 10.0,
+     "step": 0.1
+    },
+    {
+     "kind": "toggle",
+     "source": "BooleanSetting",
+     "label": "Out Of Water",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "velocity",
+   "name": "Velocity",
+   "description": "Takes away the knockback you get from hits and explosions.",
+   "category": "movement",
+   "rawCategory": "MOVEMENT",
+   "klass": "dev/sober/modules/Velocity",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Horizontal",
+     "help": "How much of the sideways knockback you still take, in percent.",
+     "default": 0,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Vertical",
+     "help": "How much of the upward knockback you still take, in percent.",
+     "default": 0,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Explosions",
+     "help": "Also takes away the push of explosions.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "cps",
+   "name": "CPS",
+   "description": "Left and right clicks in the last second.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Clicks",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "input-sounds",
+   "name": "Input Sounds",
+   "description": "Honey keys and mouse clicks. Creamy Keys takes priority for keyboard sounds.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Creamy",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Keyboard",
+     "count": 2
+    },
+    {
+     "title": "Mouse",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Key sound",
+     "options": [
+      "Honey",
+      "Mouse"
+     ],
+     "default": "Honey",
+     "help": "Choose a key sound or Off",
+     "section": "Keyboard"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Key volume",
+     "help": "Keyboard volume",
+     "default": 35,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Keyboard"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Mouse sound",
+     "options": [
+      "Honey",
+      "Mouse"
+     ],
+     "default": "Mouse",
+     "help": "Left, right and middle clicks or Off",
+     "section": "Mouse"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Mouse volume",
+     "default": 35,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Mouse"
+    }
+   ]
+  },
+  {
+   "id": "fps-interface",
+   "name": "FPS",
+   "description": "Show frames per second.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Frames",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "hud",
+   "name": "HUD",
+   "description": "Choose Clean, Combat or Explore. Open chat to drag or scroll over widgets to resize.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Hud",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Quick setup",
+     "count": 4
+    },
+    {
+     "title": "Overview",
+     "count": 5
+    },
+    {
+     "title": "Equipment",
+     "count": 4
+    },
+    {
+     "title": "Radar",
+     "count": 6
+    },
+    {
+     "title": "Player list",
+     "count": 3
+    },
+    {
+     "title": "Notifications",
+     "count": 7
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Layout",
+     "options": [
+      "Custom",
+      "Combat"
+     ],
+     "default": "Custom",
+     "help": "Choose a starting layout. Open chat to drag and scroll.",
+     "section": "Quick setup"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Reset layout",
+     "default": false,
+     "section": "Quick setup"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Chat editing",
+     "default": true,
+     "section": "Quick setup"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Snap edges",
+     "default": true,
+     "section": "Quick setup"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Module list",
+     "default": true,
+     "section": "Overview"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Watermark",
+     "default": true,
+     "section": "Overview"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Ping",
+     "default": true,
+     "section": "Overview"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Server",
+     "default": false,
+     "section": "Overview"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Clock",
+     "default": true,
+     "section": "Overview"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Empty slots",
+     "default": true,
+     "section": "Equipment"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Include mobs",
+     "default": true,
+     "section": "Equipment"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Target linger",
+     "help": "Seconds after looking away",
+     "default": 3,
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "section": "Equipment"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Key background",
+     "default": true,
+     "section": "Equipment"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Range",
+     "help": "Radius in blocks",
+     "default": 64,
+     "min": 16,
+     "max": 192,
+     "step": 1,
+     "section": "Radar"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Rotate",
+     "default": true,
+     "section": "Radar"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Players",
+     "default": true,
+     "section": "Radar"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Mobs",
+     "default": false,
+     "section": "Radar"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Chunk grid",
+     "default": true,
+     "section": "Radar"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Radar glass",
+     "default": true,
+     "section": "Radar"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Staff names",
+     "help": "Comma separated names in the player list",
+     "default": "",
+     "section": "Player list"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Rows",
+     "help": "Maximum names",
+     "default": 4,
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "section": "Player list"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Staff alerts",
+     "default": false,
+     "section": "Player list"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Seconds",
+     "help": "Notice duration",
+     "default": 3,
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "section": "Notifications"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Sound",
+     "default": false,
+     "section": "Notifications"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Chime",
+     "options": [
+      "Soft"
+     ],
+     "default": "Soft",
+     "help": "Notification sound",
+     "section": "Notifications"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Volume",
+     "help": "Chime volume",
+     "default": 30,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Notifications"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Liquid Glass",
+     "help": "Refract the world through all widget backgrounds",
+     "default": true,
+     "section": "Notifications"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Glass",
+     "options": [
+      "Night"
+     ],
+     "default": "Night",
+     "help": "Style for all widgets",
+     "section": "Notifications"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "All glass",
+     "help": "Background opacity for all widgets",
+     "default": 55,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Notifications"
+    }
+   ]
+  },
+  {
+   "id": "keyboard",
+   "name": "Keyboard",
+   "description": "Movement binds and keys held in gameplay only.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Keyboard",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "coordinates-interface",
+   "name": "Coordinates",
+   "description": "Show your current block X Y Z.",
+   "category": "interface",
+   "rawCategory": null,
+   "klass": "dusk/cord/ClientWidgets$Position",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "activity-inspector",
+   "name": "Activity Inspector",
+   "description": "Flag nearby grass and kelp changes. Flagged chunks show as sus chunks on the surface. Signals may be natural.",
+   "category": "world",
+   "rawCategory": null,
+   "klass": "dusk/cord/FieldKit$Activity",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Signals",
+     "count": 3
+    },
+    {
+     "title": "Sus chunks",
+     "count": 4
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Grass patches",
+     "default": true,
+     "section": "Signals"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Grass blocks",
+     "default": false,
+     "section": "Signals"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Kelp changes",
+     "default": true,
+     "section": "Signals"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Show chunks",
+     "default": true,
+     "section": "Sus chunks"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Chat alerts",
+     "default": false,
+     "section": "Sus chunks"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Mark here",
+     "default": false,
+     "section": "Sus chunks"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Clear marks",
+     "default": false,
+     "section": "Sus chunks"
+    }
+   ]
+  },
+  {
+   "id": "block-esp",
+   "name": "Block ESP",
+   "description": "Select ores, building blocks or custom IDs.",
+   "category": "world",
+   "rawCategory": null,
+   "klass": "dusk/cord/FieldKit$Blocks",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "block-entity-debug",
+   "name": "Block Entity Debug",
+   "description": "Highlight loaded block entities and inspect updates locally.",
+   "category": "world",
+   "rawCategory": null,
+   "klass": "dusk/cord/FieldKit$Debug",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Updates",
+     "count": 3
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Print updates",
+     "default": false,
+     "section": "Updates"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Show NBT",
+     "default": false,
+     "section": "Updates"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Deduplicate",
+     "default": true,
+     "section": "Updates"
+    }
+   ]
+  },
+  {
+   "id": "storage-esp",
+   "name": "Storage ESP",
+   "description": "Highlight selected containers in loaded chunks.",
+   "category": "world",
+   "rawCategory": null,
+   "klass": "dusk/cord/FieldKit$Storage",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "description": "Spotify player card. Links to the Spotify app on Windows by itself, no sign in. Open chat to use the buttons.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dev/sober/modules/sc/ScSpotify",
+   "base": "ScWidget",
+   "sections": [
+    {
+     "title": "Card",
+     "count": 7
+    },
+    {
+     "title": "Card Colors",
+     "count": 5
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Album Art",
+     "help": "Shows the cover of the song.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Equalizer",
+     "help": "Little moving bars in the corner while music plays.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Progress Bar",
+     "help": "Shows the time and a bar you can click to jump in the song.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Buttons",
+     "help": "Shuffle, back, play and pause, next and repeat.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Volume Bar",
+     "help": "Shows Spotify's own volume next to the buttons.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Minecraft Font",
+     "help": "Uses Minecraft's pixel font on the card.",
+     "default": true,
+     "section": "Card"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Volume Step",
+     "help": "How much one scroll on the volume bar changes the volume, in percent.",
+     "default": 5,
+     "min": 1,
+     "max": 20,
+     "step": 1,
+     "section": "Card"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Title Color",
+     "help": "Color of the song title.",
+     "default": "#ffffff",
+     "alpha": 1.0,
+     "section": "Card Colors"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Artist Color",
+     "help": "Color of the artist name and times.",
+     "default": "#b2b8c6",
+     "alpha": 1.0,
+     "section": "Card Colors"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Accent Color",
+     "help": "Play button, progress bar, equalizer and active shuffle or repeat.",
+     "default": "#ff8fab",
+     "alpha": 1.0,
+     "section": "Card Colors"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Button Color",
+     "help": "Color of the other buttons and the volume bar.",
+     "default": "#e2e6ee",
+     "alpha": 1.0,
+     "section": "Card Colors"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Card Tint",
+     "help": "Color laid over the glass. Turn the alpha up for a solid card.",
+     "default": "#14121e",
+     "alpha": 0.24,
+     "section": "Card Colors"
+    }
+   ]
+  },
+  {
+   "id": "atmosphere",
+   "name": "Atmosphere",
+   "description": "Local rain or snowfall with wind and ground effects.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Atmosphere",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Precipitation",
+     "count": 1
+    },
+    {
+     "title": "Surfaces",
+     "count": 2
+    },
+    {
+     "title": "Storm",
+     "count": 1
+    },
+    {
+     "title": "Sound",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Precipitation",
+     "options": [
+      "Rain"
+     ],
+     "default": "Rain",
+     "help": "Select a preset."
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Range",
+     "help": "Distance in blocks.",
+     "default": 24,
+     "min": 8,
+     "max": 40,
+     "step": 1,
+     "section": "Precipitation"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Ground effects",
+     "help": "Wet surfaces or snow cover.",
+     "default": true,
+     "section": "Surfaces"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Reflections",
+     "help": "Reflect scenery in the rain.",
+     "default": true,
+     "section": "Surfaces"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Thunderstorm",
+     "help": "Add lightning and distant thunder during rain.",
+     "default": false,
+     "section": "Storm"
+    },
+    {
+     "kind": "toggle",
+     "source": "flag",
+     "label": "Ambient sounds",
+     "help": "Rain, snow and wind.",
+     "default": true,
+     "section": "Sound"
+    }
+   ]
+  },
+  {
+   "id": "fullbright",
+   "name": "Fullbright",
+   "description": "Brighten dark areas without changing video settings.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Fullbright",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Brightness",
+     "help": "Minimum light level in dark areas.",
+     "default": 100,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "item-glow",
+   "name": "Item Glow",
+   "description": "Light up held items, hands, dropped items and creatures.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/ItemGlow",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Look",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Colour",
+     "help": "Base colour for custom glow.",
+     "default": "#62adff",
+     "alpha": 1.0,
+     "section": "Look"
+    }
+   ]
+  },
+  {
+   "id": "custom-name-tags",
+   "name": "Custom Name Tags",
+   "description": "Style names, health and nearby item labels.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Plates",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "options": [
+      "Glass",
+      "Minimal"
+     ],
+     "default": "Glass",
+     "help": "Frosted glass, a solid pill or only the name"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Faces",
+     "help": "Their face next to the name (mobs get an icon)",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Health",
+     "options": [
+      "Bar",
+      "Hearts"
+     ],
+     "default": "Bar",
+     "help": "A line along the tag, or hearts as a number"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Below name",
+     "help": "The line a server shows under names, like a score",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Your own tag",
+     "help": "See your own tag in third person",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Named mobs",
+     "help": "Pets and every other mob with a name",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Dropped items",
+     "options": [
+      "Nearby",
+      "Off",
+      "Looking At"
+     ],
+     "default": "Nearby",
+     "help": "Name and amount above items on the ground"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Item range",
+     "help": "How far away loaded item tags show, including through walls",
+     "default": 12,
+     "min": 4,
+     "max": 128,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Group piles",
+     "help": "Items lying together share one card",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Size (%)",
+     "default": 100,
+     "min": 50,
+     "max": 200,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Shrink with distance (%)",
+     "help": "At 0% every tag keeps the same size",
+     "default": 60,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Background opacity (%)",
+     "default": 80,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Font",
+     "options": [
+      "Sober"
+     ],
+     "default": "Sober",
+     "help": "Sober or Minecraft lettering"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Team colours",
+     "help": "Names in the colours the server gives them",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Through walls",
+     "options": [
+      "Dim",
+      "Show",
+      "Hide"
+     ],
+     "default": "Dim",
+     "help": "Players, mobs and dropped items behind blocks; sneaking tags stay hidden"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Player & mob range",
+     "help": "Maximum distance for player and mob tags",
+     "default": 128,
+     "min": 4,
+     "max": 512,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "low-fire",
+   "name": "Low Fire",
+   "description": "Lower the fire overlay without changing fire in the world.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/PlayerTools$Fire",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Fire height (%)",
+     "help": "Height of the first-person flames. 100 is vanilla.",
+     "default": 30,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "spotify-visuals",
+   "name": "Spotify",
+   "description": "Now playing from the Spotify desktop app on Windows.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/StreamHud$Player",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Sky Lyrics",
+     "help": "Send track title and artist to LRCLIB for synced lyrics in the sky.",
+     "default": false
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Recent tracks",
+     "help": "Show up to three previous tracks from this session.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Horizontal (%)",
+     "help": "Position across the screen.",
+     "default": 50,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Vertical (%)",
+     "help": "Position down the screen.",
+     "default": 2,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Sky angle",
+     "help": "Height of the lyric line above the horizon.",
+     "default": 20,
+     "min": 5,
+     "max": 65,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Lyrics offset (ms)",
+     "help": "Positive values show lines earlier.",
+     "default": 0,
+     "min": -3000,
+     "max": 3000,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "cosmetics",
+   "name": "Cosmetics",
+   "description": "Wear animated wings and festive hats on your player.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Wardrobe",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Christmas",
+     "count": 5
+    }
+   ],
+   "settings": [
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Wings",
+     "help": "Animated wings on your back.",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Wing design",
+     "options": [
+      "Seraph"
+     ],
+     "default": "Seraph",
+     "help": "Choose the shape of your wings."
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Wing colour",
+     "help": "Tint your wings.",
+     "default": "#8b5cf6"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Size (%)",
+     "help": "Wingspan.",
+     "default": 100,
+     "min": 50,
+     "max": 160,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Glow (%)",
+     "help": "Wing brightness in the dark.",
+     "default": 70,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "At rest",
+     "options": [
+      "Folded"
+     ],
+     "default": "Folded",
+     "help": "How your wings rest."
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Beat on jump",
+     "help": "Beat your wings twice when jumping.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Replace elytra",
+     "help": "Show wings in place of the elytra.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Christmas Hat",
+     "help": "Wear a festive hat.",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Hat design",
+     "options": [
+      "Santa"
+     ],
+     "default": "Santa",
+     "help": "Choose your festive hat."
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Hat colour",
+     "help": "Tint Frost or Beanie.",
+     "default": "#8b5cf6"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Floppy",
+     "help": "Let the tip and pompom swing.",
+     "default": true
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Sound style",
+     "options": [
+      "Creamy"
+     ],
+     "default": "Creamy",
+     "help": "Keyboard sound."
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Keyboard volume (%)",
+     "help": "Key press volume.",
+     "default": 70,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Release volume (%)",
+     "help": "Relative to the press.",
+     "default": 85,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Pitch (%)",
+     "help": "Lower or brighten the sound.",
+     "default": 100,
+     "min": 88,
+     "max": 112,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Variation (%)",
+     "help": "Small changes in pitch.",
+     "default": 2,
+     "min": 0,
+     "max": 8,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "creamy-keys",
+   "name": "Creamy Keys",
+   "description": "Keyboard press and release sounds.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Wardrobe$Keys",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Sound style",
+     "options": [
+      "Creamy"
+     ],
+     "default": "Creamy",
+     "help": "Keyboard sound."
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Keyboard volume (%)",
+     "help": "Key press volume.",
+     "default": 70,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Release volume (%)",
+     "help": "Relative to the press.",
+     "default": 85,
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Pitch (%)",
+     "help": "Lower or brighten the sound.",
+     "default": 100,
+     "min": 88,
+     "max": 112,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Variation (%)",
+     "help": "Small changes in pitch.",
+     "default": 2,
+     "min": 0,
+     "max": 8,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "shockwave",
+   "name": "Shockwave",
+   "description": "Send a ripple of light across the ground when you land.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Wave",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Look",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Palette",
+     "options": [
+      "Accent",
+      "Custom"
+     ],
+     "default": "Accent",
+     "help": "Choose the wave colours.",
+     "section": "Look"
+    },
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Colour",
+     "help": "Base colour for custom waves.",
+     "default": "#62adff",
+     "alpha": 1.0,
+     "section": "Look"
+    }
+   ]
+  },
+  {
+   "id": "clear-view",
+   "name": "Clear View",
+   "description": "Choose which weather and fluid effects to clear.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/cord/ClearView",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "shaders",
+   "name": "Shaders",
+   "description": "Lumen lighting, contact shadows and block detail.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/cord/Shaders",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Look",
+     "options": [
+      "Natural"
+     ],
+     "default": "Natural",
+     "help": "Natural daylight, warm Amber or cool Alpine"
+    }
+   ]
+  }
+ ]
+}

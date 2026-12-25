@@ -1,0 +1,3186 @@
+[
+ {
+  "class": "dev/sober/combat/mix/Controls",
+  "targets": [
+   "class_310"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1536"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1583"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1590"
+    ],
+    "desc": "(ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/Crystals",
+  "targets": [
+   "class_636"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_2918"
+    ],
+    "desc": "(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/SlotAccess",
+  "targets": [
+   "class_465"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$focusedSlot",
+    "desc": "()Lnet/minecraft/class_1735;",
+    "value": "field_2787"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/Standing",
+  "targets": [
+   "class_1309"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_55694"
+    ],
+    "desc": "(Lnet/minecraft/class_4050;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/Sync",
+  "targets": [
+   "class_636"
+  ],
+  "inject": [
+   {
+    "ann": "Invoker",
+    "method": "sober$sync",
+    "desc": "()V",
+    "value": "method_2911"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/Targeting",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5871"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/combat/mix/Totems",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11148"
+    ],
+    "desc": "(Lnet/minecraft/class_2663;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/BlockCollisionAccessor",
+  "targets": [
+   "class_4970"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$elytraFlyHasCollision",
+    "desc": "()Z",
+    "value": "field_23159"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ChunkGeneratorAccessor",
+  "targets": [
+   "class_2794"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$indexedFeatures",
+    "desc": "()Ljava/util/function/Supplier;",
+    "value": "field_39412"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ChunkLightProviderAccessor",
+  "targets": [
+   "class_3558"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$getLightStorage",
+    "desc": "()Lnet/minecraft/class_3560;",
+    "value": "field_15793"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ChunkToNibbleArrayMapAccessor",
+  "targets": [
+   "class_3556"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$getArrays",
+    "desc": "()Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;",
+    "value": "field_15791"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ClientPlayerEntityMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_6007"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ClientPlayerStateAccessor",
+  "targets": [
+   "class_746"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$wasSprinting",
+    "desc": "()Z",
+    "value": "field_3919"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$lastSentInput",
+    "desc": "()Lnet/minecraft/class_10185;",
+    "value": "field_54156"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/ClientWorldAccessor",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$atmosphereSkyFlash",
+    "desc": "()I",
+    "value": "field_21526"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$blockStatePredictionHandler",
+    "desc": "()Lnet/minecraft/class_7202;",
+    "value": "field_37951"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/DialogScreenAccessor",
+  "targets": [
+   "class_11473"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$dialog",
+    "desc": "()Lnet/minecraft/class_11419;",
+    "value": "field_60761"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/EntityMixin",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5784"
+    ],
+    "desc": "(Lnet/minecraft/class_1313;Lnet/minecraft/class_243;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/GameRendererAccessor",
+  "targets": [
+   "class_757"
+  ],
+  "inject": [
+   {
+    "ann": "Invoker",
+    "method": "sober$getFov",
+    "desc": "(Lnet/minecraft/class_4184;FZ)F",
+    "value": "method_3196"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$getFogRenderer",
+    "desc": "()Lnet/minecraft/class_758;",
+    "value": "field_60793"
+   },
+   {
+    "ann": "Invoker",
+    "method": "sober$shouldRenderBlockOutline",
+    "desc": "()Z",
+    "value": "method_3202"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$getGuiRenderer",
+    "desc": "()Lnet/minecraft/class_11228;",
+    "value": "field_59965"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/HudEventsMixin",
+  "targets": [
+   "class_329"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1753"
+    ],
+    "desc": "(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ],
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/InGameHudMixin",
+  "targets": [
+   "class_329"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1757(Lnet/minecraft/class_332;Lnet/minecraft/class_266;)V"
+    ],
+    "desc": "(Lnet/minecraft/class_332;Lnet/minecraft/class_266;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/InteractionManagerAccessor",
+  "targets": [
+   "class_636"
+  ],
+  "inject": [
+   {
+    "ann": "Invoker",
+    "method": "sober$elytraFlySyncSelected",
+    "desc": "()V",
+    "value": "method_2911"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$breakingProgress",
+    "desc": "()F",
+    "value": "field_3715"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$setBreakingProgress",
+    "desc": "(F)V",
+    "value": "field_3715"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$setBreakingCooldown",
+    "desc": "(I)V",
+    "value": "field_3716"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$breakingPos",
+    "desc": "()Lnet/minecraft/class_2338;",
+    "value": "field_3714"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$breaking",
+    "desc": "()Z",
+    "value": "field_3717"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/KeyboardInputMixin",
+  "targets": [
+   "class_743"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3129"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/LightStorageAccessor",
+  "targets": [
+   "class_3560"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$getStorage",
+    "desc": "()Lnet/minecraft/class_3556;",
+    "value": "field_15796"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/MouseEventsMixin",
+  "targets": [
+   "class_312"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1601"
+    ],
+    "desc": "(JLnet/minecraft/class_11910;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/NameProtectMixin",
+  "targets": [
+   "class_5223"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "*(Ljava/lang/String;ILnet/minecraft/class_2583;Lnet/minecraft/class_2583;Lnet/minecraft/class_5224;)Z",
+     "method_27479(Ljava/lang/String;Lnet/minecraft/class_2583;Lnet/minecraft/class_5224;)Z"
+    ],
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "HEAD"
+     }
+    },
+    "argsOnly": 1,
+    "ordinal": 0,
+    "require": 0,
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/PlayerListHudAccessor",
+  "targets": [
+   "class_355"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$getHeader",
+    "desc": "()Lnet/minecraft/class_2561;",
+    "value": "field_2153"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$getFooter",
+    "desc": "()Lnet/minecraft/class_2561;",
+    "value": "field_2154"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/PortedBlockUpdateMixin",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_41928"
+    ],
+    "desc": "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/PortedLightFeedMixin",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11143"
+    ],
+    "desc": "(Lnet/minecraft/class_2676;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/TickEventsMixin",
+  "targets": [
+   "class_310"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1574"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "require": 0
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1574"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/WorldEventsMixin",
+  "targets": [
+   "class_761"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lnet/minecraft/class_4604;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lnet/minecraft/class_4604;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lnet/minecraft/class_863;method_23099(Lnet/minecraft/class_4604;DDDF)V"
+     }
+    },
+    "index": 0,
+    "require": 0
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ],
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/BoatNoclipMixin",
+  "targets": [
+   "class_10255"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_30949"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/CriticalsMixin",
+  "targets": [
+   "class_636"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_2918"
+    ],
+    "desc": "(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/ElytraFlyMixin",
+  "targets": [
+   "class_1309"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_6128"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/EntityControlBoatMixin",
+  "targets": [
+   "class_10255"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dev/sober/mixin/feature/EntityControlEntityMixin",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "method_5784"
+    ],
+    "desc": "(Lnet/minecraft/class_243;Lnet/minecraft/class_1313;)Lnet/minecraft/class_243;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "HEAD"
+     }
+    },
+    "argsOnly": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/EntityControlMobMixin",
+  "targets": [
+   "class_1308"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_66672"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/EntityControlPlayerMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_3151"
+    ],
+    "desc": "(F)F",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/FlyEntityMixin",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_5799"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_5771"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/FlyPlayerMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_5715"
+    ],
+    "desc": "(Z)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/JesusCollisionMixin",
+  "targets": [
+   "class_5329"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dev/sober/mixin/feature/JesusEntityMixin",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5700"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5764"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/JesusFluidMixin",
+  "targets": [
+   "class_1309"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_26319"
+    ],
+    "desc": "(ZLnet/minecraft/class_3610;)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/JesusPowderSnowMixin",
+  "targets": [
+   "class_5635"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_32355"
+    ],
+    "desc": "(ZLnet/minecraft/class_1297;)Z",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/KeyEventsMixin",
+  "targets": [
+   "class_309"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1466"
+    ],
+    "desc": "(JILnet/minecraft/class_11908;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/NetworkEventsMixin",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11120"
+    ],
+    "desc": "(Lnet/minecraft/class_2678;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11128"
+    ],
+    "desc": "(Lnet/minecraft/class_2672;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11136"
+    ],
+    "desc": "(Lnet/minecraft/class_2626;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11100"
+    ],
+    "desc": "(Lnet/minecraft/class_2637;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11143"
+    ],
+    "desc": "(Lnet/minecraft/class_2676;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11132"
+    ],
+    "desc": "(Lnet/minecraft/class_2743;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/NoJumpDelayMixin",
+  "targets": [
+   "class_1309"
+  ],
+  "inject": [],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_6228",
+    "desc": "I"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/PacketEventsMixin",
+  "targets": [
+   "class_2535"
+  ],
+  "inject": [
+   {
+    "ann": "Shadow",
+    "method": "method_10758",
+    "desc": "()Z"
+   },
+   {
+    "ann": "Shadow",
+    "method": "method_36121",
+    "desc": "()Lnet/minecraft/class_2598;"
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_10770(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/class_2596;)V"
+    ],
+    "desc": "(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/class_2596;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_52906(Lnet/minecraft/class_2596;Lio/netty/channel/ChannelFutureListener;Z)V"
+    ],
+    "desc": "(Lnet/minecraft/class_2596;Lio/netty/channel/ChannelFutureListener;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/PlayerAttackMixin",
+  "targets": [
+   "class_1657"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_7324"
+    ],
+    "desc": "(Lnet/minecraft/class_1297;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_49484"
+    ],
+    "desc": "(F)F",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/PlayerMoveEventsMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dev/sober/mixin/feature/ReachMixin",
+  "targets": [
+   "class_1657"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_55755"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_55754"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/SneakInputMixin",
+  "targets": [
+   "class_743"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3129"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/SneakInteractMixin",
+  "targets": [
+   "class_2824"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "<init>(IZLnet/minecraft/class_2824$class_5906;)V"
+    ],
+    "desc": "(Z)Z",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "HEAD"
+     }
+    },
+    "ordinal": 0,
+    "argsOnly": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/SneakPlayerMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dev/sober/mixin/feature/SpeedMixin",
+  "targets": [
+   "class_746"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "method_5784"
+    ],
+    "desc": "(Lnet/minecraft/class_243;Lnet/minecraft/class_1313;)Lnet/minecraft/class_243;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "HEAD"
+     }
+    },
+    "argsOnly": 1
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/TimerMixin",
+  "targets": [
+   "class_9779$class_9781"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_60639(J)I"
+    ],
+    "desc": "(JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "FIELD",
+       "target": "Lnet/minecraft/class_9779$class_9781;field_51962:J",
+       "opcode": 181
+      }
+     }
+    ]
+   }
+  ],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_51958",
+    "desc": "F"
+   }
+  ]
+ },
+ {
+  "class": "dev/sober/mixin/feature/TridentBoostMixin",
+  "targets": [
+   "class_1835"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dev/sober/mixin/feature/VelocityMixin",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11132"
+    ],
+    "desc": "(Lnet/minecraft/class_2743;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11124"
+    ],
+    "desc": "(Lnet/minecraft/class_2664;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11124"
+    ],
+    "desc": "(Lnet/minecraft/class_2664;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/airhooks/FreshBlock",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_8413"
+    ],
+    "desc": "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/airhooks/M1786",
+  "targets": [
+   "class_9976"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62315"
+    ],
+    "desc": "(Lnet/minecraft/class_1937;IFLnet/minecraft/class_243;Lnet/minecraft/class_12077;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62319"
+    ],
+    "desc": "(Lnet/minecraft/class_638;Lnet/minecraft/class_4184;ILnet/minecraft/class_4066;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/airhooks/M1787",
+  "targets": [
+   "class_757"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3188"
+    ],
+    "desc": "(Lnet/minecraft/class_9779;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "INVOKE",
+       "target": "Lnet/minecraft/class_761;method_22710(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
+       "shift": "At$Shift.AFTER"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/airhooks/M1788",
+  "targets": [
+   "class_761"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62201"
+    ],
+    "desc": "(Lnet/minecraft/class_9909;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62201"
+    ],
+    "desc": "(Lnet/minecraft/class_9909;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_53081",
+    "desc": "Lnet/minecraft/class_9960;"
+   }
+  ]
+ },
+ {
+  "class": "dusk/airhooks/SnowBlast",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11124(Lnet/minecraft/class_2664;)V"
+    ],
+    "desc": "(Lnet/minecraft/class_2664;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/camhooks/CameraMixin",
+  "targets": [
+   "class_4184"
+  ],
+  "inject": [
+   {
+    "ann": "Shadow",
+    "method": "method_19325",
+    "desc": "(FF)V"
+   },
+   {
+    "ann": "Shadow",
+    "method": "method_19322",
+    "desc": "(Lnet/minecraft/class_243;)V"
+   },
+   {
+    "ann": "Shadow",
+    "method": "method_19324",
+    "desc": "(FFF)V"
+   },
+   {
+    "ann": "Shadow",
+    "method": "method_19318",
+    "desc": "(F)F"
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_19321"
+    ],
+    "desc": "(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_18722",
+    "desc": "F"
+   },
+   {
+    "ann": "Shadow",
+    "field": "field_18721",
+    "desc": "F"
+   }
+  ]
+ },
+ {
+  "class": "dusk/camhooks/EntityLookMixin",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5872"
+    ],
+    "desc": "(DDLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/camhooks/GameRendererMixin",
+  "targets": [
+   "class_757"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dusk/camhooks/KeyboardInputMixin",
+  "targets": [
+   "class_743"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3129"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/camhooks/MouseMixin",
+  "targets": [
+   "class_312"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1598"
+    ],
+    "desc": "(JDDLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "require": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/ChatEditor",
+  "targets": [
+   "class_408"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_25394"
+    ],
+    "desc": "(Lnet/minecraft/class_332;IIFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_25402"
+    ],
+    "desc": "(Lnet/minecraft/class_11909;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_25401"
+    ],
+    "desc": "(DDDDLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/ClearFog",
+  "targets": [
+   "class_758"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_71652"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/ClearOverlay",
+  "targets": [
+   "class_4603"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_23069"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "remap": 0
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_23070"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/ClearRain",
+  "targets": [
+   "class_9976"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62320"
+    ],
+    "desc": "(Lnet/minecraft/class_4597;Lnet/minecraft/class_243;Lnet/minecraft/class_12077;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62319"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/FieldSignals",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_16109"
+    ],
+    "desc": "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lnet/minecraft/class_2680;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/FieldUpdates",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11094"
+    ],
+    "desc": "(Lnet/minecraft/class_2622;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/GlassAccess",
+  "targets": [
+   "class_332"
+  ],
+  "inject": [
+   {
+    "ann": "Invoker",
+    "method": "sober$glass",
+    "desc": "(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/textures/GpuTextureView;Lnet/minecraft/class_12137;IIIIFFFFI)V",
+    "value": "method_70847"
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/HudClock",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11079"
+    ],
+    "desc": "(Lnet/minecraft/class_2761;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/KeyboardHook",
+  "targets": [
+   "class_309"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1466"
+    ],
+    "desc": "(JILnet/minecraft/class_11908;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/MouseHook",
+  "targets": [
+   "class_312"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1601"
+    ],
+    "desc": "(JLnet/minecraft/class_11910;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/PearlHook",
+  "targets": [
+   "class_1776"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_7836"
+    ],
+    "desc": "(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/cord/input/ToyHook",
+  "targets": [
+   "class_922"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_4054(Lnet/minecraft/class_10042;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"
+    ],
+    "desc": "(Lnet/minecraft/class_10042;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/impact/Light",
+  "targets": [
+   "class_765"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_3313"
+    ],
+    "desc": "(F)F",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lcom/mojang/blaze3d/buffers/Std140Builder;putFloat(F)Lcom/mojang/blaze3d/buffers/Std140Builder;",
+      "ordinal": 0
+     }
+    },
+    "index": 0
+   },
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_3313"
+    ],
+    "desc": "(F)F",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lcom/mojang/blaze3d/buffers/Std140Builder;putFloat(F)Lcom/mojang/blaze3d/buffers/Std140Builder;",
+      "ordinal": 3
+     }
+    },
+    "index": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/impact/PearlGone",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_2945"
+    ],
+    "desc": "(ILnet/minecraft/class_1297$class_5529;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/impact/PearlHit",
+  "targets": [
+   "class_1684"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_7488"
+    ],
+    "desc": "(Lnet/minecraft/class_239;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/Hit",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_49034"
+    ],
+    "desc": "(Lnet/minecraft/class_8143;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1605",
+  "targets": [
+   "class_630"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "soberGlow$cubes",
+    "desc": "()Ljava/util/List;",
+    "value": "field_3663"
+   },
+   {
+    "ann": "Accessor",
+    "method": "soberGlow$children",
+    "desc": "()Ljava/util/Map;",
+    "value": "field_3661"
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1670",
+  "targets": [
+   "class_898"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_72977"
+    ],
+    "desc": "(Lnet/minecraft/class_1297;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1671",
+  "targets": [
+   "class_757"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3188"
+    ],
+    "desc": "(Lnet/minecraft/class_9779;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "INVOKE",
+       "target": "Lnet/minecraft/class_4603;method_23067(ZFLnet/minecraft/class_11659;)V"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1672",
+  "targets": [
+   "class_759"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dusk/lighthooks/M1673",
+  "targets": [
+   "class_761"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1674",
+  "targets": [
+   "class_4618"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_73477"
+    ],
+    "desc": "(Lnet/minecraft/class_1921;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_61740",
+    "desc": "I"
+   }
+  ]
+ },
+ {
+  "class": "dusk/lighthooks/M1677",
+  "targets": [
+   "class_1921"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "soberGlow$setup",
+    "desc": "()Lnet/minecraft/class_12247;",
+    "value": "field_64013"
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/CloudHook",
+  "targets": [
+   "class_315"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1632"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/FinishTexture",
+  "targets": [
+   "class_12247"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_75926"
+    ],
+    "desc": "(Lnet/minecraft/class_2960;)Lnet/minecraft/class_2960;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lnet/minecraft/class_1060;method_4619(Lnet/minecraft/class_2960;)Lnet/minecraft/class_1044;"
+     }
+    },
+    "index": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/GlintDraw",
+  "targets": [
+   "class_11228"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_70889"
+    ],
+    "desc": "(Lnet/minecraft/class_11540;Lnet/minecraft/class_4587;IIILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_70889"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/GlintQueue",
+  "targets": [
+   "class_11246"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_70920"
+    ],
+    "desc": "(Lnet/minecraft/class_11245;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/Items",
+  "targets": [
+   "class_10442"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "method_65596"
+    ],
+    "desc": "(Lnet/minecraft/class_2960;)Lnet/minecraft/class_2960;",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "STORE"
+     }
+    },
+    "ordinal": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/LocalProfile",
+  "targets": [
+   "class_640"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_52810"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/Outfit",
+  "targets": [
+   "class_742"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_52814"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/PlateEntity",
+  "targets": [
+   "class_897"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62425"
+    ],
+    "desc": "(Lnet/minecraft/class_1297;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/PlateHud",
+  "targets": [
+   "class_329"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1753"
+    ],
+    "desc": "(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/Shine",
+  "targets": [
+   "class_1799"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_7958"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/SkyHook",
+  "targets": [
+   "class_9975"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyVariable",
+    "method": [
+     "method_62302"
+    ],
+    "desc": "(I)I",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "HEAD"
+     }
+    },
+    "argsOnly": 1,
+    "ordinal": 0
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62302"
+    ],
+    "desc": "(ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62306",
+     "method_62307"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "close"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/Speed",
+  "targets": [
+   "class_12250"
+  ],
+  "inject": [
+   {
+    "ann": "Redirect",
+    "method": [
+     "method_76031"
+    ],
+    "desc": "(Ljava/lang/Double;)D",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Ljava/lang/Double;doubleValue()D"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "class": "dusk/mix/Strength",
+  "targets": [
+   "class_757"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_3192"
+    ],
+    "desc": "(D)D",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lnet/minecraft/class_11284;method_71116(IIDJLnet/minecraft/class_9779;ILnet/minecraft/class_4184;Z)V"
+     }
+    },
+    "index": 2
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/AnchorSparks",
+  "targets": [
+   "class_4969"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dusk/optics/hooks/AspectView",
+  "targets": [
+   "class_757"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dusk/optics/hooks/BlastDebris",
+  "targets": [
+   "class_638"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_73228"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/FirePalette",
+  "targets": [
+   "class_324"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1689"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/FlameModel",
+  "targets": [
+   "class_773"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyReturnValue",
+    "method": [
+     "method_3335"
+    ],
+    "desc": "(Lnet/minecraft/class_1087;Lnet/minecraft/class_2680;)Lnet/minecraft/class_1087;",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/QuietParticles",
+  "targets": [
+   "class_702"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3056"
+    ],
+    "desc": "(Lnet/minecraft/class_2394;DDDDDDLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1,
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/Smoke",
+  "targets": [
+   "class_4770"
+  ],
+  "inject": []
+ },
+ {
+  "class": "dusk/optics/hooks/TotemPop",
+  "targets": [
+   "class_4603"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArgs",
+    "method": [
+     "method_70939"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/invoke/arg/Args;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "INVOKE",
+       "target": "Lnet/minecraft/class_4587;method_22905(FFF)V"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ],
+  "shadows": [
+   {
+    "ann": "Shadow",
+    "field": "field_59972",
+    "desc": "Lnet/minecraft/class_1799;"
+   }
+  ]
+ },
+ {
+  "class": "dusk/optics/hooks/VisualUpdate",
+  "targets": [
+   "class_310"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1574"
+    ],
+    "desc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ],
+    "remap": 0
+   }
+  ]
+ },
+ {
+  "class": "dusk/playerhooks/FireOverlay",
+  "targets": [
+   "class_4603"
+  ],
+  "inject": [
+   {
+    "ann": "ModifyArg",
+    "method": [
+     "method_23070"
+    ],
+    "desc": "(F)F",
+    "at": {
+     "type": "At",
+     "values": {
+      "value": "INVOKE",
+      "target": "Lnet/minecraft/class_4587;method_46416(FFF)V"
+     }
+    },
+    "index": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/playerhooks/MinecraftClientAccessor",
+  "targets": [
+   "class_310"
+  ],
+  "inject": [
+   {
+    "ann": "Accessor",
+    "method": "sober$getItemUseCooldown",
+    "desc": "()I",
+    "value": "field_1752"
+   },
+   {
+    "ann": "Accessor",
+    "method": "sober$setItemUseCooldown",
+    "desc": "(I)V",
+    "value": "field_1752"
+   }
+  ]
+ },
+ {
+  "class": "dusk/playerhooks/TabRole",
+  "targets": [
+   "class_355"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1918"
+    ],
+    "desc": "(Lnet/minecraft/class_640;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "RETURN"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/wavehooks/M1692",
+  "targets": [
+   "class_1297"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_5623"
+    ],
+    "desc": "(DZLnet/minecraft/class_2680;Lnet/minecraft/class_2338;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "INVOKE",
+       "target": "Lnet/minecraft/class_2248;method_9554(Lnet/minecraft/class_1937;Lnet/minecraft/class_2680;Lnet/minecraft/class_2338;Lnet/minecraft/class_1297;D)V"
+      }
+     }
+    ]
+   },
+   {
+    "ann": "Inject",
+    "method": [
+     "method_51297"
+    ],
+    "desc": "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wavehooks/M1693",
+  "targets": [
+   "class_757"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_3188"
+    ],
+    "desc": "(Lnet/minecraft/class_9779;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "INVOKE",
+       "target": "Lnet/minecraft/class_761;method_22710(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
+       "shift": "At$Shift.AFTER"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wavehooks/M1695",
+  "targets": [
+   "class_761"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_22710"
+    ],
+    "desc": "(Lnet/minecraft/class_9922;Lnet/minecraft/class_9779;ZLnet/minecraft/class_4184;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wavehooks/M1696",
+  "targets": [
+   "class_634"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_11124"
+    ],
+    "desc": "(Lnet/minecraft/class_2664;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/Keys",
+  "targets": [
+   "class_309"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_1466"
+    ],
+    "desc": "(JILnet/minecraft/class_11908;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/M1423",
+  "targets": [
+   "class_1007"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "<init>"
+    ],
+    "desc": "(Lnet/minecraft/class_5617$class_5618;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/M1439",
+  "targets": [
+   "class_922"
+  ],
+  "inject": [
+   {
+    "ann": "Invoker",
+    "method": "soberWear$addLayer",
+    "desc": "(Lnet/minecraft/class_3887;)Z",
+    "value": "method_4046"
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/M1790",
+  "targets": [
+   "class_979"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_17161(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10034;FF)V"
+    ],
+    "desc": "(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;ILnet/minecraft/class_10034;FFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "HEAD"
+      }
+     }
+    ],
+    "cancellable": 1
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/M1791",
+  "targets": [
+   "class_1007"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "<init>"
+    ],
+    "desc": "(Lnet/minecraft/class_5617$class_5618;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "dusk/wearhooks/Steps",
+  "targets": [
+   "class_591"
+  ],
+  "inject": [
+   {
+    "ann": "Inject",
+    "method": [
+     "method_62110(Lnet/minecraft/class_10055;)V"
+    ],
+    "desc": "(Lnet/minecraft/class_10055;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+    "at": [
+     {
+      "type": "At",
+      "values": {
+       "value": "TAIL"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

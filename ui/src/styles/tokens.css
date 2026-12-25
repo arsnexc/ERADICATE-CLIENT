@@ -1,0 +1,190 @@
+/* =========================================================================
+   Eradicate Client — design tokens
+
+   Every value below was read off the reference screenshot with a pixel probe
+   (3077x1860 source, device-pixel-ratio 2, so CSS px = measured / 2).
+   Reference: .venv/bin/python tools/ref-measure.py  — the numbers in the
+   comments are what that probe reports; change a token only with a measurement.
+
+   The reference contains no hue at all: the whole palette is 8-bit greys on a
+   canvas that gradients from #111111 at the top to #090909 at the bottom, and
+   hierarchy is carried by ink level alone.
+   ========================================================================= */
+
+:root {
+  /* ---- surfaces (measured) ---- */
+  --bg: #0e0e0e;         /* canvas mid-tone, 50% of the reference pixels */
+  --bg-2: #111111;       /* canvas top */
+  --bg-3: #090909;       /* canvas bottom */
+  --panel: #111111;      /* top-bar boxes, menus, side panel */
+  --card: #121212;       /* card average */
+  --card-top: #131313;   /* card gradient start (measured #131313) */
+  --card-bot: #101010;   /* card gradient end (measured #111111) */
+  --card-hi: #151515;
+  --card-on: #131313;    /* enabled module card, ~2 levels lighter */
+  --field: #181818;      /* dropdown fill, measured */
+  --field-2: #131313;    /* value-badge fill, measured */
+  --track: #272727;      /* switch track, slider track, unchecked box */
+  --thumb: #5a5a5a;      /* off-state switch thumb + slider knob */
+  --line: #1d1d1d;       /* control border, measured on the dropdown */
+  --line-2: #2a2a2a;
+  --hair: #1a1a1a;       /* top-bar box rim, measured #181818 on #111111 */
+  --card-line: #161616;    /* card rim: measured only ~1 level off the fill */
+  --shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.8);
+  --shadow-sm: 0 12px 28px -22px rgba(0, 0, 0, 0.7);
+
+  /* ---- ink (measured: pure white, #d0d0d0, #8a8a8a, #5a5a5a) ---- */
+  --ink: #ffffff;        /* module name when on, active rail glyph */
+  --ink-2: #d0d0d0;      /* labels and values inside an enabled module */
+  --ink-3: #8a8a8a;      /* placeholder, disabled module name, badge text */
+  --ink-4: #5a5a5a;      /* rail icons at rest, ⋯ dots, category label */
+  --on-accent: #000000;  /* thumb inside an enabled switch — measured pure black */
+
+  /* ---- accent: white. That is the whole palette. ---- */
+  --accent: #ffffff;
+  --accent-2: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.05);
+  --accent-line: rgba(255, 255, 255, 0.12);
+  --anim-accent: linear-gradient(90deg, #d4d4d4, #ffffff, #d4d4d4);
+
+  /* semantic states stay on the grey ramp so nothing introduces hue */
+  --warn: #ededed;
+  --good: #d0d0d0;
+  --bad: #8a8a8a;
+
+  /* ---- geometry (measured) ---- */
+  --r-xl: 20px;
+  --r-lg: 16px;          /* cards, rail tiles, top-bar boxes, logo */
+  --r-md: 12px;
+  --r-sm: 10px;          /* dropdowns */
+  --r-xs: 8px;           /* value badges, checkboxes */
+  --tile: 60px;          /* logo tile, rail tiles, icon buttons: all 60 */
+  --rail: 92px;          /* tiles 60 wide + 16 padding each side */
+  --topbar: 92px;        /* 16 padding + 60 controls */
+  --gap: 16px;           /* row gap */
+  --gap-x: 14px;         /* column gap */
+  --card-pad: 30px;      /* measured inset 28-32 */
+  --row-h: 52px;         /* measured row pitch */
+  --ctl-h: 34px;         /* dropdown height; badges are 30 */
+  --col: 1fr;
+
+  /* ---- blur ---- */
+  --blur: 16px;
+  --glass: rgba(14, 14, 14, 0.9);
+
+  /* ---- type ---- */
+  --font: "Inter", ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --f-xs: 11px;
+  --f-sm: 12px;
+  --f-md: 13px;
+  --f-lg: 15.5px;        /* row label, measured ~15-16 */
+  --f-xl: 20px;          /* module name, measured cap height 14 */
+  --ls: -0.012em;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t: 140ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-slow: 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- theme: graphite (the lighter end of the reference range) ---------- */
+[data-theme='glide'] {
+  --bg: #111111;
+  --bg-2: #141414;
+  --bg-3: #0c0c0c;
+  --panel: #141414;
+  --card: #151515;
+  --card-top: #171717;
+  --card-bot: #131313;
+  --card-hi: #191919;
+  --card-on: #171717;
+  --field: #1b1b1b;
+  --field-2: #161616;
+  --track: #2c2c2c;
+  --line: #212121;
+  --line-2: #303030;
+  --hair: #1e1e1e;
+  --card-line: #1a1a1a;
+  --glass: rgba(17, 17, 17, 0.9);
+}
+
+/* ---------- theme: frost (light counterpart, same neutral ramp) ---------- */
+[data-theme='frost'] {
+  --bg: #f4f4f4;
+  --bg-2: #fafafa;
+  --bg-3: #ececec;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card-top: #ffffff;
+  --card-bot: #fafafa;
+  --card-hi: #ffffff;
+  --card-on: #ffffff;
+  --field: #f2f2f2;
+  --field-2: #f2f2f2;
+  --track: #e0e0e0;
+  --thumb: #9a9a9a;
+  --line: #e6e6e6;
+  --line-2: #d8d8d8;
+  --hair: #e8e8ea;
+  --card-line: #efeff1;
+  --ink: #0c0c0c;
+  --ink-2: #3f3f3f;
+  --ink-3: #6c6c6c;
+  --ink-4: #9a9a9a;
+  --on-accent: #ffffff;
+  --accent: #141415;
+  --accent-2: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.05);
+  --accent-line: rgba(0, 0, 0, 0.14);
+  --anim-accent: linear-gradient(90deg, #2b2b2b, #0b0b0b, #2b2b2b);
+  --glass: rgba(255, 255, 255, 0.9);
+  --shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.18);
+  --shadow-sm: 0 12px 28px -24px rgba(0, 0, 0, 0.16);
+  --warn: #4b4b4b;
+  --good: #1d1d1d;
+  --bad: #6f6f6f;
+}
+
+/* ---------- accent modes: sheen and dim, both monochrome ---------- */
+[data-accent='sheen'] {
+  --anim-accent: linear-gradient(90deg, #b9b9b9, #ffffff, #b9b9b9);
+}
+[data-accent='dim'] {
+  --accent: #d0d0d0;
+  --accent-2: #e6e6e6;
+  --ink: #ededed;
+  --accent-soft: rgba(255, 255, 255, 0.04);
+  --accent-line: rgba(255, 255, 255, 0.1);
+  --anim-accent: linear-gradient(90deg, #a8a8a8, #d6d6d6, #a8a8a8);
+}
+
+/* ---------- density ---------- */
+[data-density='compact'] {
+  --gap: 12px;
+  --gap-x: 10px;
+  --card-pad: 18px;
+  --row-h: 40px;
+  --r-lg: 14px;
+}
+[data-density='roomy'] {
+  --gap: 20px;
+  --gap-x: 18px;
+  --card-pad: 36px;
+  --row-h: 58px;
+  --r-lg: 18px;
+}
+
+/* ---------- blur off ---------- */
+[data-blur='0'] {
+  --blur: 0px;
+  --glass: var(--panel);
+}
+
+/* ---------- reduced motion ---------- */
+[data-motion='0'] *,
+[data-motion='0'] *::before,
+[data-motion='0'] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}

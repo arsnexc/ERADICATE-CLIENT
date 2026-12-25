@@ -1,0 +1,74 @@
+name: Release — Eradicate v2 interface
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Build the interface
+        working-directory: ui
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build:only
+
+      - name: Package release assets
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME:-$(git describe --tags --always)}"
+          mkdir -p out
+          cp -r ui/dist out/eradicate-interface-$TAG
+          (cd out && zip -qr eradicate-interface-$TAG.zip eradicate-interface-$TAG && rm -r eradicate-interface-$TAG)
+          python3 tools/uigen.py >/dev/null
+          cp ui/src/data/modules.json out/eradicate-catalogue-$TAG.json
+          cp README.md out/README.md
+          ls -la out
+
+      - name: Release notes
+        run: |
+          {
+            echo "## Eradicate Client — interface ${{ github.ref_name }}"
+            echo
+            echo "Complete rebuild of the client interface: rail, top bar, module cards,"
+            echo "config/theme/keybind panels, script console and the in-game HUD layer."
+            echo "Every module, setting, default and option is extracted from the client itself"
+            echo "by \`tools/uigen.py\` — none of it is typed by hand."
+            echo
+            echo '```'
+            python3 tools/catalogue-report.py
+            echo '```'
+            echo
+            echo "- \`eradicate-interface-*.zip\` — static build, serve it from anywhere"
+            echo "- \`eradicate-catalogue-*.json\` — the module/setting catalogue the GUI renders"
+            echo
+            echo "Docs: \`docs/12-UI-REVAMP.md\` (design system, anatomy, porting map)."
+          } > out/NOTES.md
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Eradicate ${{ github.ref_name }} — interface revamp
+          body_path: out/NOTES.md
+          files: |
+            out/*.zip
+            out/*.json
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
