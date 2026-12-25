@@ -8,6 +8,30 @@ import { Scripts } from './Scripts'
 import { Icon } from '../data/icons'
 import type { Module } from '../lib/types'
 
+/**
+ * The reference does not align cards into rows: each column packs downward on its
+ * own, so a short card in one column never leaves a hole under its neighbour.
+ * Heights are estimated from the same numbers the CSS uses (30px padding, 41px
+ * header, 52px row, 26px group label) and cards are handed to the shorter column.
+ */
+const PREVIEW = 4
+function estimate(m: Module, enabled: boolean) {
+  const shown = enabled || m.settings.length < PREVIEW ? m.settings.length : PREVIEW
+  const groups = new Set(m.settings.slice(0, shown).map((st) => st.section ?? '')).size
+  return 60 + 41 + shown * 52 + groups * 26
+}
+function pack(mods: Module[], cols: number, isEnabled: (id: string) => boolean) {
+  const out: Module[][] = Array.from({ length: cols }, () => [])
+  const h = new Array(cols).fill(0)
+  for (const m of mods) {
+    let best = 0
+    for (let i = 1; i < cols; i++) if (h[i] < h[best]) best = i
+    out[best].push(m)
+    h[best] += estimate(m, isEnabled(m.id))
+  }
+  return out
+}
+
 export function Canvas() {
   const { state, setTab } = useApp()
   const tab = tabOf(state.tab)
@@ -56,16 +80,24 @@ export function Canvas() {
           </div>
         </div>
       ) : (
-        grouped.map(([cat, mods]) => (
-          <section key={cat}>
-            {q.length > 0 && <div className="group-label">{cat}</div>}
-            <div className="grid" data-layout={state.layout}>
-              {mods.map((m) => (
-                <ModuleCard key={m.id} module={m} />
-              ))}
-            </div>
-          </section>
-        ))
+        grouped.map(([cat, mods]) => {
+          const cols = state.layout === 'list' ? 1 : 2
+          const isOn = (id: string) => !!state.enabled[id]
+          return (
+            <section key={cat}>
+              {q.length > 0 && <div className="group-label">{cat}</div>}
+              <div className="grid" data-layout={state.layout} data-cols={cols}>
+                {pack(mods, cols, isOn).map((col, i) => (
+                  <div className="col" key={i}>
+                    {col.map((m) => (
+                      <ModuleCard key={m.id} module={m} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        })
       )}
     </main>
   )

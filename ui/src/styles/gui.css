@@ -254,6 +254,11 @@
   position: relative;
   z-index: 1;
   scroll-behavior: smooth;
+  /* the reference dissolves the scroll area into the page: probed at the card
+     fill, alpha runs linearly from 1 at css y620 to 0 at y840 of a 930 viewport,
+     i.e. opaque until 310px from the bottom and gone 90px from the bottom */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 310px), transparent calc(100% - 90px));
+  mask-image: linear-gradient(180deg, #000 calc(100% - 310px), transparent calc(100% - 90px));
 }
 .canvas-head {
   display: flex;
@@ -315,15 +320,22 @@
 }
 
 /* the reference field: exactly two columns, cards independent in height */
+/* two independently packed columns, not a row-aligned grid */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
   gap: var(--gap) var(--gap-x);
 }
-.grid[data-layout='list'] { grid-template-columns: minmax(0, 760px); }
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.grid[data-layout='list'] { max-width: 760px; }
 @media (max-width: 860px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { flex-direction: column; }
 }
 
 /* ------------------------------------------------------------- module card */
@@ -753,8 +765,8 @@
 .linkish:hover { color: var(--ink); }
 
 .rows { position: relative; }
-.grid .mod:nth-child(2n) { animation-delay: 20ms; }
-.grid .mod:nth-child(3n) { animation-delay: 40ms; }
+.col .mod:nth-child(2n) { animation-delay: 20ms; }
+.col .mod:nth-child(3n) { animation-delay: 40ms; }
 @keyframes reveal { from { opacity: 0; transform: translateY(5px); } }
 
 .toast-wrap { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: center; }
