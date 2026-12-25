@@ -23,6 +23,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.path.join(ROOT, 'work')
 OUT = os.path.join(ROOT, 'ui', 'src', 'data')
 
+
+def source_tree():
+    """Prefer the scratch decompile; fall back to the committed copy in ./decompiled,
+    so CI (which has no work/) can still prove the catalogue is derived, not typed."""
+    for cand in (os.path.join(W, 'decompiled'), os.path.join(ROOT, 'decompiled')):
+        if os.path.isdir(cand):
+            return cand
+    raise SystemExit('no decompiled tree found — run: ./.venv/bin/python tools/decomp.py all')
+
+
+DECOMP = source_tree()
+
 NEW_RE = re.compile(r'new\s+([A-Za-z0-9_$/]*(?:Setting|MenuOption))\(')
 ARR_RE = re.compile(r'^\s*new array\[(\d+)\]\s*=\s*(.+?);')
 # fluent builder surface — name -> setting kind ('section' for group())
@@ -333,7 +345,7 @@ def main():
     mods, stats, used = [], {'files': 0, 'empty': 0}, set()
     for r in reg:
         rel = r['file'].replace('.class', '.java')
-        path = os.path.join(W, 'decompiled', rel)
+        path = os.path.join(DECOMP, rel)
         if not os.path.exists(path):
             continue
         stats['files'] += 1

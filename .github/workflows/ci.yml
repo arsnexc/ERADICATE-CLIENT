@@ -37,22 +37,13 @@ jobs:
 
       - name: Report the surface
         run: |
-          python3 - <<'PY'
-          import json, sys
-          d = json.load(open('ui/src/data/modules.json'))
-          mods = d['modules']
-          settings = sum(len(m['settings']) for m in mods)
-          if len(mods) != 106:
-              sys.exit(f'expected 106 modules, found {len(mods)}')
-          if len({m['id'] for m in mods}) != len(mods):
-              sys.exit('duplicate module ids')
-          kinds = {}
-          for m in mods:
-              for s in m['settings']:
-                  kinds[s['kind']] = kinds.get(s['kind'], 0) + 1
-          print(f'::notice title=Catalogue::{len(mods)} modules / {settings} settings / {sum(len(m["sections"]) for m in mods)} groups')
-          print('kinds:', kinds)
-          PY
+          python3 tools/catalogue-report.py | tee catalogue.txt
+          {
+            echo "### Catalogue"
+            echo '```'
+            cat catalogue.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   build:
     name: Typecheck · test · build

@@ -37,7 +37,7 @@ jobs:
           (cd out && zip -qr eradicate-interface-$TAG.zip eradicate-interface-$TAG && rm -r eradicate-interface-$TAG)
           python3 tools/uigen.py >/dev/null
           cp ui/src/data/modules.json out/eradicate-catalogue-$TAG.json
-          cp docs/README.md out/ 2>/dev/null || true
+          cp README.md out/README.md
           ls -la out
 
       - name: Release notes
@@ -45,23 +45,19 @@ jobs:
           {
             echo "## Eradicate Client — interface ${{ github.ref_name }}"
             echo
-            echo "Full rebuild of the client UI: rail + top bar + module cards, 106 modules"
-            echo "and 530 settings extracted from the client itself (tools/uigen.py)."
+            echo "Complete rebuild of the client interface: rail, top bar, module cards,"
+            echo "config/theme/keybind panels, script console and the in-game HUD layer."
+            echo "Every module, setting, default and option is extracted from the client itself"
+            echo "by \`tools/uigen.py\` — none of it is typed by hand."
             echo
             echo '```'
-            python3 - <<'PY'
-import json
-d=json.load(open('ui/src/data/modules.json'))
-m=d['modules']
-print(f"modules   {len(m)}")
-print(f"settings  {sum(len(x['settings']) for x in m)}")
-from collections import Counter
-print("categories", dict(Counter(x['category'] for x in m)))
-PY
+            python3 tools/catalogue-report.py
             echo '```'
             echo
-            echo "- \`eradicate-interface-*.zip\` — static build, any web server"
-            echo "- \`eradicate-catalogue-*.json\` — module/setting catalogue used by the GUI"
+            echo "- \`eradicate-interface-*.zip\` — static build, serve it from anywhere"
+            echo "- \`eradicate-catalogue-*.json\` — the module/setting catalogue the GUI renders"
+            echo
+            echo "Docs: \`docs/12-UI-REVAMP.md\` (design system, anatomy, porting map)."
           } > out/NOTES.md
 
       - name: Create the release
