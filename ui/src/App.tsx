@@ -52,6 +52,10 @@ function Gui({ onExit }: { onExit: () => void }) {
         <button className="reopen" onClick={() => setMenu(true)}>
           <span className="mk">{logoMark(15)}</span> right shift to open the menu
         </button>
+        <div className="hud-hint">
+          \ hides the hud · {onCount} of {MODULES.length} on ·{' '}
+          <button className="linkish" onClick={onExit}>site</button>
+        </div>
         <div className="toast-wrap">
           {state.toasts.map((t) => (
             <div className="toast" key={t.id}><Icon name={t.icon ?? 'sparkles'} /> {t.text}</div>
@@ -75,17 +79,12 @@ function Gui({ onExit }: { onExit: () => void }) {
         <Canvas />
         <Panels />
       </div>
-      <Hud />
       <div className="toast-wrap">
         {state.toasts.map((t) => (
           <div className="toast" key={t.id}>
             <Icon name={t.icon ?? 'sparkles'} /> {t.text}
           </div>
         ))}
-      </div>
-      <div className="hud-hint">
-        right shift closes · \ hides the hud · ctrl+f search · double-click a card toggles it · {onCount} of{' '}
-        {MODULES.length} on · <button className="linkish" onClick={onExit}>site</button>
       </div>
     </>
   )

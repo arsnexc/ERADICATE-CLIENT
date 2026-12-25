@@ -101,25 +101,10 @@
   background: var(--card-on);
   color: var(--ink);
 }
-.tab .badge {
-  /* the reference rail carries no counters */
-  display: none;
-  position: absolute;
-  right: 2px;
-  top: 2px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 4px;
-  border-radius: 8px;
-  font-size: 9.5px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: var(--on-accent);
-  letter-spacing: 0;
-}
-.tab[aria-selected='true'] .badge { background: var(--card-on); color: var(--ink); border: 1px solid var(--line-2); }
+/* the reference rail carries no counters */
+/* the reference rail shows no enabled-counters on the tiles */
+.tab .badge { display: none; }
+
 
 /* ------------------------------------------------------------- top bar */
 .top {
@@ -331,19 +316,19 @@
    barely three levels off the canvas. No shadow, no glow. */
 .mod {
   background: linear-gradient(180deg, var(--card-top), var(--card-bot));
-  border: 1px solid var(--hair);
+  border: 1px solid var(--card-line);
   border-radius: var(--r-lg);
   padding: var(--card-pad);
   transition: background var(--t), border-color var(--t);
   position: relative;
 }
-.mod:hover { background: linear-gradient(180deg, #161616, #121212); border-color: var(--line); }
+.mod:hover { background: linear-gradient(180deg, #171717, #131313); border-color: var(--hair); }
 .mod.on { background: linear-gradient(180deg, #171717, #131313); }
 .mod.open { opacity: 1; }
 
 /* icon box 32 (glyph 20) + 10 gap => title lands 72px from the card edge, measured */
 .mod-head { display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 41px; }
-.mod.has-rows .mod-head { border-bottom: 1px solid var(--hair); }
+.mod.has-rows .mod-head { border-bottom: 1px solid var(--card-line); }
 .mod-ico {
   width: 32px;
   height: 32px;

@@ -100,14 +100,15 @@ export function TopBar() {
         </button>
       </div>
 
+      {/* the reference puts the handle above the date, then the avatar last */}
       <button className="profile" onClick={() => setPanel('account')} title="Account">
-        <span className="avatar">{initials(state.theme.username)}</span>
         <span className="who top-meta">
           <b>
             {state.theme.username} <span className="spark">✦</span>
           </b>
           <span>{humanDate()}</span>
         </span>
+        <span className="avatar">{initials(state.theme.username)}</span>
       </button>
     </header>
   )

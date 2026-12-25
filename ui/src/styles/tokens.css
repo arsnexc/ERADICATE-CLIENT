@@ -28,7 +28,8 @@
   --thumb: #5a5a5a;      /* off-state switch thumb + slider knob */
   --line: #1d1d1d;       /* control border, measured on the dropdown */
   --line-2: #2a2a2a;
-  --hair: #1a1a1a;       /* card rim: only ~3 levels above the canvas */
+  --hair: #1a1a1a;       /* top-bar box rim, measured #181818 on #111111 */
+  --card-line: #161616;    /* card rim: measured only ~1 level off the fill */
   --shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.8);
   --shadow-sm: 0 12px 28px -22px rgba(0, 0, 0, 0.7);
 
@@ -104,6 +105,7 @@
   --line: #212121;
   --line-2: #303030;
   --hair: #1e1e1e;
+  --card-line: #1a1a1a;
   --glass: rgba(17, 17, 17, 0.9);
 }
 
@@ -125,6 +127,7 @@
   --line: #e6e6e8;
   --line-2: #d8d8db;
   --hair: #e8e8ea;
+  --card-line: #efeff1;
   --ink: #0c0c0d;
   --ink-2: #3f3f45;
   --ink-3: #6c6c72;
