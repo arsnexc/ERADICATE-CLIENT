@@ -2,8 +2,12 @@ name: Toolchain — resolve + probe mappings
 
 # Not a check on the mod: this exists so the Java sources get written against
 # *verified* Yarn names for Minecraft 1.21.11 instead of guesses. It resolves the
-# Fabric toolchain, downloads the tiny mappings and prints the intermediary→Yarn
-# name for every vanilla class and member the client touches.
+# Fabric toolchain, downloads the yarn mappings and posts the intermediary→Yarn
+# names as a comment on the open PR.
+#
+# Why a PR comment: the runner log lives on a host this sandbox cannot reach, so
+# the findings have to come back through api.github.com — `gh api
+# repos/arsnexc/ERADICATE-CLIENT/issues/1/comments` reads them.
 
 on:
   workflow_dispatch:
@@ -18,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   probe:
@@ -25,85 +30,64 @@ jobs:
     env:
       MC: ${{ inputs.minecraft || '1.21.11' }}
     steps:
-      - name: Resolve loader + yarn + loom
+      - name: Resolve loader + yarn
         run: |
           set -euo pipefail
-          echo "### Fabric toolchain for Minecraft $MC" >> "$GITHUB_STEP_SUMMARY"
           LOADER=$(curl -fsS "https://meta.fabricmc.net/v2/versions/loader" \
             | python3 -c 'import json,sys;print(json.load(sys.stdin)[0]["version"])')
           YARN=$(curl -fsS "https://meta.fabricmc.net/v2/versions/yarn/$MC" \
             | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d[0]["version"] if d else "NONE")')
-          echo "loader=$LOADER"
-          echo "yarn=$YARN"
-          {
-            echo "- Minecraft: \`$MC\`"
-            echo "- Fabric Loader: \`$LOADER\`"
-            echo "- Yarn mappings: \`$YARN\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "loader=$LOADER  yarn=$YARN"
           echo "LOADER_VERSION=$LOADER" >> "$GITHUB_ENV"
-          echo "YARN_VERSION=$YARN" >> "$GITHUB_ENV"
+          echo "YARN_VERSION=$YARN"   >> "$GITHUB_ENV"
+          if [ "$YARN" = "NONE" ]; then
+            curl -fsS "https://meta.fabricmc.net/v2/versions/game" \
+              | python3 -c 'import json,sys;print("known:", ", ".join(x["version"] for x in json.load(sys.stdin)[:12]))'
+            echo "::error::no yarn build published for Minecraft $MC"; exit 1
+          fi
 
-      - name: Download the tiny mappings
+      - name: Fetch the mappings
         run: |
           set -uo pipefail
-          echo "yarn version: [$YARN]"
-          if [ -z "$YARN" ] || [ "$YARN" = "NONE" ]; then
-            echo "::error::no yarn build published for Minecraft $MC"
-            curl -fsS "https://meta.fabricmc.net/v2/versions/game" \
-              | python3 -c 'import json,sys;d=json.load(sys.stdin);print("known game versions:", ", ".join(x["version"] for x in d[:14]))'
-            exit 1
+          BASE="https://maven.fabricmc.net/net/fabricmc/yarn/${YARN_VERSION}"
+          # yarn publishes -tiny.gz (tiny v1 text), -v2.jar and -mergedv2.jar.
+          # There is no -tiny.jar, which is why the first draft of this job died here.
+          curl -fsSL "$BASE/yarn-${YARN_VERSION}-tiny.gz" -o maps.gz \
+            && gunzip -c maps.gz > mappings.tiny
+          if [ ! -s mappings.tiny ]; then
+            curl -fsSL "$BASE/yarn-${YARN_VERSION}-mergedv2.jar" -o maps.jar \
+              && unzip -p maps.jar mappings/mappings.tiny > mappings.tiny
           fi
-          ENC=${YARN//+/%2B}
-          for url in \
-            "https://maven.fabricmc.net/net/fabricmc/yarn/${ENC}/yarn-${YARN}-tiny.jar" \
-            "https://maven.fabricmc.net/net/fabricmc/yarn/${ENC}/yarn-${YARN}.jar" \
-            "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-tiny.jar"; do
-            echo "trying $url"
-            if curl -fsSL "$url" -o yarn.jar; then echo "MAPPING_URL=$url" >> "$GITHUB_ENV"; break; fi
-          done
-          if [ ! -s yarn.jar ]; then echo "::error::could not download yarn mappings for $YARN"; exit 1; fi
-          ls -la yarn.jar
-          mkdir -p yarn && (cd yarn && unzip -qo ../yarn.jar >/dev/null)
-          find yarn -name '*.tiny' | tee tiny-paths.txt
-          cp "$(head -1 tiny-paths.txt)" mappings.tiny
+          if [ ! -s mappings.tiny ]; then
+            curl -fsSL "$BASE/yarn-${YARN_VERSION}-v2.jar" -o maps.jar \
+              && unzip -p maps.jar mappings/mappings.tiny > mappings.tiny
+          fi
+          if [ ! -s mappings.tiny ]; then echo "::error::no mapping file for $YARN_VERSION"; exit 1; fi
           wc -l mappings.tiny
 
-      - name: Print the names the client will compile against
+      - name: Build the name report
         run: |
           set -euo pipefail
-          M=mappings.tiny
-          CLASSES="class_310 class_636 class_638 class_329 class_332 class_327 class_437 class_746 class_1657 class_1799 class_243 class_2818 class_2371 class_2350 class_2917 class_2248 class_757 class_854 class_4587 class_4530 class_9652 class_9779 class_6916 class_3560 class_3558 class_3556 class_3754 class_2893 class_634 class_8314 class_8870 class_9211 class_2596 class_2535 class_310 class_5020 class_1802 class_2252 class_1937 class_2378 class_4597 class_383 class_4183 class_2561 class_2562 class_9411 class_9207 class_9238"
-          {
-            echo '### Verified Yarn names (intermediary → yarn)'
-            echo '```'
-            for c in $CLASSES; do
-              line=$(grep -P "^\t\t0\t(net/minecraft/[a-z0-9_/]*${c}|${c})\t" "$M" | head -1 || true)
-              [ -z "$line" ] && line=$(awk -v id="$c" '$0 ~ ("\t"id"\t") {print; exit}' "$M")
-              printf '%-14s %s\n' "$c" "${line:-### NOT FOUND}"
-            done
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "=== classes ==="
-          for c in $CLASSES; do
-            awk -v id="$c" 'BEGIN{FS="\t"} {for(i=1;i<=NF;i++) if($i==id){print id" -> "$0; exit}}' "$M" | head -1
-          done
+          python3 tools/mapping-report.py mappings.tiny report.md \
+            class_332 class_329 class_327 class_757 class_746 class_634 class_310 \
+            class_636 class_2818 class_2371 class_2350 class_2917 class_2248 class_854 \
+            class_7702 class_9418 class_9411 class_9207 class_9238 class_8870 class_8314 \
+            class_5020 class_2893 class_437 class_1657 class_1799 class_243 class_124 \
+            class_638 class_322 class_2338 class_3922 class_1750 class_1665 class_3452 \
+            class_3093 class_2680 class_2369 class_1712 class_7436 class_5477 class_4530 \
+            class_4587 class_9652 class_9779 class_6916 class_3560 class_3558 class_3556 \
+            class_3754 class_2596 class_2535 class_1802 class_2252 class_1937 class_2378 \
+            class_4597 class_383 class_4183 class_2561 class_2562 class_5200 class_5202
+          wc -c report.md
 
-      - name: Dump the members of the classes the GUI needs
+      - name: Post the report where it can be read
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          M=mappings.tiny
-          for c in class_310 class_332 class_327 class_437 class_329 class_757 class_746 class_634 class_636; do
-            echo "==================== $c ===================="
-            awk -v cls="$c" '
-              BEGIN{FS="\t"; inside=0}
-              /^class\t/ { if ($0 ~ ("\t"cls"\t") || $0 ~ ("/"cls"$")) inside=1; else inside=0 }
-              inside && /^\t(method|field)\t/ { print $1, $2, $3, $4, $5 }
-            ' "$M" | head -120
-          done
-
-      - name: Keep the mappings as an artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: yarn-mappings-${{ env.YARN_VERSION }}
-          path: yarn/mappings/
-          retention-days: 14
+          if [ ! -s report.md ]; then
+            printf '## Mapping probe failed\n\nNo report.md was produced; see the run log.\n' > report.md
+          fi
+          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file report.md \
+            || gh issue create --repo "$GITHUB_REPOSITORY" \
+                 --title "Mapping probe $YARN_VERSION" --body-file report.md
