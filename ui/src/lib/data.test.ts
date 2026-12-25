@@ -7,8 +7,8 @@ import { TABS } from '../data/categories'
  * These fail the build if modules.json drifts from the reverse-engineered registry.
  */
 describe('catalogue parity', () => {
-  it('ships all 106 modules from the reverse engineering pass', () => {
-    expect(MODULES.length).toBe(106)
+  it('ships all 130 modules from the reverse engineering pass', () => {
+    expect(MODULES.length).toBe(130)
     expect(CLIENT.client).toBe('Eradicate')
   })
 

@@ -13,5 +13,5 @@ print(f"settings  {sum(len(m['settings']) for m in mods)}")
 print(f"groups    {sum(len(m['sections']) for m in mods)}")
 print(f"categories {dict(Counter(m['category'] for m in mods))}")
 print(f"controls  {dict(kinds)}")
-if len(mods) != 106 or len({m['id'] for m in mods}) != len(mods):
-    sys.exit('catalogue is not 106 unique modules')
+if len(mods) != 130 or len({m['id'] for m in mods}) != len(mods):
+    sys.exit('catalogue is not 130 unique modules')

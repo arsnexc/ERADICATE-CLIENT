@@ -14,7 +14,7 @@ export function ModuleCard({ module }: { module: Module }) {
   const on = !!state.enabled[module.id]
   const open = state.open === module.id
   const [menu, setMenu] = useState(false)
-  const dots = useRef<HTMLButtonElement>(null)
+  const switchRef = useRef<HTMLSpanElement>(null)
   /* collapsed cards show the first rows, exactly like the reference; opening
      the card lists every setting, so nothing in the catalogue is unreachable */
   const shown = on || open ? module.settings : module.settings.slice(0, PREVIEW)
@@ -31,7 +31,11 @@ export function ModuleCard({ module }: { module: Module }) {
           toggle(module.id)
           blip(on ? 'off' : 'on', state.theme)
         }}
-        title="Click to expand · double-click to toggle"
+        onContextMenu={(e) => {
+          e.preventDefault()
+          setMenu(true)
+        }}
+        title="Click to expand · double-click to toggle · right-click for actions"
       >
         <span className="mod-ico">
           <Icon name={iconFor(module.name, module.category)} />
@@ -39,23 +43,12 @@ export function ModuleCard({ module }: { module: Module }) {
         <span className="mod-titles">
           <h3 className="mod-title">{module.name}</h3>
         </span>
-        <button
-          ref={dots}
-          className="dots"
-          style={{ opacity: 1 }}
-          aria-label={`${module.name} actions`}
-          onClick={(e) => {
-            e.stopPropagation()
-            setMenu((m) => !m)
-          }}
-        >
-          <Icon name="dots" />
-        </button>
         <span
+          ref={switchRef}
           role="switch"
           aria-checked={on}
           aria-label={`${module.name} enabled`}
-          className={`sw${menu ? '' : ''}`}
+          className="sw"
           onClick={(e) => {
             e.stopPropagation()
             toggle(module.id)
@@ -76,7 +69,7 @@ export function ModuleCard({ module }: { module: Module }) {
 
       {menu && (
         <Menu
-          anchor={dots}
+          anchor={switchRef}
           title={module.name}
           entries={[
             {

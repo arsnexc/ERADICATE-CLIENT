@@ -386,7 +386,7 @@ function AccountPanel() {
       <h3><Icon name="user" /> Account</h3>
       <div className="list">
         <div className="list-row"><Icon name="sparkles" /><span className="grow"><b>{t.username}</b><small>signed in · seat 1/1</small></span></div>
-        <div className="list-row"><Icon name="lock" /><span className="grow"><b>{CLIENT.version}</b><small>revamp · 106 modules · {MODULES.reduce((n, m) => n + m.settings.length, 0)} settings</small></span></div>
+        <div className="list-row"><Icon name="lock" /><span className="grow"><b>{CLIENT.version}</b><small>revamp · {MODULES.length} modules · {MODULES.reduce((n, m) => n + m.settings.length, 0)} settings</small></span></div>
         <div className="list-row"><Icon name="shield" /><span className="grow"><b>Minecraft 1.21.11</b><small>fabric · client side</small></span></div>
       </div>
       <div className="btn-row">
@@ -423,8 +423,10 @@ function MiniSlider({
     const r = ref.current?.getBoundingClientRect()
     if (!r) return
     const t = Math.min(1, Math.max(0, (clientX - r.left) / r.width))
-    onChange(Math.round((min + t * (max - min)) / step) * step)
+    const snapped = Math.round((min + t * (max - min)) / step) * step
+    onChange(Math.min(max, Math.max(min, Math.round(snapped * 1e4) / 1e4)))
   }
+  const pct = Math.min(100, Math.max(0, ((value - min) / (max - min || 1)) * 100))
   return (
     <div
       className="slider"
@@ -441,9 +443,9 @@ function MiniSlider({
       }}
     >
       <div className="slider-track">
-        <div className="slider-fill" style={{ width: `${((value - min) / (max - min)) * 100}%` }} />
+        <div className="slider-fill" style={{ width: `${pct}%` }} />
       </div>
-      <div className="slider-knob" style={{ left: `${((value - min) / (max - min)) * 100}%` }} />
+      <div className="slider-knob" style={{ left: `${pct}%` }} />
       <span style={{ position: 'absolute', right: 0, top: -14, fontSize: 10, color: 'var(--ink-4)', fontFamily: 'var(--mono)' }}>
         {Math.round(value * 100) / 100}
         {suffix}

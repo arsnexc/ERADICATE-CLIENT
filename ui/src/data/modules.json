@@ -6209,6 +6209,623 @@
      "help": "Natural daylight, warm Amber or cool Alpine"
     }
    ]
+  },
+  {
+   "id": "l-step",
+   "name": "L-Step",
+   "description": "Side kicks with a raised arm and a shoulder swing.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "billy-bounce-remix",
+   "name": "Billy Bounce Remix",
+   "description": "Double bounce with heel lifts and swinging arms.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "sky-wave",
+   "name": "Sky Wave",
+   "description": "Reach overhead with alternating arm waves.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "side-glide",
+   "name": "Side Glide",
+   "description": "Glide sideways with a heel sweep.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "citrus-rush",
+   "name": "Citrus Rush",
+   "description": "Quick knee drops, wide arm sweeps and a high double punch.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "ribbon-swing",
+   "name": "Ribbon Swing",
+   "description": "Swing both hands past the hips and switch the leading shoulder.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "neon-shuffle",
+   "name": "Neon Shuffle",
+   "description": "Heel switches with a double cross-step.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "clockwork",
+   "name": "Clockwork",
+   "description": "Sharp mechanical stops and alternating arm locks.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "comet-hop",
+   "name": "Comet Hop",
+   "description": "Spring up with a star jump and alternate knee lifts.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "velvet-roll",
+   "name": "Velvet Roll",
+   "description": "Slow shoulder rolls over a shifting two-step.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "laser-point",
+   "name": "Laser Point",
+   "description": "Diagonal overhead points with a toe tap.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "wave-rider",
+   "name": "Wave Rider",
+   "description": "Lean into a surf stance and carve to the rhythm.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "box-beat",
+   "name": "Box Beat",
+   "description": "Quick alternating jabs and a low duck.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "windmill-pop",
+   "name": "Windmill Pop",
+   "description": "Opposing arm circles and skipping feet.",
+   "category": "interface",
+   "rawCategory": "EMODES",
+   "klass": "dusk/Dance",
+   "base": "Module",
+   "sections": [],
+   "settings": []
+  },
+  {
+   "id": "custom-glint",
+   "name": "Custom Glint",
+   "description": "Choose which items show an enchantment shimmer.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Glint",
+     "count": 5
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Choose which items show an enchantment shimmer.",
+     "options": [
+      "All Items",
+      "Swords Only",
+      "No Glint"
+     ],
+     "default": "All Items"
+    },
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Glint",
+     "help": "Choose the shimmer texture.",
+     "options": [
+      "Aqua",
+      "Borealis XXVI",
+      "Copper",
+      "Fancy",
+      "Fire",
+      "Galaxy",
+      "Gamma",
+      "Golden",
+      "Ice",
+      "Jade",
+      "Mirror",
+      "Pink",
+      "Purple Default",
+      "Rainbow",
+      "Scarlet Crimson",
+      "Shockblue",
+      "Summer",
+      "Sunset"
+     ],
+     "default": "Galaxy"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Glint Speed",
+     "help": "Animation speed, from still to double speed.",
+     "default": 100,
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "section": "Glint"
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Glint Strength",
+     "help": "Intensity of the enchantment shimmer.",
+     "default": 100,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "section": "Glint"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Swords Only",
+     "help": "Restrict the shimmer to swords.",
+     "default": false,
+     "section": "Glint"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Hide Glint",
+     "help": "Hide the shimmer while this module is enabled.",
+     "default": false,
+     "section": "Glint"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Enchanted Only",
+     "help": "On for enchanted items and books. Off for all items unless another filter applies.",
+     "default": false,
+     "section": "Glint"
+    }
+   ]
+  },
+  {
+   "id": "custom-sky",
+   "name": "Custom Sky",
+   "description": "Choose a sky color or a panoramic scene.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Choose a sky color or a panoramic scene.",
+     "options": [
+      "Winter Veil",
+      "Andromeda",
+      "Solar Parade",
+      "Aurora Fjord",
+      "Peach Sorbet",
+      "Blood Eclipse",
+      "Jade Tempest",
+      "Sakura Moon",
+      "Oceanof Stars",
+      "Golden Hour"
+     ],
+     "default": "Winter Veil"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Animations",
+     "help": "Animate the ten panoramic skies. Turn off to freeze the scene.",
+     "default": true
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Speed",
+     "help": "Animation speed in percent. 100 is normal, 0 pauses motion.",
+     "default": 100,
+     "min": 0,
+     "max": 300,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Shooting Stars",
+     "help": "Meteor trails in the night skies.",
+     "default": true
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Minecraft Clouds",
+     "help": "Off hides only blocky clouds. On follows Minecraft video settings.",
+     "default": false
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Brightness",
+     "help": "Sky brightness in percent. 100 restores the original colors.",
+     "default": 100,
+     "min": 0,
+     "max": 200,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "custom-totems",
+   "name": "Custom Totems",
+   "description": "Choose a totem design.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Choose a totem design.",
+     "options": [
+      "Chill77",
+      "Chill75",
+      "Chill78",
+      "Chill72",
+      "Chill71",
+      "Chill70",
+      "Chill65",
+      "Chill69",
+      "Chill64",
+      "Chill49",
+      "Chill50",
+      "Chill90",
+      "Chill89",
+      "Chill96",
+      "Chill95",
+      "Chill94",
+      "Chill93",
+      "Chill92",
+      "Chill91",
+      "Chill52",
+      "Chill43",
+      "Chill42",
+      "Chill47",
+      "Chill37",
+      "Chill29",
+      "Chill28",
+      "Chill26",
+      "Chill25",
+      "Chill23",
+      "Chill11",
+      "Chill13",
+      "Chill06",
+      "Chill16",
+      "Chill09",
+      "Chill10",
+      "Chill18",
+      "Chill62",
+      "Chill81"
+     ],
+     "default": "Chill77"
+    }
+   ]
+  },
+  {
+   "id": "custom-pearls",
+   "name": "Custom Pearls",
+   "description": "Choose an ender pearl design.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Landing",
+     "count": 2
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Choose an ender pearl design.",
+     "options": [
+      "P03",
+      "P04",
+      "P09",
+      "P10",
+      "P12",
+      "P13",
+      "P18",
+      "P20",
+      "P23",
+      "P27",
+      "P33",
+      "P40",
+      "P42",
+      "P63",
+      "P75"
+     ],
+     "default": "P03"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Impact Burst",
+     "help": "A small ring of sparks when your pearl lands.",
+     "default": true,
+     "section": "Landing"
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "Impact Sound",
+     "help": "A soft amethyst chime on landing.",
+     "default": true,
+     "section": "Landing"
+    }
+   ]
+  },
+  {
+   "id": "custom-skins",
+   "name": "Custom Skins",
+   "description": "Change your own skin on this client.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [
+    {
+     "title": "Press Enter to equip",
+     "count": 1
+    }
+   ],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Change your own skin on this client.",
+     "options": [
+      "Nightfall",
+      "Solar",
+      "Glacier"
+     ],
+     "default": "Nightfall"
+    },
+    {
+     "kind": "text",
+     "source": "StringSetting",
+     "label": "Minecraft username",
+     "help": "Press Enter to look up a Java skin. Clear or choose a preset to reset.",
+     "default": "",
+     "section": "Press Enter to equip"
+    }
+   ]
+  },
+  {
+   "id": "custom-weapons",
+   "name": "Custom Weapons",
+   "description": "Choose a sword design.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/Dusk$Visual",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "select",
+     "source": "EnumSetting",
+     "label": "Style",
+     "help": "Choose a sword design.",
+     "options": [
+      "Amethyst",
+      "Sunfire",
+      "Frost"
+     ],
+     "default": "Amethyst"
+    }
+   ]
+  },
+  {
+   "id": "tiny-totem",
+   "name": "Tiny Totem",
+   "description": "Shrink only the totem pop animation.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/optics/VisualTrio$Option",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Pop size (%)",
+     "help": "100 is normal size.",
+     "default": 28,
+     "min": 5,
+     "max": 100,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "custom-fire",
+   "name": "Custom Fire",
+   "description": "Shape regular and soul fire in the world. Changes apply after dragging.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/optics/VisualTrio$Option",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "color",
+     "source": "ColorSetting",
+     "label": "Flame color",
+     "help": "Recolor regular and soul fire. Set alpha to zero for vanilla textures.",
+     "default": "#ff8b30",
+     "alpha": 1.0
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Floor offset (%)",
+     "help": "Vertical offset in percent of a block. Zero rests on the ground.",
+     "default": 0,
+     "min": -50,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Flame height (%)",
+     "help": "Scale flame height from the base.",
+     "default": 58,
+     "min": 10,
+     "max": 175,
+     "step": 1
+    },
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "Flame width (%)",
+     "help": "Scale flame width around the center of the block.",
+     "default": 90,
+     "min": 20,
+     "max": 150,
+     "step": 1
+    },
+    {
+     "kind": "toggle",
+     "source": "BoolSetting",
+     "label": "No Smoke",
+     "help": "Hide smoke from fire and soul fire blocks.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "aspect",
+   "name": "Aspect",
+   "description": "Set the base field of view while keeping movement and zoom effects.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/optics/VisualTrio$Option",
+   "base": "Module",
+   "sections": [],
+   "settings": [
+    {
+     "kind": "slider",
+     "source": "IntSetting",
+     "label": "FOV",
+     "help": "Base field of view in degrees.",
+     "default": 90,
+     "min": 30,
+     "max": 140,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "id": "particles",
+   "name": "Particles",
+   "description": "Hide crystal and anchor blasts, explosion debris, anchor sparks and flame particles.",
+   "category": "visuals",
+   "rawCategory": "VISUALS",
+   "klass": "dusk/optics/VisualTrio$Option",
+   "base": "Module",
+   "sections": [],
+   "settings": []
   }
  ]
 }

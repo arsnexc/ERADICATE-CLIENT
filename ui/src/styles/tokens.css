@@ -54,7 +54,8 @@
 
   /* ---- geometry (measured) ---- */
   --r-xl: 20px;
-  --r-lg: 16px;          /* cards, rail tiles, top-bar boxes, logo */
+  --r-lg: 16px;          /* rail tiles, top-bar boxes, logo */
+  --r-mod: 10px;         /* module cards: deliberately sharper than the chrome */
   --r-md: 12px;
   --r-sm: 10px;          /* dropdowns */
   --r-xs: 8px;           /* value badges, checkboxes */
@@ -77,9 +78,9 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --f-xs: 11px;
   --f-sm: 12px;
-  --f-md: 13px;
-  --f-lg: 15.5px;        /* row label, measured ~15-16 */
-  --f-xl: 20px;          /* module name, measured cap height 14 */
+  --f-md: 15px;
+  --f-lg: 17.5px;        /* row label: ink width solves to ~18.5px em in the reference */
+  --f-xl: 21.5px;        /* module name: ink width solves to ~21px em */
   --ls: -0.012em;
 
   /* ---- motion ---- */
@@ -109,42 +110,7 @@
   --glass: rgba(17, 17, 17, 0.9);
 }
 
-/* ---------- theme: frost (light counterpart, same neutral ramp) ---------- */
-[data-theme='frost'] {
-  --bg: #f4f4f4;
-  --bg-2: #fafafa;
-  --bg-3: #ececec;
-  --panel: #ffffff;
-  --card: #ffffff;
-  --card-top: #ffffff;
-  --card-bot: #fafafa;
-  --card-hi: #ffffff;
-  --card-on: #ffffff;
-  --field: #f2f2f2;
-  --field-2: #f2f2f2;
-  --track: #e0e0e0;
-  --thumb: #9a9a9a;
-  --line: #e6e6e6;
-  --line-2: #d8d8d8;
-  --hair: #e8e8ea;
-  --card-line: #efeff1;
-  --ink: #0c0c0c;
-  --ink-2: #3f3f3f;
-  --ink-3: #6c6c6c;
-  --ink-4: #9a9a9a;
-  --on-accent: #ffffff;
-  --accent: #141415;
-  --accent-2: #000000;
-  --accent-soft: rgba(0, 0, 0, 0.05);
-  --accent-line: rgba(0, 0, 0, 0.14);
-  --anim-accent: linear-gradient(90deg, #2b2b2b, #0b0b0b, #2b2b2b);
-  --glass: rgba(255, 255, 255, 0.9);
-  --shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.18);
-  --shadow-sm: 0 12px 28px -24px rgba(0, 0, 0, 0.16);
-  --warn: #4b4b4b;
-  --good: #1d1d1d;
-  --bad: #6f6f6f;
-}
+/* (no light theme: the reference canvas is near-black, always) */
 
 /* ---------- accent modes: sheen and dim, both monochrome ---------- */
 [data-accent='sheen'] {
@@ -161,15 +127,15 @@
 
 /* ---------- density ---------- */
 [data-density='compact'] {
-  --gap: 12px;
-  --gap-x: 10px;
+  --gap: 14px;
+  --gap-x: 14px;
   --card-pad: 18px;
   --row-h: 40px;
   --r-lg: 14px;
 }
 [data-density='roomy'] {
-  --gap: 20px;
-  --gap-x: 18px;
+  --gap: 22px;
+  --gap-x: 22px;
   --card-pad: 36px;
   --row-h: 58px;
   --r-lg: 18px;

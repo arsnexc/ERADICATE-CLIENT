@@ -6,15 +6,18 @@ import type { ReactNode } from 'react'
  * in SVG so icons stay crisp at every GUI scale and follow `currentColor`.
  */
 const P: Record<string, string> = {
-  sword: 'M14.5 14.5 4 20l1.5-4L16 6l3-3 1 1-3 3M14.5 14.5l3 3M6.5 17.5l2 2',
+  /* filled silhouettes (prefix F:) — the reference rail glyphs are solid, not hairline */
+  sword: 'F:M12.6 11.4 18.9 4.1q.7-.9 1.5-.3.8.6.1 1.5l-5.9 7.3ZM8.6 10.8l1.2-1.2 4.6 4.6-1.2 1.2ZM10.9 11.9l1.2 1.2-4 4-1.2-1.2ZM6.2 16.1a1.7 1.7 0 1 1-.01 0Z',
+  run: 'F:M12.6 5.2a2.3 2.3 0 1 1 .01 0ZM10.6 8.1l3.4 1.1-1.6 4.9-3.2-1.2ZM15.6 9.6l4.4.7-.3 2.2-4.4-.8ZM11.1 8.6l-2.2 2.6.7 2.6 1.8-.7 2.2-3.7ZM13.6 13l3.9 1.1-.5 2.1-3.8-1.1ZM16.4 15.7l2 .6-.5 4.4-2.1-.6ZM11.6 12.9l1.8 1-3.9 6.1-1.9-1.3Z',
+  eye: 'F:M2.2 12S5.8 5.2 12 5.2 21.8 12 21.8 12 18.2 18.8 12 18.8 2.2 12 2.2 12ZM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 1 0 0-5.6Z',
+  user: 'F:M7.8 12a4.2 4.2 0 1 1 8.4 0 4.2 4.2 0 1 1-8.4 0ZM3.4 20.6a8.6 7 0 0 1 17.2 0Z',
+  gift: 'F:M6.8 4.4a2.4 2.2 0 1 1 .01 0ZM17.2 4.4a2.4 2.2 0 1 1 .01 0ZM3 10.6h7.6v9H3ZM13.4 10.6H21v9h-7.6ZM6.2 10.6h1.2v9H6.2ZM16.6 10.6h1.2v9h-1.2Z',
+  burst: 'M10 12a2 2 0 1 1 4 0 2 2 0 1 1-4 0M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8',
   blade: 'M12 3v12M8 19h8M9 6l3-3 3 3v7l-3 3-3-3z',
   foot: 'M7 4h3l1 6c0 2-1 3-1 5v4H8v-6c0-2 1-3 1-5S7 6 7 4m9 2h2v6h-2zM7 13h4',
   bolt: 'M13 2 4.5 13.5H11l-1 8.5L19 10h-6.5z',
-  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12m9.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
   'eye-off': 'M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.9M6.3 8.2A17 17 0 0 0 2.5 12S6 18 12 18a9.4 9.4 0 0 0 3.4-.6M9.9 9.9a3 3 0 0 0 4.2 4.2',
-  user: 'M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
   'user-x': 'M4 21v-1a6 6 0 0 1 6-6h1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 16l5 5m0-5-5 5',
-  gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M8.5 7A2.5 2.5 0 1 1 12 4a2.5 2.5 0 1 1 3.5 3',
   code: 'M8 8 4 12l4 4m8-8 4 4-4 4m-3-11-2 14',
   sliders: 'M4 7h10m4 0h2M4 17h4m4 0h8M14 4v6M8 14v6',
   terminal: 'M4 5h16v14H4zM7 10l2 2-2 2m5 0h4',
@@ -92,6 +95,22 @@ export type IconProps = { name: string; size?: number; className?: string; strok
 
 export function Icon({ name, size = 18, className, strokeWidth = 1.7 }: IconProps): ReactNode {
   const d = P[name] ?? P.grid
+  /* F: paths are solid silhouettes (the reference rail glyphs); the rest are hairline strokes */
+  if (d.startsWith('F:')) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="currentColor"
+        className={className}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={d.slice(2)} fillRule="evenodd" />
+      </svg>
+    )
+  }
   return (
     <svg
       viewBox="0 0 24 24"
@@ -115,12 +134,14 @@ export const hasIcon = (n: string) => n in P
 
 /** module name → glyph. Keyword table, in priority order; falls back per category. */
 const KEYWORDS: [RegExp, string][] = [
-  [/crystal|anchor|geode|netherite|ingot/, 'gem'],
-  [/aura|trigger|aim|hit|reach|hitbox|kill|attack|critical/, 'crosshair'],
+  [/anchor/, 'anchor'],
+  [/crystal|geode|netherite|ingot|pearl/, 'gem'],
+  [/knockback|velocity/, 'burst'],
+  [/aura|trigger|aim|hit|reach|hitbox|kill|attack|critical/, 'target'],
   [/totem|shield|protect|shield breaker|anti/, 'shield'],
-  [/velocity|knockback/, 'arrow'],
-  [/mace|hammer|spear|bow/, 'hammer'],
+  [/mace|hammer|spear|bow|weapon/, 'hammer'],
   [/swap|hotbar|inventory|double hand|equip/, 'bag'],
+  [/l-step|sky wave|side glide|citrus|ribbon|shuffle|clockwork|comet|velvet|laser|windmill|billy|bounce|wave rider/, 'music'],
   [/fly|elytra|glide|trident|boat/, 'wings'],
   [/speed|fast|sprint|jump|entity speed|timer|strafe/, 'bolt'],
   [/no fall|slow|spider|jesus|liquid/, 'drop'],
@@ -145,7 +166,7 @@ const KEYWORDS: [RegExp, string][] = [
   [/fake|mask/, 'mask'],
   [/relog|reconnect|auto ?log|panic/, 'refresh'],
   [/auto ?mine|tool|pick/, 'pick'],
-  [/cosmetic|wardrobe|plate|cap|outfit|wear/, 'shirt'],
+  [/cosmetic|wardrobe|plate|cap|outfit|wear|skin/, 'shirt'],
   [/click ?gui|gui|menu|layout|widget|hud|panor|effects/, 'layers'],
   [/config|slot|profile/, 'folder'],
   [/macro|script|command|cmd|console/, 'terminal'],
@@ -174,11 +195,15 @@ export function iconFor(name: string, category = 'interface'): string {
 }
 
 export function logoMark(size = 24) {
-  /** "E" cut by a slash — the Eradicate mark. Replaces Sober's "æ" tile. */
+  /** The "æ" ligature on the white tile, drawn stroke by stroke to the reference tile. */
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
-      <path d="M7 5h10M7 12h7M7 19h10" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-      <path d="M17.5 4.2 6.5 19.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.55" />
+      <g stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6.5 8.5h4a4.5 4.5 0 0 1 4.5 4.5 4.5 4.5 0 0 1-4 3.5h6.5" />
+        <path d="M6.5 12.5h11" />
+        <path d="M13.5 8.5a4.5 4.5 0 0 1 4 4" />
+        <path d="M6.5 12.5a4.5 4.5 0 0 0 4.5 4.5c1.3 0 2.3-.6 3.1-1.6" />
+      </g>
     </svg>
   )
 }

@@ -118,30 +118,44 @@ function useScene() {
         c.width = w
         c.height = h
       }
-      t += state.theme.motion ? 0.0035 : 0
-      // neutral stand-in for the game frame — no hue anywhere
+      t += state.theme.motion ? 0.0012 : 0
+      // neutral stand-in for the game frame — no hue anywhere, kept near-still
+      // so the HUD layer reads over a calm dark scene, not an animation loop
       const g = ctx.createLinearGradient(0, 0, 0, h)
-      g.addColorStop(0, '#111111')
-      g.addColorStop(0.55, '#0d0d0d')
-      g.addColorStop(1, '#080808')
+      g.addColorStop(0, '#101010')
+      g.addColorStop(0.55, '#0c0c0c')
+      g.addColorStop(1, '#070707')
       ctx.fillStyle = g
       ctx.fillRect(0, 0, w, h)
       ctx.save()
-      ctx.globalAlpha = 0.42
-      for (let i = 0; i < 26; i++) {
+      ctx.globalAlpha = 0.16
+      for (let i = 0; i < 18; i++) {
         const x = ((i * 137 + t * 900) % (w + 240)) - 120
         const y = h * 0.62 + Math.sin(i * 1.7 + t * 2) * 12 + i * 3
-        const s = 22 + (i % 5) * 12
-        ctx.fillStyle = i % 3 === 0 ? '#1a1a1a' : i % 3 === 1 ? '#202020' : '#151515'
+        const s = 18 + (i % 5) * 9
+        ctx.fillStyle = i % 3 === 0 ? '#161616' : i % 3 === 1 ? '#1a1a1a' : '#131313'
         ctx.fillRect(x, y, s, s)
       }
       ctx.restore()
-      ctx.globalAlpha = 0.16
-      ctx.fillStyle = '#ffffff'
-      for (let i = 0; i < 40; i++) {
-        const x = (i * 191) % w
-        const y = (i * 97 + t * 400 * (1 + (i % 4))) % h
-        ctx.fillRect(x, y, 2, 2)
+      // soft ambient glows drifting near the horizon (monochrome, barely there)
+      for (let i = 0; i < 3; i++) {
+        const gx = (((i * 0.37 + t * 0.11) % 1.3) - 0.15) * w
+        const gy = h * (0.52 + i * 0.14) + Math.sin(t * 1.4 + i * 2.1) * 14
+        const gr = ctx.createRadialGradient(gx, gy, 0, gx, gy, 190 + i * 60)
+        gr.addColorStop(0, 'rgba(255,255,255,0.05)')
+        gr.addColorStop(1, 'rgba(255,255,255,0)')
+        ctx.fillStyle = gr
+        ctx.fillRect(gx - 300, gy - 300, 600, 600)
+      }
+      // dust motes: slow upward drift, each twinkling on its own phase
+      for (let i = 0; i < 46; i++) {
+        const speed = 26 + (i % 5) * 13
+        const x = (i * 191 + Math.sin(t * 0.7 + i) * 9) % w
+        const y = (((i * 97) - t * speed * 10) % h + h) % h
+        ctx.globalAlpha = 0.04 + 0.1 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7))
+        ctx.fillStyle = '#ffffff'
+        const s = i % 7 === 0 ? 2.4 : 1.5
+        ctx.fillRect(x, y, s, s)
       }
       ctx.globalAlpha = 1
       raf = requestAnimationFrame(draw)

@@ -74,7 +74,7 @@ Two conventions are still open as work: a dependency tree for `visibleWhen(...)`
 
 ```
 ┌────┬──────────────────────────────────────────────────────────────────────┐
-│ Ⓔ  │ 🔍 Search for module…  [CTRL+F]      42/106 on   📁 ⌨ 🎨 👁 ▦▤  👤 ✦ │
+│ Ⓔ  │ 🔍 Search for module…  [CTRL+F]      42/130 on   📁 ⌨ 🎨 👁 ▦▤  👤 ✦ │
 │    ├──────────────────────────────────────────────────────────────────────┤
 │CORE│ Combat                                                                │
 │ ⚔²²│ ┌────────────────────────┐ ┌────────────────────────┐                │
@@ -111,7 +111,7 @@ Two conventions are still open as work: a dependency tree for `visibleWhen(...)`
 | [`lib/audio.ts`](../ui/src/lib/audio.ts) | five synthesised sound packs |
 | [`data/icons.tsx`](../ui/src/data/icons.tsx) | 80 glyph paths + a 40-rule module→glyph resolver |
 | [`data/categories.ts`](../ui/src/data/categories.ts) | the seven rail tabs |
-| `data/modules.json` | **generated** — 106 modules, 530 settings |
+| `data/modules.json` | **generated** — 130 modules, 557 settings |
 
 ## 4. Where the content comes from
 
@@ -120,25 +120,29 @@ file and nothing else, so it cannot invent a control:
 
 ```
 $ python3 tools/uigen.py
-modules 106 | settings 530 {'toggle': 232, 'slider': 163, 'select': 60, 'color': 21,
-                           'text': 33, 'range': 3, 'key': 15, 'item': 3}
-sections 97 | modules without settings 22
-categories {'movement': 24, 'combat': 22, 'interface': 19, 'server': 17, 'world': 12, 'visuals': 12}
+modules 130 | settings 557 {'toggle': 241, 'slider': 172, 'select': 67, 'color': 22,
+                           'text': 34, 'range': 3, 'key': 15, 'item': 3}
+sections 100 | modules without settings 22
+categories {'movement': 24, 'combat': 22, 'interface': 33, 'server': 17, 'world': 12, 'visuals': 22}
 ```
 
 Both authoring styles in the client are parsed: direct construction
 (`this.add(new IntSetting('Sensitivity', 'Higher marks spots…', 6, 1, 10))`) and the builder
 surface (`this.group('Timing'); this.number('Place delay', 0, 20, 0, 1)`), including:
 
-- `group()` labels → the section headings inside cards (**97 of them**, e.g. Auto Crystal's
+- `group()` labels → the section headings inside cards (**100 of them**, e.g. Auto Crystal's
   Controls/Options/Timing)
+- parameterized factory classes → expanded from their creation sites, since a per-class
+  registry sees no string constants in their `super()` calls: `dusk/Dance` (4 static dances +
+  `Choreo.moves`' 10), `dusk/Dusk$Visual` (the `Dusk.titles`/`info` rows; row 4 is `dusk/Plates`)
+  and `dusk/optics/VisualTrio$Option` (Tiny Totem, Custom Fire, Aspect, Particles) — 24 modules
 - `ModeSetting`'s hidden `String[]` → rebuilt from `new array[i] = 'x'` sites, else the enum
   constants the `EnumSetting` default points at, else the `.is('Value')` comparisons
 - `ColorSetting(new Color(139, 92, 246, 255))` → the interface accent default
 - `range(label, max, step, lo, hi)` → dual-handle sliders (Trigger Bot's `Hit delay 9–11t`)
 - 291 settings keep their verbatim help text as tooltips and in the `⋯` menu
 - duplicate names (`FPS` exists in the HUD suite and the client suite) get suffixed ids
-  (`fps`, `fps-interface`), which is why 106 modules ⇒ 106 unique ids
+  (`fps`, `fps-interface`), which is why 130 modules ⇒ 130 unique ids
 
 `Click GUI` alone carries 39 settings; 16 modules carry ten or more.
 
@@ -146,10 +150,10 @@ surface (`this.group('Timing'); this.number('Place delay', 0, 20, 0, 1)`), inclu
 
 | Token group | Values |
 |---|---|
-| Surfaces | `--bg #0a0a0b`, `--panel`, `--card #16161a`, `--card-hi`, `--field`, `--track` |
+| Surfaces | `--bg #0e0e0e` (canvas gradients `#111111`→`#090909`), `--panel #111111`, `--card #121212`→`#131313` on, `--field #181818`, `--track #272727` — near-black greys only, no hue |
 | Ink | `--ink #f4f4f6` → `--ink-4 #4a4a52` (4 steps) |
-| Accent | default `#8b5cf6`, gradient tail `#22d3ee` (violet → cyan, the genre's pairing) + derived `-soft / -line`, computed at runtime in `theme.ts` |
-| Themes | **noir** (default), **frost** (light), **glide** (graphite) — one property block each |
+| Accent | **white** (`#ffffff`) — the reference's on-state; there is no coloured accent anywhere in the chrome (derived `-soft / -line` are white alphas) |
+| Themes | **noir** (default) and **glide** (graphite) — both near-black; there is no light theme |
 | Accent modes | static / rainbow / galaxy — animated gradient on fills, avatar and logo |
 | Geometry | `--rail 72px`, `--topbar 60px`, `--r-lg 18px` (live slider, 0–26 px), `--row-h 40px`, `--col 380px` |
 | Density | compact / normal / roomy (gap, padding, row height, radius together) |
@@ -232,7 +236,7 @@ $ cd ui && npm run typecheck && npm test && npm run build
 
 The 22 tests are not UI trivia:
 
-- `data.test.ts` — 106 modules, unique ids, every module in exactly one tab, every setting kind
+- `data.test.ts` — 130 modules, unique ids, every module in exactly one tab, every setting kind
   renderable, every slider's default inside its own range, every select non-empty, >500 settings
   and >20 grouped modules so the file cannot be replaced by a stub.
 - `config.test.ts` — command modules absent from exports and ignored on import, api-key labels

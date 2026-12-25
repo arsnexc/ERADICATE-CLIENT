@@ -1,0 +1,79 @@
+name: Mod JAR — Minecraft 26.2
+
+# Builds the Fabric mod under mod/ (the redesigned ClickGUI shell for
+# Minecraft 26.2 carrying the full module catalogue) and publishes the JAR.
+# Runs on mod/** changes, on version tags (attached to the GitHub release),
+# and on demand from the Actions tab.
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+    paths:
+      - 'mod/**'
+      - 'tools/modgen.py'
+      - 'ui/src/data/modules.json'
+      - '.github/workflows/mod.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify the generated catalogue is in sync
+        run: |
+          set -euo pipefail
+          python3 tools/modgen.py
+          if ! git diff --exit-code -- mod/src/client/java/io/eradicate/client/catalog/Catalogue.java; then
+            echo "::error::Catalogue.java is stale — run 'python3 tools/modgen.py' and commit the result."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the mod JAR
+        working-directory: mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Upload the JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eradicate-client-mc26.2
+          path: |
+            mod/build/libs/*.jar
+            !mod/build/libs/*-sources.jar
+          if-no-files-found: error
+
+      - name: Stage the release JAR
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp mod/build/libs/eradicate-client-*.jar out/
+          rm -f out/*-sources.jar
+          ls -la out
+
+      - name: Attach the JAR to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Eradicate ${{ github.ref_name }}
+          files: out/*.jar
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

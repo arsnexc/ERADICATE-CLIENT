@@ -47,7 +47,6 @@ export const ACCENTS = [
 export const THEMES = [
   { id: 'noir', label: 'Noir', note: '#0a0a0a canvas' },
   { id: 'glide', label: 'Graphite', note: '#111111 canvas' },
-  { id: 'frost', label: 'Frost', note: 'light counterpart' },
 ] as const
 
 export const ACCENT_MODES = [
@@ -72,7 +71,8 @@ const luminance = (hex: string) => {
 
 export function applyTheme(t: Theme) {
   const el = document.documentElement
-  el.dataset.theme = t.name
+  /* the canvas is near-black, always — a saved light theme resolves to noir */
+  el.dataset.theme = t.name === 'frost' ? 'noir' : t.name
   el.dataset.accent = t.accentMode
   el.dataset.density = t.density
   el.dataset.blur = t.blur ? '1' : '0'
@@ -85,6 +85,8 @@ export function applyTheme(t: Theme) {
   el.style.setProperty('--on-accent', bright ? '#000000' : '#ffffff')  /* thumb on an on-switch is #000 */
   el.style.setProperty('--anim-accent', `linear-gradient(90deg, ${mix(t.accent, -0.18)}, ${t.accent}, ${mix(t.accent, -0.18)})`)
   el.style.setProperty('--r-lg', `${t.radius}px`)
+  /* module cards use a tighter cut of the same corner-radius setting */
+  el.style.setProperty('--r-mod', `${Math.max(4, t.radius - 6)}px`)
   el.style.setProperty('--r-md', `${Math.max(8, t.radius - 4)}px`)
   // the reference's dropdown corner decays over ~8px at the default card radius
   el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 8)}px`)

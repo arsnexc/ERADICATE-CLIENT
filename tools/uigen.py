@@ -12,6 +12,10 @@ Two authoring styles exist in the client and both are parsed:
   builder   this.group('Timing'); this.flag('Pause', 0); this.number('Delay', 0, 20, 0, 1)
             (dev.sober.combat.SoberModule / BusModule helpers, incl. `group` sections)
 
+Factory classes whose instances are the modules (parameterized super() args,
+so the per-class registry cannot see them) are expanded from their creation
+sites: dusk/Dance, dusk/Dusk$Visual and dusk/optics/VisualTrio$Option.
+
 usage: ./.venv/bin/python tools/uigen.py      # python3 works too, stdlib only
 """
 import json
@@ -340,6 +344,249 @@ FORCED = {'Activity Inspector': 'world', 'Block ESP': 'world', 'Storage ESP': 'w
           'CPS': 'interface', 'Keyboard': 'interface', 'HUD': 'interface', 'Input Sounds': 'interface'}
 
 
+# ------------------------------------------------- parameterized instances
+# work/registry.json is per-class: every class whose super() args are string
+# constants becomes one module. Three GitHub classes are factories instead —
+# their constructor arguments are parameters, so they produced no registry
+# row at all, yet each creation site is a real, registered module:
+#   dusk/Dance                    4 static fields + Choreo.moves (10)  EMODES
+#   dusk/Dusk$Visual              titles/info rows 0,1,2,3,5,6 (row 4 is
+#                                 dusk/Plates, already a registry row) VISUALS
+#   dusk/optics/VisualTrio$Option tiny / fire / aspect / particles     VISUALS
+# They are expanded here from the same decompiled tree, never typed by hand.
+
+STR = r"'((?:[^'\\]|\\.)*)'"
+
+
+def _read(rel):
+    with open(os.path.join(DECOMP, rel), encoding='utf-8', errors='replace') as fh:
+        return fh.read()
+
+
+def _unesc(s):
+    return s.replace("\\'", "'").replace('\\\\', '\\')
+
+
+def _enum_options(rel):
+    out = []
+    for m in re.finditer(r'static final enum\s+\S+\s+(\w+);', _read(rel)):
+        if m.group(1) not in out:
+            out.append(m.group(1))
+    return [pretty(o) for o in out]
+
+
+def _sections_of(settings):
+    sections, current = [], None
+    for st in settings:
+        sec = st.get('section')
+        if sec and sec != current:
+            current = sec
+            sections.append({'title': sec, 'count': 0})
+        if current:
+            sections[-1]['count'] += 1
+    return sections
+
+
+def _instance(name, desc, rawcat, klass, settings, used):
+    slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    base_slug = slug
+    n = 2
+    while slug in used:
+        slug = f'{base_slug}-{n}'
+        n += 1
+    used.add(slug)
+    return {'id': slug, 'name': name, 'description': desc,
+            'category': CATEGORY_MAP.get(rawcat, 'interface'), 'rawCategory': rawcat,
+            'klass': klass, 'base': 'Module',
+            'sections': _sections_of(settings), 'settings': settings}
+
+
+def _factory_setting(rel, method):
+    """One `static XxxSetting method()` factory -> its setting dict, with
+    field-reference defaults resolved from the class's own <clinit>."""
+    txt = _read(rel)
+    m = re.search(r'static\s+(?:\w+Setting)\s+' + method + r'\(\)\s*\{(.*?)\n    \}', txt, re.S)
+    if not m:
+        return None
+    body = m.group(1)
+    mm = re.search(r'new dev/sober/setting/(\w+Setting)\(', body)
+    if not mm:
+        return None
+    kind = {'BoolSetting': 'toggle', 'IntSetting': 'slider'}.get(mm.group(1))
+    if not kind:
+        return None
+    inner, _ = balanced(body, mm.end() - 1)
+    args = split_args(inner)
+    if len(args) < 3:
+        return None
+
+    def resolve(a):
+        a = a.strip()
+        s = unq(a)
+        if s is not None:
+            return s
+        v = num(a)
+        if v is not None:
+            return v
+        fm = re.match(r'[\w/$]+\.(\w+)$', a)
+        if fm:
+            # defaults live in <clinit>; load() reassigns the same fields
+            cidx = txt.find('void <clinit>()')
+            clinit = txt[cidx:] if cidx >= 0 else ''
+            cm = re.search(r'[\w/$]+\.' + fm.group(1) + r'\s*=\s*([^;]+);', clinit)
+            if cm:
+                v = cm.group(1).strip()
+                if v in ('0', '1'):
+                    return bool(int(v))
+                return num(v)
+        return None
+
+    st = {'kind': kind, 'source': mm.group(1), 'label': unq(args[0])}
+    if unq(args[1]):
+        st['help'] = unq(args[1])
+    if kind == 'toggle':
+        st['default'] = bool(resolve(args[2]))
+    else:
+        dflt, lo, hi = resolve(args[2]), resolve(args[3]), resolve(args[4])
+        if lo is None or hi is None:
+            return None
+        if dflt is None:
+            dflt = lo
+        st.update(default=dflt if lo <= dflt <= hi else lo,
+                  min=lo, max=hi, step=1)
+    return st
+
+
+def _dance_instances(used):
+    out, seen = [], set()
+    pats = [
+        (_read('dusk/Dance.java'),
+         r'dusk/Dance\.\w+ = new dusk/Dance\(' + STR + r',\s*' + STR + r'\)'),
+        (_read('dusk/Choreo.java'),
+         r'new array\[\d+\] = new dusk/Dance\(' + STR + r',\s*' + STR + r'\)'),
+    ]
+    for txt, pat in pats:
+        for m in re.finditer(pat, txt):
+            name, desc = _unesc(m.group(1)), _unesc(m.group(2))
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append(_instance(name, desc, 'EMODES', 'dusk/Dance', [], used))
+    return out
+
+
+def _string_array_before(txt, marker):
+    idx = txt.index(marker)
+    vals = {}
+    for m in re.finditer(r'new array\[(\d+)\] = ' + STR + r';', txt[max(0, idx - 1200):idx]):
+        vals[int(m.group(1))] = _unesc(m.group(2))
+    return [vals[i] for i in range(8) if i in vals]
+
+
+def _dusk_settings(idx, desc):
+    enum_files = {0: 'dusk/Dusk$Glint.java', 1: 'dusk/Dusk$Sky.java',
+                  2: 'dusk/Dusk$Totem.java', 3: 'dusk/Dusk$Pearl.java',
+                  5: 'dusk/Dusk$Skin.java', 6: 'dusk/Dusk$Weapon.java'}
+    opts = _enum_options(enum_files[idx])
+    st = [{'kind': 'select', 'source': 'EnumSetting', 'label': 'Style',
+           'help': desc, 'options': opts, 'default': opts[0]}]
+    if idx == 0:  # Custom Glint: Extra effect select + the Glint group
+        fin = _enum_options('dusk/Dusk$Finish.java')
+        st.append({'kind': 'select', 'source': 'EnumSetting', 'label': 'Glint',
+                   'help': 'Choose the shimmer texture.', 'options': fin, 'default': 'Galaxy'})
+        dusk = _read('dusk/Dusk.java')
+        speed = num(re.search(r'dusk/Dusk\.speed = (\d+);', dusk).group(1))
+        strength = num(re.search(r'dusk/Dusk\.strength = (\d+);', dusk).group(1))
+        st.append({'kind': 'slider', 'source': 'IntSetting', 'label': 'Glint Speed',
+                   'help': 'Animation speed, from still to double speed.',
+                   'default': speed, 'min': 0, 'max': 200, 'step': 1, 'section': 'Glint'})
+        st.append({'kind': 'slider', 'source': 'IntSetting', 'label': 'Glint Strength',
+                   'help': 'Intensity of the enchantment shimmer.',
+                   'default': strength, 'min': 0, 'max': 100, 'step': 1, 'section': 'Glint'})
+        st.append({'kind': 'toggle', 'source': 'BoolSetting', 'label': 'Swords Only',
+                   'help': 'Restrict the shimmer to swords.', 'default': False, 'section': 'Glint'})
+        st.append({'kind': 'toggle', 'source': 'BoolSetting', 'label': 'Hide Glint',
+                   'help': 'Hide the shimmer while this module is enabled.',
+                   'default': False, 'section': 'Glint'})
+        extra = _factory_setting('dusk/GlintFilter.java', 'option')
+        if extra:
+            extra['section'] = 'Glint'
+            st.append(extra)
+    elif idx == 1:  # Custom Sky: SkyMotion factories, in constructor order
+        for method in ('animations', 'rate', 'stars', 'cloudOption', 'brightnessOption'):
+            extra = _factory_setting('dusk/SkyMotion.java', method)
+            if extra:
+                st.append(extra)
+    elif idx == 3:  # Custom Pearls: Landing burst/sound, in its Landing group
+        for m in re.finditer(r'dusk/Landing\.\w+ = new dev/sober/setting/BoolSetting\('
+                             + STR + r',\s*' + STR + r',\s*(\d)\)', _read('dusk/Landing.java')):
+            st.append({'kind': 'toggle', 'source': 'BoolSetting', 'label': _unesc(m.group(1)),
+                       'help': _unesc(m.group(2)), 'default': bool(int(m.group(3))),
+                       'section': 'Landing'})
+    elif idx == 5:  # Custom Skins: the Username text field
+        txt = _read('dusk/Username.java')
+        sm = re.search(r'super\(', txt)
+        inner, _ = balanced(txt, sm.end() - 1)
+        args = split_args(inner)
+        st.append({'kind': 'text', 'source': 'StringSetting', 'label': unq(args[0]),
+                   'help': unq(args[1]), 'default': unq(args[2]) or '',
+                   'section': 'Press Enter to equip'})
+    return st
+
+
+def _dusk_instances(used):
+    dusk = _read('dusk/Dusk.java')
+    titles = _string_array_before(dusk, 'dusk/Dusk.titles = new array;')
+    infos = _string_array_before(dusk, 'dusk/Dusk.info = new array;')
+    out = []
+    for idx, name in enumerate(titles):
+        if idx == 4 or idx >= len(infos):
+            continue  # row 4 (Custom Name Tags) is dusk/Plates, a registry row
+        out.append(_instance(name, infos[idx], 'VISUALS', 'dusk/Dusk$Visual',
+                             _dusk_settings(idx, infos[idx]), used))
+    return out
+
+
+def _visual_trio_instances(used):
+    trio = _read('dusk/optics/VisualTrio.java')
+    option = _read('dusk/optics/VisualTrio$Option.java')
+    sliders = {}
+    for m in re.finditer(r'dusk/optics/VisualTrio\.(tiny|fire|aspect)\.slider\('
+                         + STR + r',\s*' + STR + r',\s*' + STR
+                         + r',\s*(-?\d+),\s*(-?\d+),\s*(-?\d+)\)', trio):
+        sliders.setdefault(_unesc(m.group(1)), []).append(
+            {'kind': 'slider', 'source': 'IntSetting', 'label': _unesc(m.group(3)),
+             'help': _unesc(m.group(4)), 'default': int(m.group(5)),
+             'min': int(m.group(6)), 'max': int(m.group(7)), 'step': 1})
+    fire_settings = []
+    cm = re.search(r"ColorSetting\('Flame color',\s*'([^']+)',\s*new dev/sober/render/Color"
+                   r'\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)\)\)', option)
+    if cm:
+        r_, g_, b_, a_ = (int(cm.group(i)) for i in range(2, 6))
+        fire_settings.append({'kind': 'color', 'source': 'ColorSetting', 'label': 'Flame color',
+                              'help': cm.group(1), 'default': '#%02x%02x%02x' % (r_, g_, b_),
+                              'alpha': round(a_ / 255, 2)})
+    fire_settings += sliders.get('fire', [])
+    sm = re.search(r"BoolSetting\('No Smoke',\s*'([^']+)',\s*(\d)\)", option)
+    if sm:
+        fire_settings.append({'kind': 'toggle', 'source': 'BoolSetting', 'label': 'No Smoke',
+                              'help': sm.group(1), 'default': bool(int(sm.group(2)))})
+    by_key = {'tiny': sliders.get('tiny', []), 'fire': fire_settings,
+              'aspect': sliders.get('aspect', []), 'particles': []}
+    out = []
+    for m in re.finditer(r'dusk/optics/VisualTrio\.(\w+) = new dusk/optics/VisualTrio\$Option\('
+                         + STR + r',\s*' + STR + r',\s*' + STR + r'\)', trio):
+        key = m.group(1)
+        out.append(_instance(_unesc(m.group(3)), _unesc(m.group(4)), 'VISUALS',
+                             'dusk/optics/VisualTrio$Option', by_key.get(key, []), used))
+    return out
+
+
+def parameterized_modules(used):
+    return (_dance_instances(used) + _dusk_instances(used)
+            + _visual_trio_instances(used))
+
+
 def main():
     reg = json.load(open(os.path.join(W, 'registry.json')))
     mods, stats, used = [], {'files': 0, 'empty': 0}, set()
@@ -381,6 +628,7 @@ def main():
         mods.append({'id': slug, 'name': r['name'], 'description': desc, 'category': cat,
                      'rawCategory': r['category'], 'klass': r['class'], 'base': r['base'],
                      'sections': sections, 'settings': flat})
+    mods += parameterized_modules(used)
     os.makedirs(OUT, exist_ok=True)
     payload = {'client': 'Eradicate', 'origin': 'SOBER CLIENT FREE (ACTIVITIY) YEPESTEIN.jar',
                'version': '2.0.0', 'modules': mods}

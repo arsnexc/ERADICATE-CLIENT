@@ -11,14 +11,14 @@ import type { Module } from '../lib/types'
 /**
  * The reference does not align cards into rows: each column packs downward on its
  * own, so a short card in one column never leaves a hole under its neighbour.
- * Heights are estimated from the same numbers the CSS uses (30px padding, 41px
- * header, 52px row, 26px group label) and cards are handed to the shorter column.
+ * Heights are estimated from the same numbers the CSS uses (18px top padding, 34px
+ * header + divider zone, 52px row, section labels) and cards are handed to the shorter column.
  */
 const PREVIEW = 4
 function estimate(m: Module, enabled: boolean) {
   const shown = enabled || m.settings.length < PREVIEW ? m.settings.length : PREVIEW
   const groups = new Set(m.settings.slice(0, shown).map((st) => st.section ?? '')).size
-  return 60 + 41 + shown * 52 + groups * 26
+  return 84 + shown * 52 + groups * 30
 }
 function pack(mods: Module[], cols: number, isEnabled: (id: string) => boolean) {
   const out: Module[][] = Array.from({ length: cols }, () => [])

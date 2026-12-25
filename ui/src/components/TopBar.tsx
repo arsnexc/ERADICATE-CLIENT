@@ -27,6 +27,20 @@ export function TopBar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [setQuery, setPanel, state.panel])
 
+  const hits = state.query ? MODULES.filter((m) => fuzzy(m, state.query)).length : 0
+
+  const save = () => {
+    const entry = saveSessionConfig({
+      name: state.activeConfig,
+      from: state.theme.username,
+      enabled: state.enabled,
+      values: state.values,
+      binds: state.binds,
+    })
+    toast(`Saved “${entry.name}” · ${entry.enabled.length} on`, 'save')
+    blip('tick', state.theme)
+  }
+
   return (
     <header className="top">
       <label className="search">
@@ -34,30 +48,33 @@ export function TopBar() {
         <input
           ref={input}
           value={state.query}
-          placeholder="Search for module…"
+          placeholder="Search for module..."
           aria-label="Search modules"
           onChange={(e) => setQuery(e.target.value)}
         />
-        {state.query ? (
-          <span className="chip plain">{MODULES.filter((m) => fuzzy(m, state.query)).length} hits</span>
-        ) : (
-          <span className="chip plain" aria-hidden>
-            CTRL + F
-          </span>
-        )}
+        <span className="ctrl-pill" aria-hidden>
+          {state.query ? `${hits} hits` : 'CTRL + F'}
+        </span>
       </label>
 
-      <button
-        className={`folder-chip${state.panel === 'config' ? ' on' : ''}`}
-        title="Configurations"
-        onClick={() => {
-          setPanel('config')
-          blip('open', state.theme)
-        }}
-      >
-        <Icon name="folder" /> {state.activeConfig}
-      </button>
-      <span className="top-spacer" />
+      {/* one tile: folder + config name, hairline divider, save glyph */}
+      <div className={`folder-chip${state.panel === 'config' ? ' on' : ''}`}>
+        <button
+          className="folder-main"
+          title="Configurations"
+          onClick={() => {
+            setPanel('config')
+            blip('open', state.theme)
+          }}
+        >
+          <Icon name="folder" />
+          <span>{state.activeConfig}</span>
+        </button>
+        <span className="folder-div" aria-hidden />
+        <button className="folder-save" title="Save the session into the configurations list" onClick={save}>
+          <Icon name="save" />
+        </button>
+      </div>
 
       <button
         className="icon-btn"
@@ -81,23 +98,7 @@ export function TopBar() {
       >
         <Icon name="palette" />
       </button>
-      <button
-        className="icon-btn"
-        title="Save the session into the configurations list"
-        onClick={() => {
-          const entry = saveSessionConfig({
-            name: state.activeConfig,
-            from: state.theme.username,
-            enabled: state.enabled,
-            values: state.values,
-            binds: state.binds,
-          })
-          toast(`Saved “${entry.name}” · ${entry.enabled.length} on`, 'save')
-          blip('tick', state.theme)
-        }}
-      >
-        <Icon name="save" />
-      </button>
+      <span className="top-spacer" />
 
       {/* the reference puts the handle above the date, then the avatar last */}
       <button className="profile" onClick={() => setPanel('account')} title="Account">

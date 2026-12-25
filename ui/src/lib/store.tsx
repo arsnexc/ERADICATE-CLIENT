@@ -98,7 +98,7 @@ export function reducer(s: State, a: Action): State {
 }
 
 const initial = (): State => ({
-  tab: loadJSON<Category>(`${KEY_CONFIG}.tab`, 'interface'),
+  tab: loadJSON<Category>(`${KEY_CONFIG}.tab`, 'combat'),
   query: '',
   layout: loadJSON<Layout>(`${KEY_CONFIG}.layout`, 'grid'),
   open: null,

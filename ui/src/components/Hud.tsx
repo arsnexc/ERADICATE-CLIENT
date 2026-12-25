@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { MODULES, byId } from '../lib/data'
 import { useApp } from '../lib/store'
 import { fmt } from '../lib/format'
-import { logoMark } from '../data/icons'
+import { Icon, logoMark } from '../data/icons'
 
 /**
  * The in-game layer. Every widget is bound to a real module id from modules.json —
@@ -53,13 +53,13 @@ export function Hud() {
 
       {on('module-list') && list.length > 0 && (
         <div className="hud-widget hud-list">
-          {list.slice(0, 12).map((m) => {
+          {list.slice(0, 12).map((m, idx) => {
             const tagged = m.settings
               .filter((s) => s.kind === 'select' || s.kind === 'slider')
               .slice(0, 1)
               .map((s) => fmt(state.values[`${m.id}::${s.label}`] ?? s.default, s))
             return (
-              <span className="li" key={m.id}>
+              <span className="li" key={m.id} style={{ animationDelay: `${idx * 45}ms` }}>
                 {m.name}
                 {tagged.length > 0 && <em>{tagged[0]}</em>}
               </span>
@@ -76,7 +76,6 @@ export function Hud() {
         {on('coordinates') && (
           <span className="hud-pill">XYZ <b>{`${(128 + (tick % 7)).toFixed(0)} / ${71} / ${(-404 + (tick % 11)).toFixed(0)}`}</b></span>
         )}
-        {on('clock') && <span className="hud-pill">{new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>}
       </div>
 
       {(on('keyboard') || on('input-sounds')) && (
@@ -91,10 +90,20 @@ export function Hud() {
         </div>
       )}
 
-      {(on('aim-assist') || on('trigger-bot') || on('auto-crystal')) && (
-        <div className="hud-widget hud-target">
-          <div className="nm">Notashark</div>
-          <div className="hp"><i style={{ width: `${38 + (tick % 5) * 6}%` }} /></div>
+      {(on('aim-assist') || on('trigger-bot')) && (
+        <div className="hud-widget hud-cross" aria-hidden>
+          <Icon name="target" size={22} />
+        </div>
+      )}
+
+      {on('auto-totem') && tick % 9 < 2 && (
+        <div className="hud-widget hud-totem" aria-hidden>
+          <span className="totem-pop" key={Math.floor(tick / 9)}>
+            <Icon name="shield" size={36} />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+              <span key={a} className="totem-particle" style={{ '--a': `${a}deg` } as CSSProperties} />
+            ))}
+          </span>
         </div>
       )}
 

@@ -17,8 +17,11 @@ export function SettingControl({ module, setting }: { module: Module; setting: S
   const [menu, setMenu] = useState<'options' | 'row' | null>(null)
 
   const common = { module, setting, value, commit, theme, dots, menu, setMenu, setTheme, toast }
+  /* the reference prints the ⋯ only on rows whose value differs from default
+     (Range at its default has none; tweaked rows carry the marker) */
+  const modified = JSON.stringify(value ?? setting.default) !== JSON.stringify(setting.default)
   return (
-    <div className="row" ref={wrap}>
+    <div className={`row${modified ? ' modified' : ''}`} ref={wrap}>
       <span className="row-label" title={setting.help}>
         {setting.label}
       </span>
@@ -135,7 +138,8 @@ function Toggle({ setting, value, commit, theme }: CtlProps) {
 function Slider({ setting, value, commit, theme }: CtlProps) {
   const min = setting.min ?? 0
   const max = setting.max ?? 100
-  const v = typeof value === 'number' ? value : min
+  const raw = typeof value === 'number' && Number.isFinite(value) ? value : min
+  const v = Math.min(max, Math.max(min, raw))
   const ref = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState(false)
   const [text, setText] = useState<string | null>(null)
@@ -160,7 +164,8 @@ function Slider({ setting, value, commit, theme }: CtlProps) {
     }
   }, [drag, pick])
 
-  const pct = ((v - min) / (max - min || 1)) * 100
+  const pct = Math.min(100, Math.max(0, ((v - min) / (max - min || 1)) * 100))
+  const display = text ?? fmt(v, setting)
   return (
     <>
       <div
@@ -189,7 +194,8 @@ function Slider({ setting, value, commit, theme }: CtlProps) {
       </div>
       <input
         className="value"
-        value={text ?? fmt(v, setting)}
+        value={display}
+        size={Math.max(4, display.length)}
         onChange={(e) => setText(e.target.value)}
         onFocus={() => setText('')}
         onBlur={() => {
@@ -209,8 +215,11 @@ function Slider({ setting, value, commit, theme }: CtlProps) {
 function RangeSlider({ setting, value, commit, theme }: CtlProps) {
   const min = setting.min ?? 0
   const max = setting.max ?? 100
-  const pair = Array.isArray(value) ? (value as number[]) : [min, max]
-  const [lo, hi] = [Math.min(pair[0], pair[1]), Math.max(pair[0], pair[1])]
+  const num = (x: unknown, fb: number) => (typeof x === 'number' && Number.isFinite(x) ? x : fb)
+  const pair = Array.isArray(value) ? (value as unknown[]) : [min, max]
+  const a = num(pair[0], min)
+  const b = num(pair[1], max)
+  const [lo, hi] = [Math.min(a, b), Math.max(a, b)]
   const ref = useRef<HTMLDivElement>(null)
   const active = useRef<'lo' | 'hi' | null>(null)
 
@@ -234,28 +243,30 @@ function RangeSlider({ setting, value, commit, theme }: CtlProps) {
     }
   }, [pick])
 
-  const p = (v: number) => ((v - min) / (max - min || 1)) * 100
+  const p = (v: number) => Math.min(100, Math.max(0, ((v - min) / (max - min || 1)) * 100))
   return (
-    <div
-      className="slider slider-range"
-      ref={ref}
-      title={`${lo} – ${hi}`}
-      onPointerDown={(e) => {
-        const r = e.currentTarget.getBoundingClientRect()
-        const x = ((e.clientX - r.left) / r.width) * (max - min) + min
-        active.current = Math.abs(x - lo) <= Math.abs(x - hi) ? 'lo' : 'hi'
-        blip('slide', theme)
-        pick(e.clientX)
-      }}
-    >
-      <div className="slider-track" />
-      <div className="slider-seg" style={{ left: `${p(lo)}%`, width: `${p(hi) - p(lo)}%` }} />
-      <div className="slider-knob" style={{ left: `${p(lo)}%` }} />
-      <div className="slider-knob" style={{ left: `${p(hi)}%` }} />
-      <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--ink)', minWidth: 62, textAlign: 'right' }}>
+    <>
+      <div
+        className="slider slider-range"
+        ref={ref}
+        title={`${lo} – ${hi}`}
+        onPointerDown={(e) => {
+          const r = e.currentTarget.getBoundingClientRect()
+          const x = ((e.clientX - r.left) / r.width) * (max - min) + min
+          active.current = Math.abs(x - lo) <= Math.abs(x - hi) ? 'lo' : 'hi'
+          blip('slide', theme)
+          pick(e.clientX)
+        }}
+      >
+        <div className="slider-track" />
+        <div className="slider-seg" style={{ left: `${p(lo)}%`, width: `${Math.max(0, p(hi) - p(lo))}%` }} />
+        <div className="slider-knob" style={{ left: `${p(lo)}%` }} />
+        <div className="slider-knob" style={{ left: `${p(hi)}%` }} />
+      </div>
+      <span className="value range-badge" title={`${lo} – ${hi}`}>
         {fmt([lo, hi], setting)}
       </span>
-    </div>
+    </>
   )
 }
 
@@ -276,8 +287,9 @@ function Color({ setting, value, commit }: CtlProps) {
   const hex = String(value ?? '#f5f5f5')
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLButtonElement>(null)
-  // greys for the interface, then the colours the client itself ships as module defaults
-  const presets = ['#f5f5f5', '#d4d4d4', '#8a8a8a', '#4a4a4a', '#0a0a0a', '#8b5cf6', '#ffba48', '#48dbfb', '#4ade80', '#ff5f6d']
+  // grey ramp first, then the saturated module colours the client itself ships
+  // as defaults — no purple anywhere in the interface chrome
+  const presets = ['#f5f5f5', '#d4d4d4', '#8a8a8a', '#4a4a4a', '#0a0a0a', '#ffba48', '#48dbfb', '#4ade80', '#ff5f6d']
   return (
     <>
       <button

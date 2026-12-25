@@ -6,36 +6,31 @@ import { blip } from '../lib/audio'
 
 export function Rail() {
   const { state, setTab } = useApp()
-  const core = TABS.filter((t) => t.group === 'core')
-  const system = TABS.filter((t) => t.group === 'system')
-  const groups: [string, typeof TABS][] = [['Core', core], ['System', system]]
+  /* the reference rail carries one label only — CORE, centred over the tile
+     column — and every tab hangs in a single evenly pitched column below it */
   return (
     <nav className="rail" role="tablist" aria-label="Module categories">
-      {groups.map(([label, tabs]) => (
-        <div key={label} style={{ display: 'contents' }}>
-          <span className="rail-label">{label}</span>
-          {tabs.map((t) => {
-            const total = MODULES.filter((m) => m.category === t.id).length
-            const on = MODULES.filter((m) => m.category === t.id && state.enabled[m.id]).length
-            return (
-              <button
-                key={t.id}
-                className="tab"
-                role="tab"
-                aria-selected={state.tab === t.id}
-                title={`${t.label}${total ? ` — ${on}/${total} on` : ''}`}
-                onClick={() => {
-                  setTab(t.id)
-                  blip('open', state.theme)
-                }}
-              >
-                <Icon name={t.icon} />
-                {on > 0 && <span className="badge">{on}</span>}
-              </button>
-            )
-          })}
-        </div>
-      ))}
+      <span className="rail-label">Core</span>
+      {TABS.map((t) => {
+        const total = MODULES.filter((m) => m.category === t.id).length
+        const on = MODULES.filter((m) => m.category === t.id && state.enabled[m.id]).length
+        return (
+          <button
+            key={t.id}
+            className="tab"
+            role="tab"
+            aria-selected={state.tab === t.id}
+            title={`${t.label}${total ? ` — ${on}/${total} on` : ''}`}
+            onClick={() => {
+              setTab(t.id)
+              blip('open', state.theme)
+            }}
+          >
+            <Icon name={t.icon} />
+            {on > 0 && <span className="badge">{on}</span>}
+          </button>
+        )
+      })}
     </nav>
   )
 }

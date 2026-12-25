@@ -20,3 +20,8 @@ ui/.vite/
 .venv/
 __pycache__/
 *.pyc
+
+# ---- mod build (mod/) ------------------------------------------------------
+mod/build/
+mod/.gradle/
+mod/run/
