@@ -13,14 +13,17 @@ export function ModuleCard({ module }: { module: Module }) {
   const { state, toggle, setOpen, resetModule, bind, toast, setPanel } = useApp()
   const on = !!state.enabled[module.id]
   const open = state.open === module.id
-  const [all, setAll] = useState(false)
   const [menu, setMenu] = useState(false)
   const dots = useRef<HTMLButtonElement>(null)
-  const shown = all || on || open ? module.settings : module.settings.slice(0, PREVIEW)
-  const hidden = module.settings.length - shown.length
+  /* collapsed cards show the first rows, exactly like the reference; opening
+     the card lists every setting, so nothing in the catalogue is unreachable */
+  const shown = on || open ? module.settings : module.settings.slice(0, PREVIEW)
 
   return (
-    <article className={`mod${on ? ' on' : ' dim'}${open ? ' open' : ''}`} data-id={module.id}>
+    <article
+      className={`mod${on ? ' on' : ' dim'}${open ? ' open' : ''}${shown.length ? ' has-rows' : ''}`}
+      data-id={module.id}
+    >
       <header
         className="mod-head"
         onClick={() => setOpen(module.id)}
@@ -35,12 +38,6 @@ export function ModuleCard({ module }: { module: Module }) {
         </span>
         <span className="mod-titles">
           <h3 className="mod-title">{module.name}</h3>
-          {open && (
-            <p className="mod-sub">
-              {module.id} · {module.settings.length || 'no'} {module.settings.length === 1 ? 'setting' : 'settings'}
-              {module.sections.length ? ` · ${module.sections.length} groups` : ''} · {module.klass.replace(/\//g, '.')}
-            </p>
-          )}
         </span>
         <button
           ref={dots}
@@ -67,8 +64,6 @@ export function ModuleCard({ module }: { module: Module }) {
         />
       </header>
 
-      {module.description && <p className="mod-desc">{module.description}</p>}
-
       {isShielded(module) && on && (
         <p className="mod-desc" style={{ color: 'var(--warn)' }}>
           Sends commands. Shared configs never overwrite this module.
@@ -76,34 +71,7 @@ export function ModuleCard({ module }: { module: Module }) {
       )}
 
       {shown.length > 0 && (
-        <div className="rows">
-          {renderRows(module, shown)}
-          {hidden > 0 && (
-            <button className="btn ghost wide" onClick={() => setOpen(module.id)} style={{ marginTop: 6 }}>
-              {hidden} more setting{hidden === 1 ? '' : 's'} · open
-            </button>
-          )}
-        </div>
-      )}
-
-      {open && module.settings.length > PREVIEW && (
-        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-          <button className="btn ghost" onClick={() => setAll((a) => !a)}>
-            <Icon name={all ? 'minus' : 'plus'} /> {all ? 'collapse' : 'expand all'}
-          </button>
-          <button
-            className="btn ghost"
-            onClick={() => {
-              resetModule(module.id)
-              toast(`${module.name} reset to defaults`, 'refresh')
-            }}
-          >
-            <Icon name="refresh" /> reset
-          </button>
-          <button className="btn ghost" onClick={() => setPanel('binds')}>
-            <Icon name="keyboard" /> bind
-          </button>
-        </div>
+        <div className="rows">{renderRows(module, shown)}</div>
       )}
 
       {menu && (
@@ -142,6 +110,16 @@ export function ModuleCard({ module }: { module: Module }) {
               danger: true,
               onSelect: () => bind(module.id, null),
             },
+            ...(module.description
+              ? [
+                  {
+                    id: 'about',
+                    label: 'About',
+                    icon: 'book',
+                    onSelect: () => toast(module.description as string, 'book'),
+                  },
+                ]
+              : []),
             {
               id: 'source',
               label: `Source: ${module.klass}`,

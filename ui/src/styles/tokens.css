@@ -1,68 +1,84 @@
 /* =========================================================================
    Eradicate Client — design tokens
-   Strictly neutral: near-black surfaces, hairline grey borders, white ink.
-   No coloured accents anywhere — the "on" state is white, nothing else.
+
+   Every value below was read off the reference screenshot with a pixel probe
+   (3077x1860 source, device-pixel-ratio 2, so CSS px = measured / 2).
+   Reference: .venv/bin/python tools/ref-measure.py  — the numbers in the
+   comments are what that probe reports; change a token only with a measurement.
+
+   The reference contains no hue at all: the whole palette is 8-bit greys on a
+   canvas that gradients from #111111 at the top to #090909 at the bottom, and
+   hierarchy is carried by ink level alone.
    ========================================================================= */
 
 :root {
-  /* ---- surfaces ---- */
-  --bg: #0a0a0a;
-  --bg-2: #0d0d0d;
-  --panel: #101010;
-  --card: #151515;
-  --card-hi: #1a1a1a;
-  --card-on: #1a1a1a;
-  --field: #1f1f1f;
-  --track: #2a2a2a;
-  --line: #232323;
+  /* ---- surfaces (measured) ---- */
+  --bg: #0e0e0e;         /* canvas mid-tone, 50% of the reference pixels */
+  --bg-2: #111111;       /* canvas top */
+  --bg-3: #090909;       /* canvas bottom */
+  --panel: #111111;      /* top-bar boxes, menus, side panel */
+  --card: #121212;       /* card average */
+  --card-top: #141414;   /* card gradient start (measured #131313) */
+  --card-bot: #101010;   /* card gradient end (measured #111111) */
+  --card-hi: #151515;
+  --card-on: #131313;    /* enabled module card, ~2 levels lighter */
+  --field: #181818;      /* dropdown fill, measured */
+  --field-2: #131313;    /* value-badge fill, measured */
+  --track: #272727;      /* switch track, slider track, unchecked box */
+  --thumb: #5a5a5a;      /* off-state switch thumb + slider knob */
+  --line: #1d1d1d;       /* control border, measured on the dropdown */
   --line-2: #2a2a2a;
-  --shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.02) inset;
-  --shadow-sm: 0 12px 28px -22px rgba(0, 0, 0, 0.8);
+  --hair: #1a1a1a;       /* card rim: only ~3 levels above the canvas */
+  --shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.8);
+  --shadow-sm: 0 12px 28px -22px rgba(0, 0, 0, 0.7);
 
-  /* ---- ink ---- */
-  --ink: #f5f5f5;
-  --ink-2: #a3a3a3;
-  --ink-3: #6e6e6e;
-  --ink-4: #4d4d4d;
-  --on-accent: #0a0a0a;
+  /* ---- ink (measured: pure white, #d0d0d0, #8a8a8a, #5a5a5a) ---- */
+  --ink: #ffffff;        /* module name when on, active rail glyph */
+  --ink-2: #d0d0d0;      /* labels and values inside an enabled module */
+  --ink-3: #8a8a8a;      /* placeholder, disabled module name, badge text */
+  --ink-4: #5a5a5a;      /* rail icons at rest, ⋯ dots, category label */
+  --on-accent: #000000;  /* thumb inside an enabled switch — measured pure black */
 
   /* ---- accent: white. That is the whole palette. ---- */
-  --accent: #f5f5f5;
+  --accent: #ffffff;
   --accent-2: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.06);
-  --accent-line: rgba(255, 255, 255, 0.14);
-  --anim-accent: linear-gradient(90deg, #d8d8d8, #ffffff, #d8d8d8);
+  --accent-soft: rgba(255, 255, 255, 0.05);
+  --accent-line: rgba(255, 255, 255, 0.12);
+  --anim-accent: linear-gradient(90deg, #d4d4d4, #ffffff, #d4d4d4);
 
-  /* semantic states stay grey so nothing breaks the neutral scale */
-  --warn: #d4d4d4;
-  --good: #ededed;
-  --bad: #8f8f8f;
+  /* semantic states stay on the grey ramp so nothing introduces hue */
+  --warn: #ededed;
+  --good: #d0d0d0;
+  --bad: #8a8a8a;
 
-  /* ---- geometry ---- */
+  /* ---- geometry (measured) ---- */
   --r-xl: 20px;
-  --r-lg: 16px;
+  --r-lg: 16px;          /* cards, rail tiles, top-bar boxes, logo */
   --r-md: 12px;
-  --r-sm: 9px;
-  --r-xs: 7px;
-  --rail: 76px;
-  --topbar: 62px;
-  --gap: 18px;
-  --card-pad: 20px;
-  --row-h: 42px;
+  --r-sm: 10px;          /* dropdowns */
+  --r-xs: 8px;           /* value badges, checkboxes */
+  --tile: 60px;          /* logo tile, rail tiles, icon buttons: all 60 */
+  --rail: 92px;          /* tiles 60 wide + 16 padding each side */
+  --topbar: 92px;        /* 16 padding + 60 controls */
+  --gap: 16px;           /* row gap */
+  --gap-x: 14px;         /* column gap */
+  --card-pad: 30px;      /* measured inset 28-32 */
+  --row-h: 52px;         /* measured row pitch */
+  --ctl-h: 34px;         /* dropdown height; badges are 30 */
   --col: 1fr;
 
   /* ---- blur ---- */
   --blur: 16px;
-  --glass: rgba(16, 16, 16, 0.86);
+  --glass: rgba(14, 14, 14, 0.9);
 
   /* ---- type ---- */
   --font: "Inter", ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --f-xs: 11px;
-  --f-sm: 12.5px;
-  --f-md: 13.5px;
-  --f-lg: 15px;
-  --f-xl: 20px;
+  --f-sm: 12px;
+  --f-md: 13px;
+  --f-lg: 15.5px;        /* row label, measured ~15-16 */
+  --f-xl: 20px;          /* module name, measured cap height 14 */
   --ls: -0.012em;
 
   /* ---- motion ---- */
@@ -71,37 +87,48 @@
   --t-slow: 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* ---------- theme: graphite (one step lighter, the #111111 variant) ---------- */
+/* ---------- theme: graphite (the lighter end of the reference range) ---------- */
 [data-theme='glide'] {
-  --bg: #0e0e0e;
-  --bg-2: #111111;
-  --panel: #131313;
-  --card: #161616;
-  --card-hi: #1b1b1b;
-  --card-on: #1e1e1e;
-  --field: #1e1e1e;
-  --track: #303030;
-  --line: #222222;
+  --bg: #111111;
+  --bg-2: #141414;
+  --bg-3: #0c0c0c;
+  --panel: #141414;
+  --card: #151515;
+  --card-top: #171717;
+  --card-bot: #131313;
+  --card-hi: #191919;
+  --card-on: #171717;
+  --field: #1b1b1b;
+  --field-2: #161616;
+  --track: #2c2c2c;
+  --line: #212121;
   --line-2: #303030;
-  --glass: rgba(19, 19, 19, 0.88);
+  --hair: #1e1e1e;
+  --glass: rgba(17, 17, 17, 0.9);
 }
 
 /* ---------- theme: frost (light counterpart, same neutral ramp) ---------- */
 [data-theme='frost'] {
   --bg: #f4f4f5;
   --bg-2: #fafafa;
+  --bg-3: #ececee;
   --panel: #ffffff;
   --card: #ffffff;
+  --card-top: #ffffff;
+  --card-bot: #fafafa;
   --card-hi: #ffffff;
   --card-on: #ffffff;
   --field: #f2f2f3;
+  --field-2: #f2f2f3;
   --track: #e0e0e2;
+  --thumb: #9a9aa0;
   --line: #e6e6e8;
   --line-2: #d8d8db;
+  --hair: #e8e8ea;
   --ink: #0c0c0d;
-  --ink-2: #5c5c62;
-  --ink-3: #8b8b92;
-  --ink-4: #b6b6bc;
+  --ink-2: #3f3f45;
+  --ink-3: #6c6c72;
+  --ink-4: #9a9aa0;
   --on-accent: #ffffff;
   --accent: #141415;
   --accent-2: #000000;
@@ -109,7 +136,7 @@
   --accent-line: rgba(0, 0, 0, 0.14);
   --anim-accent: linear-gradient(90deg, #2b2b2d, #0b0b0c, #2b2b2d);
   --glass: rgba(255, 255, 255, 0.9);
-  --shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(0, 0, 0, 0.03) inset;
+  --shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.18);
   --shadow-sm: 0 12px 28px -24px rgba(0, 0, 0, 0.16);
   --warn: #4b4b4f;
   --good: #1d1d1f;
@@ -121,8 +148,9 @@
   --anim-accent: linear-gradient(90deg, #b9b9b9, #ffffff, #b9b9b9);
 }
 [data-accent='dim'] {
-  --accent: #cfcfcf;
+  --accent: #d0d0d0;
   --accent-2: #e6e6e6;
+  --ink: #ededed;
   --accent-soft: rgba(255, 255, 255, 0.04);
   --accent-line: rgba(255, 255, 255, 0.1);
   --anim-accent: linear-gradient(90deg, #a8a8a8, #d6d6d6, #a8a8a8);
@@ -131,15 +159,17 @@
 /* ---------- density ---------- */
 [data-density='compact'] {
   --gap: 12px;
-  --card-pad: 15px;
-  --row-h: 34px;
-  --r-lg: 13px;
+  --gap-x: 10px;
+  --card-pad: 18px;
+  --row-h: 40px;
+  --r-lg: 14px;
 }
 [data-density='roomy'] {
-  --gap: 24px;
-  --card-pad: 26px;
-  --row-h: 48px;
-  --r-lg: 20px;
+  --gap: 20px;
+  --gap-x: 18px;
+  --card-pad: 36px;
+  --row-h: 58px;
+  --r-lg: 18px;
 }
 
 /* ---------- blur off ---------- */

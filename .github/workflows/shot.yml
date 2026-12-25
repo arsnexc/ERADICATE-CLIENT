@@ -1,0 +1,74 @@
+name: Interface — rendered screenshot
+
+# The sandbox this project is authored in has no browser, so every claim about
+# "does it look like the reference" used to be unverifiable. This job renders
+# the built interface at the reference's own scale (1538x930 at DPR 2, i.e. the
+# 3077x1860 of the source screenshot) with Playwright and publishes the PNGs to
+# the orphan `screenshots` branch, where they can be pulled with codeload and
+# measured against the reference pixel by pixel.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ui/src/**'
+      - 'ui/index.html'
+      - 'ui/scripts/**'
+      - '.github/workflows/shot.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Install a browser
+        run: |
+          npm i -D playwright@1.49.1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Render
+        run: |
+          nohup npx vite preview --port 4173 --host 127.0.0.1 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -fsS http://127.0.0.1:4173/ >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null || { tail -30 /tmp/preview.log; exit 1; }
+          node scripts/shot.mjs http://127.0.0.1:4173/
+          ls -la shots
+
+      - name: Publish to the screenshots branch
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config user.name "eradicate-ci"
+          git config user.email "eradicate-ci@users.noreply.github.com"
+          git checkout --orphan ci-shots
+          git rm -rf --cached . >/dev/null
+          rm -rf shots
+          cp -r ui/shots shots
+          git add shots
+          git commit -q -m "shots: ${GITHUB_SHA:0:7} $(date -u +%FT%TZ)"
+          git push -f origin ci-shots:screenshots
