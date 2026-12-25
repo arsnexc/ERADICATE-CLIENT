@@ -35,10 +35,12 @@ export function ModuleCard({ module }: { module: Module }) {
         </span>
         <span className="mod-titles">
           <h3 className="mod-title">{module.name}</h3>
-          <p className="mod-sub">
-            {module.id} · {module.settings.length || 'no'} {module.settings.length === 1 ? 'setting' : 'settings'}
-            {module.sections.length ? ` · ${module.sections.length} groups` : ''}
-          </p>
+          {open && (
+            <p className="mod-sub">
+              {module.id} · {module.settings.length || 'no'} {module.settings.length === 1 ? 'setting' : 'settings'}
+              {module.sections.length ? ` · ${module.sections.length} groups` : ''} · {module.klass.replace(/\//g, '.')}
+            </p>
+          )}
         </span>
         <button
           ref={dots}

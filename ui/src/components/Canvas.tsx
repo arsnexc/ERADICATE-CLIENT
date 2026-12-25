@@ -58,7 +58,7 @@ export function Canvas() {
       ) : (
         grouped.map(([cat, mods]) => (
           <section key={cat}>
-            <div className="group-label">{cat}</div>
+            {q.length > 0 && <div className="group-label">{cat}</div>}
             <div className="grid" data-layout={state.layout}>
               {mods.map((m) => (
                 <ModuleCard key={m.id} module={m} />

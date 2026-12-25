@@ -3,7 +3,7 @@ import { Icon } from '../data/icons'
 import { CLIENT, MODULES } from '../lib/data'
 import { useApp } from '../lib/store'
 import { blip } from '../lib/audio'
-import { ACCENTS, SOUND_PACKS, THEMES, type Theme } from '../lib/theme'
+import { ACCENTS, ACCENT_MODES, SOUND_PACKS, THEMES, type Theme } from '../lib/theme'
 import { COMMAND_MODULES, download, isShielded, loadJSON, mergeImport, saveJSON, serialize } from '../lib/config'
 import { keyName } from '../lib/format'
 
@@ -51,7 +51,7 @@ export function Panels() {
 
 /* ------------------------------------------------------------------ configs */
 function ConfigPanel() {
-  const { state, applyImport, resetAll, toast, setPanel } = useApp()
+  const { state, applyImport, resetAll, toast, setPanel, setActiveConfig } = useApp()
   const [configs, setConfigs] = useState<Saved[]>(() => loadJSON<Saved[]>(KEY_CONFIGS, []))
   const [name, setName] = useState('')
   const file = useRef<HTMLInputElement>(null)
@@ -71,6 +71,7 @@ function ConfigPanel() {
 
   const apply = (c: { enabled: string[]; values: Record<string, unknown>; binds: Record<string, string> }, label: string) => {
     applyImport(c.values, c.enabled, c.binds)
+    setActiveConfig(label)
     toast(`Loaded ${label}`, 'folder')
     blip('open', state.theme)
   }
@@ -119,6 +120,7 @@ function ConfigPanel() {
           onClick={() => {
             const snap = snapshot()
             setConfigs((cs) => [...cs.filter((c) => c.name !== snap.name), snap])
+            setActiveConfig(snap.name)
             setName('')
             toast('Saved locally', 'save')
           }}
@@ -213,7 +215,7 @@ function ThemePanel() {
       <h3><Icon name="palette" /> Interface</h3>
       <div className="rows">
         {row(
-          'Theme',
+          'Canvas',
           <div className="seg">
             {THEMES.map((x) => (
               <button key={x.id} aria-pressed={t.name === x.id} title={x.note} onClick={() => setTheme({ name: x.id as Theme['name'] })}>
@@ -250,9 +252,9 @@ function ThemePanel() {
         {row(
           'Accent mode',
           <div className="seg">
-            {(['static', 'rainbow', 'galaxy'] as const).map((m) => (
-              <button key={m} aria-pressed={t.accentMode === m} onClick={() => setTheme({ accentMode: m })}>
-                {m}
+            {ACCENT_MODES.map((m) => (
+              <button key={m.id} aria-pressed={t.accentMode === m.id} onClick={() => setTheme({ accentMode: m.id })}>
+                {m.label}
               </button>
             ))}
           </div>,
@@ -317,7 +319,7 @@ function ThemePanel() {
         Theme, layout, sound pack and accent come straight from the settings the old client kept
         (<code>MenuOptions</code>), rebuilt here as live tokens.
       </p>
-      <button className="btn wide ghost" style={{ marginTop: 8 }} onClick={() => { setTheme({ name: 'noir', accent: '#8b5cf6', accentMode: 'static', blur: true, density: 'normal', motion: true, sounds: 'glass', volume: 0.35, scale: 1, hudOpacity: 0.92, radius: 18 }); toast('Interface reset', 'refresh') }}>
+      <button className="btn wide ghost" style={{ marginTop: 8 }} onClick={() => { setTheme({ name: 'noir', accent: '#f5f5f5', accentMode: 'static', blur: true, density: 'normal', motion: true, sounds: 'glass', volume: 0.35, scale: 1, hudOpacity: 0.94, radius: 16 }); toast('Interface reset', 'refresh') }}>
         <Icon name="refresh" /> reset interface
       </button>
     </>

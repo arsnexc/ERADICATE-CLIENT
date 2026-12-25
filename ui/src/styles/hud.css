@@ -17,11 +17,8 @@
   top: 14px; left: 14px;
   display: flex; align-items: center; gap: 9px;
   padding: 7px 12px 7px 9px;
-  background: var(--glass);
-  backdrop-filter: blur(var(--blur));
-  -webkit-backdrop-filter: blur(var(--blur));
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
 }
 .hud-mark .mk { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
 .hud-mark .mk svg { width: 13px; height: 13px; }
@@ -88,7 +85,7 @@
 .hud-target { left: 50%; transform: translateX(-50%); top: 46%; text-align: center; }
 .hud-target .nm { font-weight: 650; font-size: 13px; }
 .hud-target .hp { width: 150px; height: 5px; border-radius: 5px; background: rgba(0,0,0,0.5); margin: 6px auto 0; overflow: hidden; border: 1px solid var(--line); }
-.hud-target .hp i { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--bad), var(--warn)); }
+.hud-target .hp i { display: block; height: 100%; width: 62%; background: var(--accent); }
 
 .hud-hint {
   position: fixed; left: 50%; top: 16px; transform: translateX(-50%);

@@ -1,7 +1,7 @@
 export interface Theme {
   name: 'noir' | 'frost' | 'glide'
   accent: string
-  accentMode: 'static' | 'rainbow' | 'galaxy'
+  accentMode: 'static' | 'sheen' | 'dim'
   blur: boolean
   density: 'compact' | 'normal' | 'roomy'
   motion: boolean
@@ -14,9 +14,13 @@ export interface Theme {
   tagline: string
 }
 
+/**
+ * The palette is deliberately neutral: the reference interface has no coloured
+ * accent at all — the "on" state is white. The ramp below is greys only.
+ */
 export const DEFAULT_THEME: Theme = {
   name: 'noir',
-  accent: '#8b5cf6', // dev/sober/setting/ColorSetting('Accent', …, new Color(139, 92, 246, 255))
+  accent: '#f5f5f5',
   accentMode: 'static',
   blur: true,
   density: 'normal',
@@ -24,27 +28,32 @@ export const DEFAULT_THEME: Theme = {
   sounds: 'glass',
   volume: 0.35,
   scale: 1,
-  radius: 18,
-  hudOpacity: 0.92,
+  radius: 16,
+  hudOpacity: 0.94,
   username: 'salam4ik',
   tagline: 'winning is eradicate',
 }
 
-/** swatches taken from colours the client itself ships with */
 export const ACCENTS = [
-  { hex: '#8b5cf6', label: 'Accent (default)' },
-  { hex: '#ffba48', label: 'Sus marker' },
-  { hex: '#48dbfb', label: 'Frost' },
-  { hex: '#4ade80', label: 'Verdant' },
-  { hex: '#ff5f6d', label: 'Glint' },
-  { hex: '#f5a3ff', label: 'Galaxy' },
-  { hex: '#f4f4f6', label: 'Noir white' },
+  { hex: '#f5f5f5', label: 'White (default)' },
+  { hex: '#dcdcdc', label: 'Bright grey' },
+  { hex: '#b4b4b4', label: 'Silver' },
+  { hex: '#8a8a8a', label: 'Grey' },
+  { hex: '#5c5c5c', label: 'Dim' },
+  { hex: '#ffffff', label: 'Pure white' },
+  { hex: '#e8e6e2', label: 'Warm white' },
 ]
 
 export const THEMES = [
-  { id: 'noir', label: 'Noir', note: 'near-black, white ink' },
-  { id: 'frost', label: 'Frost', note: 'light glass' },
-  { id: 'glide', label: 'Glide', note: 'graphite + cool lines' },
+  { id: 'noir', label: 'Noir', note: '#0a0a0a canvas' },
+  { id: 'glide', label: 'Graphite', note: '#111111 canvas' },
+  { id: 'frost', label: 'Frost', note: 'light counterpart' },
+] as const
+
+export const ACCENT_MODES = [
+  { id: 'static', label: 'Static' },
+  { id: 'sheen', label: 'Sheen' },
+  { id: 'dim', label: 'Dim' },
 ] as const
 
 export const SOUND_PACKS = ['glass', 'glide', 'pulse', 'silk', 'minecraft'] as const
@@ -56,19 +65,9 @@ export function hexToRgb(hex: string): [number, number, number] {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
-const mix = (hex: string, amount: number): string => {
+const luminance = (hex: string) => {
   const [r, g, b] = hexToRgb(hex)
-  const to = amount > 0 ? 255 : 0
-  const p = Math.abs(amount)
-  const c = (v: number) => Math.round(v + (to - v) * p)
-  return '#' + [c(r), c(g), c(b)].map((v) => v.toString(16).padStart(2, '0')).join('')
-}
-
-/** keep the hue, push it toward cyan for the gradient tail */
-function shift(hex: string): string {
-  const [r, g, b] = hexToRgb(hex)
-  if (b > 200 && r > 120 && g < 180) return '#22d3ee'
-  return mix(hex, 0.3)
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
 }
 
 export function applyTheme(t: Theme) {
@@ -78,17 +77,25 @@ export function applyTheme(t: Theme) {
   el.dataset.density = t.density
   el.dataset.blur = t.blur ? '1' : '0'
   el.dataset.motion = t.motion ? '1' : '0'
-  const [r, g, b] = hexToRgb(t.accent)
+  const bright = luminance(t.accent) > 0.5
   el.style.setProperty('--accent', t.accent)
-  // violet → cyan is the accent pairing this genre settled on; the second stop only
-  // shows up in gradients (avatar, fills, logo) so a lone accent stays monochrome
-  el.style.setProperty('--accent-2', t.accentMode === 'static' ? shift(t.accent) : '#48dbfb')
+  el.style.setProperty('--accent-2', bright ? '#ffffff' : '#000000')
+  el.style.setProperty('--accent-soft', bright ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)')
+  el.style.setProperty('--accent-line', bright ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.16)')
+  el.style.setProperty('--on-accent', bright ? '#0a0a0a' : '#ffffff')
+  el.style.setProperty('--anim-accent', `linear-gradient(90deg, ${mix(t.accent, -0.18)}, ${t.accent}, ${mix(t.accent, -0.18)})`)
   el.style.setProperty('--r-lg', `${t.radius}px`)
   el.style.setProperty('--r-md', `${Math.max(8, t.radius - 4)}px`)
-  el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 8)}px`)
-  el.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.16)`)
-  el.style.setProperty('--accent-line', `rgba(${r},${g},${b},0.36)`)
+  el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 7)}px`)
   el.style.setProperty('--hud-opacity', String(t.hudOpacity))
-  el.style.setProperty('--gui-scale', String(t.scale))
   el.style.zoom = String(t.scale)
+}
+
+/** nudge a grey lighter (+) or darker (−) without introducing any hue */
+function mix(hex: string, amount: number): string {
+  const [r, g, b] = hexToRgb(hex)
+  const to = amount > 0 ? 255 : 0
+  const p = Math.abs(amount)
+  const c = (v: number) => Math.round(v + (to - v) * p)
+  return '#' + [c(r), c(g), c(b)].map((v) => v.toString(16).padStart(2, '0')).join('')
 }

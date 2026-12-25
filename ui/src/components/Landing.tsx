@@ -29,7 +29,7 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         <div>
           <span className="eyebrow"><Icon name="sparkles" size={13} /> winning is eradicate</span>
           <h1>
-            A client that gets out<br />of <span>your way</span>
+            A client that gets out<br />of the <span>way</span>
           </h1>
           <p>
             Rebuilt interface for Minecraft {`1.21.11`} — one search field, six category spaces, {MODULES.length} modules and{' '}

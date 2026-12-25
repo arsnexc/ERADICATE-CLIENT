@@ -26,8 +26,6 @@ export function TopBar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [setQuery, setPanel, state.panel])
 
-  const enabledCount = MODULES.filter((m) => state.enabled[m.id]).length
-
   return (
     <header className="top">
       <label className="search">
@@ -40,32 +38,26 @@ export function TopBar() {
           onChange={(e) => setQuery(e.target.value)}
         />
         {state.query ? (
-          <span className="chip">
-            {MODULES.filter((m) => fuzzy(m, state.query)).length} hits
-          </span>
+          <span className="chip plain">{MODULES.filter((m) => fuzzy(m, state.query)).length} hits</span>
         ) : (
-          <span className="chip top-meta">
-            <kbd>CTRL</kbd>+<kbd>F</kbd>
+          <span className="chip plain" aria-hidden>
+            CTRL + F
           </span>
         )}
       </label>
 
-      <span className="chip top-meta" title="Enabled modules">
-        {enabledCount}/{MODULES.length} on
-      </span>
-      <span className="top-spacer" />
-
       <button
-        className="icon-btn"
+        className={`folder-chip${state.panel === 'config' ? ' on' : ''}`}
         title="Configurations"
-        aria-pressed={state.panel === 'config'}
         onClick={() => {
           setPanel('config')
           blip('open', state.theme)
         }}
       >
-        <Icon name="folder" />
+        <Icon name="folder" /> {state.activeConfig}
       </button>
+      <span className="top-spacer" />
+
       <button
         className="icon-btn"
         title="Keybinds"

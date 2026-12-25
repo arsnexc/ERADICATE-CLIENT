@@ -273,10 +273,11 @@ function Select({ setting, value, menu, setMenu }: CtlProps) {
 }
 
 function Color({ setting, value, commit }: CtlProps) {
-  const hex = String(value ?? '#8b5cf6')
+  const hex = String(value ?? '#f5f5f5')
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLButtonElement>(null)
-  const presets = ['#8b5cf6', '#ffba48', '#48dbfb', '#4ade80', '#ff5f6d', '#f5a3ff', '#ffffff', '#0a0a0b']
+  // greys for the interface, then the colours the client itself ships as module defaults
+  const presets = ['#f5f5f5', '#d4d4d4', '#8a8a8a', '#4a4a4a', '#0a0a0a', '#8b5cf6', '#ffba48', '#48dbfb', '#4ade80', '#ff5f6d']
   return (
     <>
       <button

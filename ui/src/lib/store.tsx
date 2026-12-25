@@ -24,6 +24,7 @@ export interface State {
   toasts: Toast[]
   hud: boolean
   menu: boolean
+  activeConfig: string
 }
 
 type Action =
@@ -42,6 +43,7 @@ type Action =
   | { t: 'dropToast'; id: number }
   | { t: 'hud'; on: boolean }
   | { t: 'menu'; on?: boolean }
+  | { t: 'activeConfig'; name: string }
   | { t: 'apply'; values: Record<string, unknown>; enabled: string[]; binds: Record<string, string> }
 
 /** the widgets that make the client visible on first run */
@@ -84,6 +86,7 @@ export function reducer(s: State, a: Action): State {
     case 'dropToast': return { ...s, toasts: s.toasts.filter((x) => x.id !== a.id) }
     case 'hud': return { ...s, hud: a.on }
     case 'menu': return { ...s, menu: a.on ?? !s.menu, panel: 'none' }
+    case 'activeConfig': return { ...s, activeConfig: a.name }
     case 'apply':
       return {
         ...s,
@@ -95,7 +98,7 @@ export function reducer(s: State, a: Action): State {
 }
 
 const initial = (): State => ({
-  tab: 'combat',
+  tab: loadJSON<Category>(`${KEY_CONFIG}.tab`, 'interface'),
   query: '',
   layout: loadJSON<Layout>(`${KEY_CONFIG}.layout`, 'grid'),
   open: null,
@@ -107,6 +110,7 @@ const initial = (): State => ({
   toasts: [],
   hud: true,
   menu: true,
+  activeConfig: loadJSON(`${KEY_CONFIG}.active`, 'vanilla+'),
 })
 
 interface Api {
@@ -126,6 +130,7 @@ interface Api {
   toast: (text: string, icon?: string) => void
   setHud: (on: boolean) => void
   setMenu: (on?: boolean) => void
+  setActiveConfig: (name: string) => void
   applyImport: (values: Record<string, unknown>, enabled: string[], binds: Record<string, string>) => void
   enabledModules: Module[]
 }
@@ -142,6 +147,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => saveJSON(KEY_BINDS, state.binds), [state.binds])
   useEffect(() => saveJSON(KEY_THEME, state.theme), [state.theme])
   useEffect(() => saveJSON(`${KEY_CONFIG}.layout`, state.layout), [state.layout])
+  useEffect(() => saveJSON(`${KEY_CONFIG}.tab`, state.tab), [state.tab])
   useEffect(() => {
     if (!state.toasts.length) return
     const id = state.toasts[0].id
@@ -180,6 +186,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toast,
     setHud: (on) => dispatch({ t: 'hud', on }),
     setMenu: (on) => dispatch({ t: 'menu', on }),
+    setActiveConfig: (name) => { saveJSON(`${KEY_CONFIG}.active`, name); dispatch({ t: 'activeConfig', name }) },
     applyImport: (values, enabled, binds) => dispatch({ t: 'apply', values, enabled, binds }),
     enabledModules,
   }
