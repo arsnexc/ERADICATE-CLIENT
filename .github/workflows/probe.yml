@@ -30,6 +30,8 @@ jobs:
     env:
       MC: ${{ inputs.minecraft || '1.21.11' }}
     steps:
+      - uses: actions/checkout@v4
+
       - name: Resolve loader + yarn
         run: |
           set -euo pipefail
