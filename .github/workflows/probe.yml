@@ -1,0 +1,92 @@
+name: Toolchain — resolve + probe mappings
+
+# Not a check on the mod: this exists so the Java sources get written against
+# *verified* Yarn names for Minecraft 1.21.11 instead of guesses. It resolves the
+# Fabric toolchain, downloads the tiny mappings and prints the intermediary→Yarn
+# name for every vanilla class and member the client touches.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minecraft:
+        description: Minecraft version
+        default: '1.21.11'
+        required: false
+  push:
+    paths:
+      - '.github/workflows/probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    env:
+      MC: ${{ inputs.minecraft || '1.21.11' }}
+    steps:
+      - name: Resolve loader + yarn + loom
+        run: |
+          set -euo pipefail
+          echo "### Fabric toolchain for Minecraft $MC" >> "$GITHUB_STEP_SUMMARY"
+          LOADER=$(curl -fsS "https://meta.fabricmc.net/v2/versions/loader" \
+            | python3 -c 'import json,sys;print(json.load(sys.stdin)[0]["version"])')
+          YARN=$(curl -fsS "https://meta.fabricmc.net/v2/versions/yarn/$MC" \
+            | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d[0]["version"] if d else "NONE")')
+          echo "loader=$LOADER"
+          echo "yarn=$YARN"
+          {
+            echo "- Minecraft: \`$MC\`"
+            echo "- Fabric Loader: \`$LOADER\`"
+            echo "- Yarn mappings: \`$YARN\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "LOADER_VERSION=$LOADER" >> "$GITHUB_ENV"
+          echo "YARN_VERSION=$YARN" >> "$GITHUB_ENV"
+
+      - name: Download the tiny mappings
+        run: |
+          set -euo pipefail
+          curl -fsS -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-tiny.jar"
+          mkdir -p yarn && (cd yarn && unzip -qo ../yarn.jar)
+          find yarn -name '*.tiny' | head
+          wc -l yarn/mappings/mappings.tiny 2>/dev/null || true
+
+      - name: Print the names the client will compile against
+        run: |
+          set -euo pipefail
+          M=yarn/mappings/mappings.tiny
+          CLASSES="class_310 class_636 class_638 class_329 class_332 class_327 class_437 class_746 class_1657 class_1799 class_243 class_2818 class_2371 class_2350 class_2917 class_2248 class_757 class_854 class_4587 class_4530 class_9652 class_9779 class_6916 class_3560 class_3558 class_3556 class_3754 class_2893 class_634 class_8314 class_8870 class_9211 class_2596 class_2535 class_310 class_5020 class_1802 class_2252 class_1937 class_2378 class_4597 class_383 class_4183 class_2561 class_2562 class_9411 class_9207 class_9238"
+          {
+            echo '### Verified Yarn names (intermediary → yarn)'
+            echo '```'
+            for c in $CLASSES; do
+              line=$(grep -P "^\t\t0\t(net/minecraft/[a-z0-9_/]*${c}|${c})\t" "$M" | head -1 || true)
+              [ -z "$line" ] && line=$(awk -v id="$c" '$0 ~ ("\t"id"\t") {print; exit}' "$M")
+              printf '%-14s %s\n' "$c" "${line:-### NOT FOUND}"
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "=== classes ==="
+          for c in $CLASSES; do
+            awk -v id="$c" 'BEGIN{FS="\t"} {for(i=1;i<=NF;i++) if($i==id){print id" -> "$0; exit}}' "$M" | head -1
+          done
+
+      - name: Dump the members of the classes the GUI needs
+        run: |
+          set -euo pipefail
+          M=yarn/mappings/mappings.tiny
+          for c in class_310 class_332 class_327 class_437 class_329 class_757 class_746 class_634 class_636; do
+            echo "==================== $c ===================="
+            awk -v cls="$c" '
+              BEGIN{FS="\t"; inside=0}
+              /^class\t/ { if ($0 ~ ("\t"cls"\t") || $0 ~ ("/"cls"$")) inside=1; else inside=0 }
+              inside && /^\t(method|field)\t/ { print $1, $2, $3, $4, $5 }
+            ' "$M" | head -120
+          done
+
+      - name: Keep the mappings as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yarn-mappings-${{ env.YARN_VERSION }}
+          path: yarn/mappings/
+          retention-days: 14
