@@ -20,7 +20,7 @@ export interface Theme {
  */
 export const DEFAULT_THEME: Theme = {
   name: 'noir',
-  accent: '#f5f5f5',
+  accent: '#ffffff',   /* the reference's on-state is pure white, measured #ffffff */
   accentMode: 'static',
   blur: true,
   density: 'normal',
@@ -82,7 +82,7 @@ export function applyTheme(t: Theme) {
   el.style.setProperty('--accent-2', bright ? '#ffffff' : '#000000')
   el.style.setProperty('--accent-soft', bright ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)')
   el.style.setProperty('--accent-line', bright ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.16)')
-  el.style.setProperty('--on-accent', bright ? '#0a0a0a' : '#ffffff')
+  el.style.setProperty('--on-accent', bright ? '#000000' : '#ffffff')  /* thumb on an on-switch is #000 */
   el.style.setProperty('--anim-accent', `linear-gradient(90deg, ${mix(t.accent, -0.18)}, ${t.accent}, ${mix(t.accent, -0.18)})`)
   el.style.setProperty('--r-lg', `${t.radius}px`)
   el.style.setProperty('--r-md', `${Math.max(8, t.radius - 4)}px`)

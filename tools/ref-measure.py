@@ -89,14 +89,28 @@ def probe(path: str, dpr: float = 2.0) -> dict:
     def near(t, tol):
         return lambda c: all(abs(c[i] - t[i]) <= tol for i in range(3))
 
+    def pill_height(x, y, pred, lo, ln):
+        """how tall the shape is at the middle of a run: a slider track is ~6px,
+        a toggle pill ~45px. without this the probe reports slider halves."""
+        mid = x + ln // 2
+        top = y
+        while top > 0 and pred(px[mid, top - 1]):
+            top -= 1
+        bot = y
+        while bot < h - 1 and pred(px[mid, bot + 1]):
+            bot += 1
+        return bot - top + 1
+
     off = []
     on = []
     for y in range(0, h, 3):
-        for start, ln in runs(near((39, 39, 39), 7), y=y, lo=int(w * 0.15)):
-            if 40 <= ln <= 110:
+        track = near((39, 39, 39), 7)
+        white = near((255, 255, 255), 8)
+        for start, ln in runs(track, y=y, lo=int(w * 0.15)):
+            if 40 <= ln <= 110 and pill_height(start, y, track, start, ln) >= 24:
                 off.append((start, y, ln))
-        for start, ln in runs(near((255, 255, 255), 8), y=y, lo=int(w * 0.15)):
-            if 40 <= ln <= 110:
+        for start, ln in runs(white, y=y, lo=int(w * 0.15)):
+            if 40 <= ln <= 110 and pill_height(start, y, white, start, ln) >= 24:
                 on.append((start, y, ln))
     # rows clip the pill's rounded ends, so the widest run is the true width
     out['switch_off'] = max(off, key=lambda t: t[2]) if off else None

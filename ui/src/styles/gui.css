@@ -10,7 +10,7 @@
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background: var(--bg-3);
+  background: var(--bg);
   display: grid;
   grid-template-columns: var(--rail) 1fr;
   grid-template-rows: var(--topbar) 1fr;
@@ -26,7 +26,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 32%, #0c0c0c 64%, var(--bg-3) 100%);
+  /* probed down the reference's right margin: #0e0e0e holds to ~52% of the
+     height, then steps #0d -> #0b -> #09 only in the last quarter */
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    var(--bg) 52%,
+    #0d0d0d 72%,
+    #0b0b0b 86%,
+    var(--bg-3) 100%
+  );
   z-index: 0;
 }
 [data-theme='frost'] .app::before { background: var(--bg); }
@@ -330,7 +339,7 @@
 }
 .mod:hover { background: linear-gradient(180deg, #171717, #131313); border-color: var(--hair); }
 /* measured: an enabled card is only ~1 level above a disabled one */
-.mod.on { background: linear-gradient(180deg, #151515, #111111); }
+.mod.on { background: linear-gradient(180deg, #131313, #111111); }
 .mod.open { opacity: 1; }
 
 /* icon box 32 (glyph 20) + 10 gap => title lands 72px from the card edge, measured */

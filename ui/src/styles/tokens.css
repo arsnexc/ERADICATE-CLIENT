@@ -18,7 +18,7 @@
   --bg-3: #090909;       /* canvas bottom */
   --panel: #111111;      /* top-bar boxes, menus, side panel */
   --card: #121212;       /* card average */
-  --card-top: #141414;   /* card gradient start (measured #131313) */
+  --card-top: #131313;   /* card gradient start (measured #131313) */
   --card-bot: #101010;   /* card gradient end (measured #111111) */
   --card-hi: #151515;
   --card-on: #131313;    /* enabled module card, ~2 levels lighter */
