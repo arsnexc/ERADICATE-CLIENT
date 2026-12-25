@@ -1,0 +1,1112 @@
+[
+ {
+  "class": "dev/sober/modules/AutoTool",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Tool",
+  "description": "Switches to the best tool in your hotbar while mining.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/AutoTool.class"
+ },
+ {
+  "class": "dev/sober/modules/Freecam",
+  "base": "Module",
+  "id": null,
+  "name": "Freecam",
+  "description": "Fly the camera freely while your player stays where it is.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/Freecam.class"
+ },
+ {
+  "class": "dev/sober/modules/Freelook",
+  "base": "Module",
+  "id": null,
+  "name": "Freelook",
+  "description": "Look around your player without turning. The camera goes through walls and zooms with the mouse wheel.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/Freelook.class"
+ },
+ {
+  "class": "dev/sober/modules/LightFinder",
+  "base": "Module",
+  "id": null,
+  "name": "Light Finder",
+  "description": "Finds torches, lanterns and other placed lights underground, through walls, for base finding.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/LightFinder.class"
+ },
+ {
+  "class": "dev/sober/modules/PlayerESP",
+  "base": "Module",
+  "id": null,
+  "name": "Player ESP",
+  "description": "Highlights other players and notifies you when someone shows up.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/PlayerESP.class"
+ },
+ {
+  "class": "dev/sober/modules/SpawnerBeam",
+  "base": "Module",
+  "id": null,
+  "name": "Spawner Beam",
+  "description": "Shoots a beacon like beam into the sky above every mob spawner.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/SpawnerBeam.class"
+ },
+ {
+  "class": "dev/sober/modules/SusChunks",
+  "base": "Module",
+  "id": null,
+  "name": "Sus Chunks",
+  "description": "Finds where players spent hours from how far the amethyst geodes round them grew since the seed made them.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dev/sober/modules/SusChunks.class"
+ },
+ {
+  "class": "dusk/cord/CordFinder",
+  "base": "Module",
+  "id": null,
+  "name": "Cord Finder",
+  "description": "Enter X Y Z for each dimension. Blank disables a target.",
+  "category": "BASE_FINDING",
+  "extra": [],
+  "file": "dusk/cord/CordFinder.class"
+ },
+ {
+  "class": "dev/sober/gui/MenuOptions",
+  "base": "Module",
+  "id": null,
+  "name": "Click GUI",
+  "description": "Opens the module menu.",
+  "category": "CLIENT",
+  "extra": [],
+  "file": "dev/sober/gui/MenuOptions.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/NameProtect",
+  "base": "Module",
+  "id": null,
+  "name": "Name Protect",
+  "description": "Hides your Minecraft username and shows the name you type below everywhere instead. Only changes what you see.",
+  "category": "CLIENT",
+  "extra": [],
+  "file": "dev/sober/modules/sc/NameProtect.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScClock",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Clock",
+  "description": "The time on its own glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   137,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScClock.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScCoords",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Coordinates",
+  "description": "Your block coordinates on a glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   118,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScCoords.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScEffects",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Effects",
+  "description": "Active potion effects with time left on a glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   52,
+   1,
+   1
+  ],
+  "file": "dev/sober/modules/sc/ScEffects.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScFps",
+  "base": "ScWidget",
+  "id": null,
+  "name": "FPS",
+  "description": "Frame rate on its own glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   42,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScFps.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScModuleList",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Module List",
+  "description": "Active modules on a glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   6,
+   1,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScModuleList.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScPing",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Ping",
+  "description": "Your ping on its own glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   61,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScPing.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScSpeed",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Speed",
+  "description": "Horizontal blocks per second on its own glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   99,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScSpeed.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScTps",
+  "base": "ScWidget",
+  "id": null,
+  "name": "TPS",
+  "description": "Server tick rate on its own glass card, when the server sends it.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   80,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScTps.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScWatermark",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Watermark",
+  "description": "SC logo and the client name on a glass card.",
+  "category": "CLIENT",
+  "extra": [
+   6,
+   6,
+   0,
+   0
+  ],
+  "file": "dev/sober/modules/sc/ScWatermark.class"
+ },
+ {
+  "class": "dev/sober/combat/AimAssistModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Aim Assist",
+  "description": "Track a nearby player with separate yaw and pitch speeds",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AimAssistModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AnchorMacroModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Anchor Macro",
+  "description": "Charge and use a targeted anchor while holding use",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AnchorMacroModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoCrystalModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Crystal",
+  "description": "Place or break crystals under the crosshair",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoCrystalModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoDoubleHandModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Double Hand",
+  "description": "Select a hotbar totem when a chosen condition triggers",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoDoubleHandModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoHitCrystalModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Hit Crystal",
+  "description": "Switch from a weapon to obsidian and crystals",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoHitCrystalModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoInvTotemModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Inventory Totem",
+  "description": "Refill offhand and hotbar from the inventory screen",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoInvTotemModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoJumpResetModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Jump Reset",
+  "description": "Time jumps after combat hits",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoJumpResetModule.class"
+ },
+ {
+  "class": "dev/sober/combat/AutoTotemModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Auto Totem",
+  "description": "Move an inventory totem to the offhand",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/AutoTotemModule.class"
+ },
+ {
+  "class": "dev/sober/combat/CrystalOptimizerModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Crystal Optimizer",
+  "description": "Remove struck crystals locally",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/CrystalOptimizerModule.class"
+ },
+ {
+  "class": "dev/sober/combat/DoubleAnchorModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Double Anchor",
+  "description": "Run a two-anchor placement sequence",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/DoubleAnchorModule.class"
+ },
+ {
+  "class": "dev/sober/combat/ElytraSwapModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Elytra Swap (Combat)",
+  "description": "Switch between wings and chest armor",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/ElytraSwapModule.class"
+ },
+ {
+  "class": "dev/sober/combat/HitBoxModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Hit Box",
+  "description": "Adjust player targeting margins",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/HitBoxModule.class"
+ },
+ {
+  "class": "dev/sober/combat/HoverTotemModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Hover Totem",
+  "description": "Equip a hovered inventory totem",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/HoverTotemModule.class"
+ },
+ {
+  "class": "dev/sober/combat/MaceBomberModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Mace Bomber",
+  "description": "Track a target in flight and switch for a mace strike",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/MaceBomberModule.class"
+ },
+ {
+  "class": "dev/sober/combat/MaceSwapModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Mace Swap",
+  "description": "Equip a mace during a falling attack",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/MaceSwapModule.class"
+ },
+ {
+  "class": "dev/sober/combat/NoHitDelayModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "No Hit Delay",
+  "description": "Filter missed attacks and block swings",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/NoHitDelayModule.class"
+ },
+ {
+  "class": "dev/sober/combat/ShieldBreakerModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Shield Breaker",
+  "description": "Switch to an axe against a blocking player",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/ShieldBreakerModule.class"
+ },
+ {
+  "class": "dev/sober/combat/SpearSwapModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Spear Swap",
+  "description": "Switch to a spear for an attack",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/SpearSwapModule.class"
+ },
+ {
+  "class": "dev/sober/combat/StaticHitBoxesModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Static Hit Boxes",
+  "description": "Keep other players at standing dimensions",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/StaticHitBoxesModule.class"
+ },
+ {
+  "class": "dev/sober/combat/TotemOffhandModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Totem Offhand",
+  "description": "Switch to a hotbar totem and equip it offhand",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/TotemOffhandModule.class"
+ },
+ {
+  "class": "dev/sober/combat/TriggerBotModule",
+  "base": "SoberModule",
+  "id": null,
+  "name": "Trigger Bot",
+  "description": "Attack a valid target under the crosshair",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/combat/TriggerBotModule.class"
+ },
+ {
+  "class": "dev/sober/modules/FastUse",
+  "base": "Module",
+  "id": null,
+  "name": "Fast Use",
+  "description": "Removes the delay between placing blocks and throwing items while you hold right click.",
+  "category": "COMBAT",
+  "extra": [],
+  "file": "dev/sober/modules/FastUse.class"
+ },
+ {
+  "class": "dev/sober/gui/ConfigPanel",
+  "base": "Module",
+  "id": null,
+  "name": "Configs",
+  "description": "Saved module switches",
+  "category": "CONFIG",
+  "extra": [],
+  "file": "dev/sober/gui/ConfigPanel.class"
+ },
+ {
+  "class": "dev/sober/modules/AuctionSniper",
+  "base": "Module",
+  "id": null,
+  "name": "Auction Sniper",
+  "description": "Snipes cheap items from the auction house.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AuctionSniper.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoLog",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Log",
+  "description": "Leaves the server when a player comes near you or your health gets low.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoLog.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoMine",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Mine",
+  "description": "Keeps mining the block you look at, like holding left click, until you turn the module off. Pauses while a menu is open.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoMine.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoReconnect",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Reconnect",
+  "description": "Joins the server again a few seconds after you were kicked or lost the connection.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoReconnect.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoSell",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Sell",
+  "description": "Automatically sells the chosen item via /sell or /order.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoSell.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoShop",
+  "base": "Module",
+  "id": null,
+  "name": "Auto Shop",
+  "description": "Automatically buys the chosen item from /shop.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoShop.class"
+ },
+ {
+  "class": "dev/sober/modules/FakePay",
+  "base": "Module",
+  "id": null,
+  "name": "Fake Pay",
+  "description": "While it is on, /pay <player> <amount> is not sent to the server and only shows the pay message in your own chat and action bar. /fakepay send and /fakepay receive show a message without paying. Nothing is sent and nobody else sees it.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/FakePay.class"
+ },
+ {
+  "class": "dev/sober/modules/FakeStats",
+  "base": "Module",
+  "id": null,
+  "name": "Fake Stats",
+  "description": "Changes your money, shards, kills, deaths and playtime on the scoreboard. Only you see it.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/FakeStats.class"
+ },
+ {
+  "class": "dev/sober/modules/Gamble",
+  "base": "Module",
+  "id": null,
+  "name": "Gamble",
+  "description": "Ask to open DonutGlint in your browser.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/Gamble.class"
+ },
+ {
+  "class": "dev/sober/modules/HomeReset",
+  "base": "Module",
+  "id": null,
+  "name": "Home Reset",
+  "description": "Deletes a home and sets it again where you stand, with one key press.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/HomeReset.class"
+ },
+ {
+  "class": "dev/sober/modules/KeyHomesetter",
+  "base": "Module",
+  "id": null,
+  "name": "Key Homesetter",
+  "description": "Sets a home where you stand each time you press the key.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/KeyHomesetter.class"
+ },
+ {
+  "class": "dev/sober/modules/NetheriteFinder",
+  "base": "BusModule",
+  "id": "netherite-finder",
+  "name": "Netherite Finder",
+  "description": "Boxes Nether chunk sections hiding ancient debris.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/NetheriteFinder.class"
+ },
+ {
+  "class": "dev/sober/modules/RelogMethod",
+  "base": "Module",
+  "id": null,
+  "name": "Relog Method",
+  "description": "Logs out when you reach a set height or press your relog key, and joins again right away.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/RelogMethod.class"
+ },
+ {
+  "class": "dev/sober/modules/RtpMethod",
+  "base": "Module",
+  "id": null,
+  "name": "RTP Method",
+  "description": "Runs a random teleport command again and again until you land as close to 0 0 as it gets.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/RtpMethod.class"
+ },
+ {
+  "class": "dev/sober/modules/StaffLive",
+  "base": "Module",
+  "id": null,
+  "name": "Staff Live",
+  "description": "Notifies you when Pastagamer08, W1zox_ or Munkerlich goes live on TikTok or YouTube.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dev/sober/modules/StaffLive.class"
+ },
+ {
+  "class": "dusk/PlayerTools$Roles",
+  "base": "Module",
+  "id": null,
+  "name": "Fake Roles",
+  "description": "Preview a local role beside your name in Tab.",
+  "category": "DONUT",
+  "extra": [],
+  "file": "dusk/PlayerTools$Roles.class"
+ },
+ {
+  "class": "dev/sober/modules/PanicPay",
+  "base": "BusModule",
+  "id": "panic-pay",
+  "name": "Panic Order/Pay",
+  "description": "Sells your whole inventory and armor with /sell, then pays all your money to one player.",
+  "category": "DONUT_MACROS",
+  "extra": [],
+  "file": "dev/sober/modules/PanicPay.class"
+ },
+ {
+  "class": "dusk/StreamHud$Songs",
+  "base": "Module",
+  "id": null,
+  "name": "Emote Music",
+  "description": "Loop a local track while dancing.",
+  "category": "EMODES",
+  "extra": [],
+  "file": "dusk/StreamHud$Songs.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoJump",
+  "base": "BusModule",
+  "id": "auto-jump",
+  "name": "Auto Jump",
+  "description": "Automatically jumps.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoJump.class"
+ },
+ {
+  "class": "dev/sober/modules/AutoWalk",
+  "base": "BusModule",
+  "id": "auto-walk",
+  "name": "Auto Walk",
+  "description": "Automatically walks forward.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/AutoWalk.class"
+ },
+ {
+  "class": "dev/sober/modules/BoatNoclip",
+  "base": "BusModule",
+  "id": "boat-noclip",
+  "name": "Boat Noclip",
+  "description": "Fly your boat through blocks and entities.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/BoatNoclip.class"
+ },
+ {
+  "class": "dev/sober/modules/Boatfly",
+  "base": "Module",
+  "id": null,
+  "name": "Boatfly",
+  "description": "Fly with a boat. WASD moves, hold the sprint key (Ctrl) and look up or down to change height, jump (Space) gets you out. All keys can be changed in the settings. Servers that do not allow flying can kick you after a few seconds in the air.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Boatfly.class"
+ },
+ {
+  "class": "dev/sober/modules/ClickTp",
+  "base": "BusModule",
+  "id": "click-tp",
+  "name": "Click TP",
+  "description": "Teleports you to the block you click on.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/ClickTp.class"
+ },
+ {
+  "class": "dev/sober/modules/Criticals",
+  "base": "Module",
+  "id": null,
+  "name": "Criticals",
+  "description": "Every hit on the ground lands as a critical hit.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Criticals.class"
+ },
+ {
+  "class": "dev/sober/modules/ElytraFly",
+  "base": "BusModule",
+  "id": "elytra-fly",
+  "name": "Elytra Fly",
+  "description": "Gives you more control over your elytra.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/ElytraFly.class"
+ },
+ {
+  "class": "dev/sober/modules/ElytraSwap",
+  "base": "BusModule",
+  "id": "elytra-swap",
+  "name": "Elytra Swap",
+  "description": "Swaps between your chestplate and elytra with one key.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/ElytraSwap.class"
+ },
+ {
+  "class": "dev/sober/modules/EntityControl",
+  "base": "BusModule",
+  "id": "entity-control",
+  "name": "Entity Control",
+  "description": "Lets you control rideable entities without a saddle.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/EntityControl.class"
+ },
+ {
+  "class": "dev/sober/modules/EntitySpeed",
+  "base": "BusModule",
+  "id": "entity-speed",
+  "name": "Entity Speed",
+  "description": "Makes you go faster horizontally when riding entities.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/EntitySpeed.class"
+ },
+ {
+  "class": "dev/sober/modules/Fly",
+  "base": "BusModule",
+  "id": "fly",
+  "name": "Fly",
+  "description": "Lets you fly.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Fly.class"
+ },
+ {
+  "class": "dev/sober/modules/FlySpeed",
+  "base": "Module",
+  "id": null,
+  "name": "Fly Speed",
+  "description": "Fly faster with an elytra and in creative mode.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/FlySpeed.class"
+ },
+ {
+  "class": "dev/sober/modules/Jesus",
+  "base": "BusModule",
+  "id": "jesus",
+  "name": "Jesus",
+  "description": "Walk on liquids and powder snow like Jesus.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Jesus.class"
+ },
+ {
+  "class": "dev/sober/modules/KillAura",
+  "base": "Module",
+  "id": null,
+  "name": "Kill Aura",
+  "description": "Hits the closest player or mob around you on its own.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/KillAura.class"
+ },
+ {
+  "class": "dev/sober/modules/NoFall",
+  "base": "Module",
+  "id": null,
+  "name": "No Fall",
+  "description": "You take no fall damage.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/NoFall.class"
+ },
+ {
+  "class": "dev/sober/modules/NoJumpDelay",
+  "base": "BusModule",
+  "id": "no-jump-delay",
+  "name": "No Jump Delay",
+  "description": "Removes the delay between jumps.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/NoJumpDelay.class"
+ },
+ {
+  "class": "dev/sober/modules/Reach",
+  "base": "Module",
+  "id": null,
+  "name": "Reach",
+  "description": "Lets you hit players and reach blocks from further away.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Reach.class"
+ },
+ {
+  "class": "dev/sober/modules/Sneak",
+  "base": "BusModule",
+  "id": "sneak",
+  "name": "Sneak",
+  "description": "Sneaks for you.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Sneak.class"
+ },
+ {
+  "class": "dev/sober/modules/Speed",
+  "base": "BusModule",
+  "id": "speed",
+  "name": "Speed",
+  "description": "Modifies your movement speed when moving on the ground.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Speed.class"
+ },
+ {
+  "class": "dev/sober/modules/SpeedMine",
+  "base": "Module",
+  "id": null,
+  "name": "Speed Mine",
+  "description": "Mines blocks faster. Servers with an anticheat can flag it, so keep the speed low there.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/SpeedMine.class"
+ },
+ {
+  "class": "dev/sober/modules/Spider",
+  "base": "BusModule",
+  "id": "spider",
+  "name": "Spider",
+  "description": "Allows you to climb walls like a spider.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Spider.class"
+ },
+ {
+  "class": "dev/sober/modules/Sprint",
+  "base": "BusModule",
+  "id": "sprint",
+  "name": "Sprint",
+  "description": "Keeps you sprinting while you move forward, like vanilla Toggle Sprint.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Sprint.class"
+ },
+ {
+  "class": "dev/sober/modules/TridentBoost",
+  "base": "BusModule",
+  "id": "trident-boost",
+  "name": "Trident Boost",
+  "description": "Boosts you when using riptide with a trident.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/TridentBoost.class"
+ },
+ {
+  "class": "dev/sober/modules/Velocity",
+  "base": "Module",
+  "id": null,
+  "name": "Velocity",
+  "description": "Takes away the knockback you get from hits and explosions.",
+  "category": "MOVEMENT",
+  "extra": [],
+  "file": "dev/sober/modules/Velocity.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Clicks",
+  "base": "Module",
+  "id": null,
+  "name": "CPS",
+  "description": "Left and right clicks in the last second.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Clicks.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Creamy",
+  "base": "Module",
+  "id": null,
+  "name": "Input Sounds",
+  "description": "Honey keys and mouse clicks. Creamy Keys takes priority for keyboard sounds.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Creamy.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Frames",
+  "base": "Module",
+  "id": null,
+  "name": "FPS",
+  "description": "Show frames per second.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Frames.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Hud",
+  "base": "Module",
+  "id": null,
+  "name": "HUD",
+  "description": "Choose Clean, Combat or Explore. Open chat to drag or scroll over widgets to resize.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Hud.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Keyboard",
+  "base": "Module",
+  "id": null,
+  "name": "Keyboard",
+  "description": "Movement binds and keys held in gameplay only.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Keyboard.class"
+ },
+ {
+  "class": "dusk/cord/ClientWidgets$Position",
+  "base": "Module",
+  "id": null,
+  "name": "Coordinates",
+  "description": "Show your current block X Y Z.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/ClientWidgets$Position.class"
+ },
+ {
+  "class": "dusk/cord/FieldKit$Activity",
+  "base": "Module",
+  "id": null,
+  "name": "Activity Inspector",
+  "description": "Flag nearby grass and kelp changes. Flagged chunks show as sus chunks on the surface. Signals may be natural.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/FieldKit$Activity.class"
+ },
+ {
+  "class": "dusk/cord/FieldKit$Blocks",
+  "base": "Module",
+  "id": null,
+  "name": "Block ESP",
+  "description": "Select ores, building blocks or custom IDs.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/FieldKit$Blocks.class"
+ },
+ {
+  "class": "dusk/cord/FieldKit$Debug",
+  "base": "Module",
+  "id": null,
+  "name": "Block Entity Debug",
+  "description": "Highlight loaded block entities and inspect updates locally.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/FieldKit$Debug.class"
+ },
+ {
+  "class": "dusk/cord/FieldKit$Storage",
+  "base": "Module",
+  "id": null,
+  "name": "Storage ESP",
+  "description": "Highlight selected containers in loaded chunks.",
+  "category": null,
+  "extra": [],
+  "file": "dusk/cord/FieldKit$Storage.class"
+ },
+ {
+  "class": "dev/sober/modules/sc/ScSpotify",
+  "base": "ScWidget",
+  "id": null,
+  "name": "Spotify",
+  "description": "Spotify player card. Links to the Spotify app on Windows by itself, no sign in. Open chat to use the buttons.",
+  "category": "VISUALS",
+  "extra": [
+   6,
+   30,
+   1,
+   1
+  ],
+  "file": "dev/sober/modules/sc/ScSpotify.class"
+ },
+ {
+  "class": "dusk/Atmosphere",
+  "base": "Module",
+  "id": null,
+  "name": "Atmosphere",
+  "description": "Local rain or snowfall with wind and ground effects.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Atmosphere.class"
+ },
+ {
+  "class": "dusk/Fullbright",
+  "base": "Module",
+  "id": null,
+  "name": "Fullbright",
+  "description": "Brighten dark areas without changing video settings.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Fullbright.class"
+ },
+ {
+  "class": "dusk/ItemGlow",
+  "base": "Module",
+  "id": null,
+  "name": "Item Glow",
+  "description": "Light up held items, hands, dropped items and creatures.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/ItemGlow.class"
+ },
+ {
+  "class": "dusk/Plates",
+  "base": "Module",
+  "id": null,
+  "name": "Custom Name Tags",
+  "description": "Style names, health and nearby item labels.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Plates.class"
+ },
+ {
+  "class": "dusk/PlayerTools$Fire",
+  "base": "Module",
+  "id": null,
+  "name": "Low Fire",
+  "description": "Lower the fire overlay without changing fire in the world.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/PlayerTools$Fire.class"
+ },
+ {
+  "class": "dusk/StreamHud$Player",
+  "base": "Module",
+  "id": null,
+  "name": "Spotify",
+  "description": "Now playing from the Spotify desktop app on Windows.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/StreamHud$Player.class"
+ },
+ {
+  "class": "dusk/Wardrobe",
+  "base": "Module",
+  "id": null,
+  "name": "Cosmetics",
+  "description": "Wear animated wings and festive hats on your player.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Wardrobe.class"
+ },
+ {
+  "class": "dusk/Wardrobe$Keys",
+  "base": "Module",
+  "id": null,
+  "name": "Creamy Keys",
+  "description": "Keyboard press and release sounds.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Wardrobe$Keys.class"
+ },
+ {
+  "class": "dusk/Wave",
+  "base": "Module",
+  "id": null,
+  "name": "Shockwave",
+  "description": "Send a ripple of light across the ground when you land.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/Wave.class"
+ },
+ {
+  "class": "dusk/cord/ClearView",
+  "base": "Module",
+  "id": null,
+  "name": "Clear View",
+  "description": "Choose which weather and fluid effects to clear.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/cord/ClearView.class"
+ },
+ {
+  "class": "dusk/cord/Shaders",
+  "base": "Module",
+  "id": null,
+  "name": "Shaders",
+  "description": "Lumen lighting, contact shadows and block detail.",
+  "category": "VISUALS",
+  "extra": [],
+  "file": "dusk/cord/Shaders.class"
+ }
+]

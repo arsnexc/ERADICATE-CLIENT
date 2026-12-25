@@ -1,0 +1,78 @@
+name: Release — Eradicate v2 interface
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Build the interface
+        working-directory: ui
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build:only
+
+      - name: Package release assets
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME:-$(git describe --tags --always)}"
+          mkdir -p out
+          cp -r ui/dist out/eradicate-interface-$TAG
+          (cd out && zip -qr eradicate-interface-$TAG.zip eradicate-interface-$TAG && rm -r eradicate-interface-$TAG)
+          python3 tools/uigen.py >/dev/null
+          cp ui/src/data/modules.json out/eradicate-catalogue-$TAG.json
+          cp docs/README.md out/ 2>/dev/null || true
+          ls -la out
+
+      - name: Release notes
+        run: |
+          {
+            echo "## Eradicate Client — interface ${{ github.ref_name }}"
+            echo
+            echo "Full rebuild of the client UI: rail + top bar + module cards, 106 modules"
+            echo "and 530 settings extracted from the client itself (tools/uigen.py)."
+            echo
+            echo '```'
+            python3 - <<'PY'
+import json
+d=json.load(open('ui/src/data/modules.json'))
+m=d['modules']
+print(f"modules   {len(m)}")
+print(f"settings  {sum(len(x['settings']) for x in m)}")
+from collections import Counter
+print("categories", dict(Counter(x['category'] for x in m)))
+PY
+            echo '```'
+            echo
+            echo "- \`eradicate-interface-*.zip\` — static build, any web server"
+            echo "- \`eradicate-catalogue-*.json\` — module/setting catalogue used by the GUI"
+          } > out/NOTES.md
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Eradicate ${{ github.ref_name }} — interface revamp
+          body_path: out/NOTES.md
+          files: |
+            out/*.zip
+            out/*.json
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

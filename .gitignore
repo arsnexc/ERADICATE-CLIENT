@@ -1,0 +1,22 @@
+# ---- analysis scratch (reproducible with tools/) --------------------------
+work/jar/
+work/decompiled/
+work/index.json
+work/index.err
+work/modules.json
+work/registrations.json
+work/settings.json
+
+# the original 58 MB binary — not for git
+google_drive/
+
+# ---- interface build ------------------------------------------------------
+node_modules/
+ui/dist/
+ui/.vite/
+*.local
+
+# ---- python env -----------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc

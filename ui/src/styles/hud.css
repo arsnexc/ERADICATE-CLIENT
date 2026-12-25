@@ -1,0 +1,126 @@
+/* =========================================================================
+   Eradicate Client — in-game HUD layer.
+   Every widget here is driven by a real module id from modules.json, so
+   enabling/disabling in the GUI changes the preview immediately.
+   ========================================================================= */
+.hud { position: fixed; inset: 0; z-index: 60; pointer-events: none; font-size: var(--f-sm); }
+.hud-widget {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 12px;
+  transition: opacity var(--t), transform var(--t);
+}
+.hud-widget.off { opacity: 0; transform: scale(0.96); pointer-events: none; }
+
+/* watermark (module: watermark) */
+.hud-mark {
+  top: 14px; left: 14px;
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 12px 7px 9px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.hud-mark .mk { width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
+.hud-mark .mk svg { width: 13px; height: 13px; }
+.hud-mark b { font-weight: 650; letter-spacing: 0.02em; }
+.hud-mark em { font-style: normal; color: var(--ink-3); font-family: var(--mono); font-size: 11px; }
+
+/* stats strip (modules: fps, ping, tps, cps, coordinates) */
+.hud-stats { left: 14px; bottom: 14px; display: flex; gap: 7px; align-items: flex-end; flex-wrap: wrap; }
+.hud-pill {
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.hud-pill b { color: var(--ink); font-weight: 600; }
+.hud-pill.good b { color: var(--good); }
+.hud-pill.warn b { color: var(--warn); }
+
+/* arraylist (module: module-list) */
+.hud-list { right: 14px; top: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; }
+.hud-list .li {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--glass);
+  backdrop-filter: blur(calc(var(--blur) / 2));
+  -webkit-backdrop-filter: blur(calc(var(--blur) / 2));
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 12px;
+  animation: listin 200ms var(--t);
+  display: flex; align-items: center; gap: 6px;
+}
+.hud-list .li em { font-style: normal; color: var(--ink-3); font-family: var(--mono); font-size: 10.5px; }
+.hud-list .li:first-child { border-color: var(--accent-line); }
+@keyframes listin { from { opacity: 0; transform: translateX(8px); } }
+
+/* keystrokes (module: keyboard / ClientWidgets$Keyboard) */
+.hud-keys { left: 50%; transform: translateX(-50%); bottom: 18px; display: grid; gap: 4px; justify-items: center; }
+.hud-keys .krow { display: flex; gap: 4px; }
+.hud-keys .k {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font: 600 11px/1 var(--mono); color: var(--ink-3);
+  transition: all 90ms;
+}
+.hud-keys .k.hit { background: var(--accent); color: var(--on-accent); border-color: transparent; transform: translateY(1px); }
+.hud-keys .k.wide { width: 74px; }
+
+/* session clock + user (modules: clock, player-list) */
+.hud-clock { right: 14px; bottom: 14px; text-align: right; }
+.hud-clock .big { font: 600 20px/1.1 var(--mono); color: var(--ink); letter-spacing: 0; }
+.hud-clock .lbl { font-size: 10.5px; color: var(--ink-4); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* target hud (combat modules) */
+.hud-target { left: 50%; transform: translateX(-50%); top: 46%; text-align: center; }
+.hud-target .nm { font-weight: 650; font-size: 13px; }
+.hud-target .hp { width: 150px; height: 5px; border-radius: 5px; background: rgba(0,0,0,0.5); margin: 6px auto 0; overflow: hidden; border: 1px solid var(--line); }
+.hud-target .hp i { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--bad), var(--warn)); }
+
+.hud-hint {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 61; pointer-events: none;
+  font-size: 11.5px; color: var(--ink-4); font-family: var(--mono);
+}
+
+/* ------------------------------------------------------------ landing shell */
+.site { position: relative; z-index: 1; height: 100%; overflow: auto; padding: 0 0 80px; }
+.hero { min-height: 62vh; display: grid; place-items: center; text-align: center; padding: 60px 24px 30px; }
+.hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--card);
+  font-size: var(--f-xs); color: var(--ink-2); font-weight: 600; letter-spacing: 0.06em;
+}
+.hero h1 { font-size: clamp(38px, 6.4vw, 74px); margin: 22px 0 0; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+.hero h1 span { background: var(--anim-accent, linear-gradient(120deg, var(--accent), var(--accent-2))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--ink-2); max-width: 62ch; margin: 18px auto 0; font-size: 15.5px; line-height: 1.65; }
+.hero .cta { display: flex; gap: 10px; justify-content: center; margin-top: 26px; }
+.shot { margin: 34px auto 0; max-width: 1080px; border-radius: var(--r-xl); border: 1px solid var(--line-2); overflow: hidden; box-shadow: var(--shadow); background: var(--card); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap); padding: 40px 28px; max-width: 1280px; margin: 0 auto; }
+.feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; transition: all var(--t); }
+.feat:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+.feat .fi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.feat .fi svg { width: 17px; height: 17px; }
+.feat h3 { margin: 14px 0 6px; font-size: var(--f-lg); font-weight: 650; }
+.feat p { margin: 0; color: var(--ink-3); font-size: var(--f-sm); line-height: 1.6; }
+.band { max-width: 1280px; margin: 20px auto; padding: 0 28px; }
+.band h2 { font-size: 26px; margin: 40px 0 6px; font-weight: 700; }
+.band > p { color: var(--ink-3); margin: 0 0 20px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.kv div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; }
+.kv b { display: block; font-size: 22px; font-family: var(--mono); letter-spacing: 0; }
+.kv small { color: var(--ink-4); font-size: var(--f-xs); text-transform: uppercase; letter-spacing: 0.1em; }
