@@ -22,7 +22,9 @@ const log = (line) => {
   notes.push(line)
 }
 
-const browser = await chromium.launch()
+// FreeType's LCD subpixel pass tints the edges of grey glyphs blue/orange, which a
+// chroma census against the reference counts as a hue the real client never has.
+const browser = await chromium.launch({ args: ['--disable-lcd-text', '--font-render-hinting=none', '--force-color-profile=srgb'] })
 const page = await browser.newPage({ viewport: { width: 1538, height: 930 }, deviceScaleFactor: 2 })
 page.on('console', (m) => m.type() === 'error' && log(`console error: ${m.text()}`))
 page.on('pageerror', (e) => log(`page error: ${String(e)}`))

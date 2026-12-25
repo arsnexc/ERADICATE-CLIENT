@@ -6,6 +6,13 @@
    sliders with a 10px knob and a 72x30 value badge. Ink only, no hue.
    ========================================================================= */
 
+/* LCD subpixel text paints blue and orange fringes on grey glyphs; the reference's
+   chrome is 100% achromatic, so every glyph is drawn with greyscale antialiasing. */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .app {
   height: 100vh;
   width: 100vw;

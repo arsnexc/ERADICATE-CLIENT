@@ -126,9 +126,24 @@ def probe(path: str, dpr: float = 2.0) -> dict:
                 inks[hexof(c)] += 1
     out['ink'] = [k for k, _ in inks.most_common(12)]
 
-    # ---- surfaces: mode colour of the big flat areas
-    out['canvas'] = out['palette'][0][0] if out['palette'] else None
-    out['card'] = next((c for c, _ in out['palette'][1:4] if c != out['canvas']), None)
+    # ---- surfaces: sampled where the chrome is not, at quarter-level resolution.
+    # the whole-image palette mode is useless here: which of page/card wins depends on
+    # how much of the frame the cards happen to fill, not on whether the tones match.
+    def surface(x0: int, y0: int, x1: int, y1: int) -> str | None:
+        if x1 * dpr >= w or y1 * dpr >= h:
+            return None
+        c: collections.Counter = collections.Counter()
+        for y in range(int(y0 * dpr), int(y1 * dpr), 2):
+            for x in range(int(x0 * dpr), int(x1 * dpr), 2):
+                v = px[x, y]
+                c[hexof((v[0] // 4 * 4, v[1] // 4 * 4, v[2] // 4 * 4))] += 1
+        return c.most_common(1)[0][0] if c else None
+
+    out['page'] = surface(4, 100, 12, 900)
+    out['page_right'] = surface(1520, 100, 1536, 900)
+    out['card'] = surface(470, 300, 520, 420)
+    out['card_right'] = surface(1180, 300, 1230, 420)
+    out['canvas'] = out['page'] or (out['palette'][0][0] if out['palette'] else None)
     return out
 
 
@@ -139,7 +154,7 @@ def css(v, dpr):
 def show(tag: str, m: dict) -> None:
     dpr = m['dpr']
     print(f"\n=== {tag}  {m['size'][0]}x{m['size'][1]} (dpr {dpr}) ===")
-    print("canvas       :", m['canvas'], " card:", m['card'])
+    print("page         :", m.get('page'), " card:", m.get('card'), " page(right):", m.get('page_right'))
     print("palette      :", ", ".join(f"{c} {p:.1f}%" for c, p in m['palette'][:6]))
     print("coloured px  :", f"{m['coloured_share']:.3f}% of the image", m['colours_top'][:3])
     print("ink ramp     :", " ".join(m['ink'][:8]))
@@ -164,12 +179,15 @@ def main(argv):
         b = probe(argv[2])
         show(argv[2], b)
         print("\n=== deviation (reference -> render) ===")
-        print(f"  canvas colour : {a['canvas']} -> {b['canvas']}"
-              f"  {'OK' if a['canvas'] == b['canvas'] else 'DIFF'}")
-        print(f"  card colour   : {a['card']} -> {b['card']}"
-              f"  {'OK' if a['card'] == b['card'] else 'DIFF'}")
-        print(f"  coloured pixels: {a['coloured_share']:.3f}% -> {b['coloured_share']:.3f}%"
-              "   (the reference is ~0: any hue in the chrome is a failure)")
+        for key, label in (('page', 'page tone (left margin)'), ('page_right', 'page tone (right margin)'),
+                           ('card', 'card fill (left column)'), ('card_right', 'card fill (right column)')):
+            print(f"  {label:26s}: {a.get(key)} -> {b.get(key)}"
+                  f"  {'OK' if a.get(key) == b.get(key) else 'DIFF'}")
+        # the reference's only chroma is the player skin in its avatar, so the rule
+        # is "no more hue than the reference", not "the same amount of hue"
+        extra = b['coloured_share'] - a['coloured_share']
+        verdict = 'OK' if extra <= 0.02 else f"DIFF +{extra:.3f}% {b['colours_top'][:3]}"
+        print(f"  coloured pixels: {a['coloured_share']:.3f}% -> {b['coloured_share']:.3f}%   {verdict}")
         for key, label in (('switch_off', 'switch track'), ('switch_on', 'switch fill')):
             va = css(a[key][2], a['dpr']) if a[key] else None
             vb = css(b[key][2], b['dpr']) if b[key] else None
