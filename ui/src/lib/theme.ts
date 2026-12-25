@@ -8,6 +8,7 @@ export interface Theme {
   sounds: 'glass' | 'glide' | 'pulse' | 'silk' | 'minecraft'
   volume: number
   scale: number
+  radius: number
   hudOpacity: number
   username: string
   tagline: string
@@ -23,6 +24,7 @@ export const DEFAULT_THEME: Theme = {
   sounds: 'glass',
   volume: 0.35,
   scale: 1,
+  radius: 18,
   hudOpacity: 0.92,
   username: 'salam4ik',
   tagline: 'winning is eradicate',
@@ -62,6 +64,13 @@ const mix = (hex: string, amount: number): string => {
   return '#' + [c(r), c(g), c(b)].map((v) => v.toString(16).padStart(2, '0')).join('')
 }
 
+/** keep the hue, push it toward cyan for the gradient tail */
+function shift(hex: string): string {
+  const [r, g, b] = hexToRgb(hex)
+  if (b > 200 && r > 120 && g < 180) return '#22d3ee'
+  return mix(hex, 0.3)
+}
+
 export function applyTheme(t: Theme) {
   const el = document.documentElement
   el.dataset.theme = t.name
@@ -71,7 +80,12 @@ export function applyTheme(t: Theme) {
   el.dataset.motion = t.motion ? '1' : '0'
   const [r, g, b] = hexToRgb(t.accent)
   el.style.setProperty('--accent', t.accent)
-  el.style.setProperty('--accent-2', t.accentMode === 'static' ? mix(t.accent, 0.32) : '#48dbfb')
+  // violet → cyan is the accent pairing this genre settled on; the second stop only
+  // shows up in gradients (avatar, fills, logo) so a lone accent stays monochrome
+  el.style.setProperty('--accent-2', t.accentMode === 'static' ? shift(t.accent) : '#48dbfb')
+  el.style.setProperty('--r-lg', `${t.radius}px`)
+  el.style.setProperty('--r-md', `${Math.max(8, t.radius - 4)}px`)
+  el.style.setProperty('--r-sm', `${Math.max(6, t.radius - 8)}px`)
   el.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.16)`)
   el.style.setProperty('--accent-line', `rgba(${r},${g},${b},0.36)`)
   el.style.setProperty('--hud-opacity', String(t.hudOpacity))

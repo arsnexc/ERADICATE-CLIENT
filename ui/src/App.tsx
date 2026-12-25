@@ -6,6 +6,7 @@ import { Canvas } from './components/Canvas'
 import { Panels } from './components/Panels'
 import { Hud } from './components/Hud'
 import { Landing } from './components/Landing'
+import { blip } from './lib/audio'
 import { Icon, logoMark } from './data/icons'
 import { MODULES } from './lib/data'
 
@@ -19,15 +20,19 @@ export default function App() {
 }
 
 function Gui({ onExit }: { onExit: () => void }) {
-  const { state, setPanel, setHud, toast } = useApp()
+  const { state, setPanel, setHud, setMenu, toast } = useApp()
 
+  // Right Shift opens and closes the menu, exactly as it does in-game;
+  // backslash hides the HUD layer.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const typing = /input|textarea/i.test((e.target as HTMLElement)?.tagName ?? '')
       if (e.code === 'ShiftRight') {
         e.preventDefault()
-        onExit()
+        setMenu()
+        blip('open', state.theme)
       }
-      if (e.code === 'Backslash' && !/input|textarea/i.test((e.target as HTMLElement)?.tagName ?? '')) {
+      if (e.code === 'Backslash' && !typing) {
         e.preventDefault()
         setHud(!state.hud)
         toast(state.hud ? 'HUD hidden' : 'HUD visible', 'eye')
@@ -35,16 +40,33 @@ function Gui({ onExit }: { onExit: () => void }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onExit, setPanel, setHud, state.hud, toast])
+  }, [setPanel, setHud, setMenu, state.hud, state.theme, toast])
 
   const onCount = MODULES.filter((m) => state.enabled[m.id]).length
+
+  if (!state.menu) {
+    return (
+      <>
+        <Backdrop />
+        <Hud />
+        <button className="reopen" onClick={() => setMenu(true)}>
+          <span className="mk">{logoMark(15)}</span> right shift to open the menu
+        </button>
+        <div className="toast-wrap">
+          {state.toasts.map((t) => (
+            <div className="toast" key={t.id}><Icon name={t.icon ?? 'sparkles'} /> {t.text}</div>
+          ))}
+        </div>
+      </>
+    )
+  }
 
   return (
     <>
       <Backdrop />
       <div className="app">
         <div className="brand">
-          <button className="brand-mark" title="Eradicate — back to site" onClick={onExit}>
+          <button className="brand-mark" title="Eradicate — close the menu (Right Shift)" onClick={() => setMenu(false)}>
             {logoMark(24)}
           </button>
         </div>
@@ -62,7 +84,8 @@ function Gui({ onExit }: { onExit: () => void }) {
         ))}
       </div>
       <div className="hud-hint">
-        right click clears a bind · double-click a card toggles it · {onCount} of {MODULES.length} on · right shift = site
+        right shift closes · \ hides the hud · ctrl+f search · double-click a card toggles it · {onCount} of{' '}
+        {MODULES.length} on · <button className="linkish" onClick={onExit}>site</button>
       </div>
     </>
   )

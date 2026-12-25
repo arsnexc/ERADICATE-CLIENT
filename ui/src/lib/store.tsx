@@ -23,6 +23,7 @@ export interface State {
   panel: Panel
   toasts: Toast[]
   hud: boolean
+  menu: boolean
 }
 
 type Action =
@@ -40,6 +41,7 @@ type Action =
   | { t: 'toast'; toast: Toast }
   | { t: 'dropToast'; id: number }
   | { t: 'hud'; on: boolean }
+  | { t: 'menu'; on?: boolean }
   | { t: 'apply'; values: Record<string, unknown>; enabled: string[]; binds: Record<string, string> }
 
 /** the widgets that make the client visible on first run */
@@ -78,6 +80,7 @@ export function reducer(s: State, a: Action): State {
     case 'toast': return { ...s, toasts: [...s.toasts, a.toast].slice(-3) }
     case 'dropToast': return { ...s, toasts: s.toasts.filter((x) => x.id !== a.id) }
     case 'hud': return { ...s, hud: a.on }
+    case 'menu': return { ...s, menu: a.on ?? !s.menu, panel: 'none' }
     case 'apply':
       return {
         ...s,
@@ -100,6 +103,7 @@ const initial = (): State => ({
   panel: 'none',
   toasts: [],
   hud: true,
+  menu: true,
 })
 
 interface Api {
@@ -118,6 +122,7 @@ interface Api {
   setPanel: (p: Panel) => void
   toast: (text: string, icon?: string) => void
   setHud: (on: boolean) => void
+  setMenu: (on?: boolean) => void
   applyImport: (values: Record<string, unknown>, enabled: string[], binds: Record<string, string>) => void
   enabledModules: Module[]
 }
@@ -171,6 +176,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPanel: (panel) => dispatch({ t: 'panel', panel }),
     toast,
     setHud: (on) => dispatch({ t: 'hud', on }),
+    setMenu: (on) => dispatch({ t: 'menu', on }),
     applyImport: (values, enabled, binds) => dispatch({ t: 'apply', values, enabled, binds }),
     enabledModules,
   }

@@ -303,6 +303,7 @@ function ThemePanel() {
         )}
         {row('Volume', <MiniSlider value={t.volume} onChange={(volume) => setTheme({ volume })} />)}
         {row('GUI scale', <MiniSlider value={t.scale} min={0.85} max={1.25} step={0.05} suffix="x" onChange={(scale) => setTheme({ scale })} />)}
+        {row('Corner radius', <MiniSlider value={t.radius} min={0} max={26} step={1} suffix="px" onChange={(radius) => setTheme({ radius })} />)}
         {row('HUD opacity', <MiniSlider value={t.hudOpacity} min={0.2} max={1} step={0.04} onChange={(hudOpacity) => setTheme({ hudOpacity })} />)}
         {row(
           'Motion',
@@ -316,7 +317,7 @@ function ThemePanel() {
         Theme, layout, sound pack and accent come straight from the settings the old client kept
         (<code>MenuOptions</code>), rebuilt here as live tokens.
       </p>
-      <button className="btn wide ghost" style={{ marginTop: 8 }} onClick={() => { setTheme({ name: 'noir', accent: '#8b5cf6', accentMode: 'static', blur: true, density: 'normal', motion: true, sounds: 'glass', volume: 0.35, scale: 1, hudOpacity: 0.92 }); toast('Interface reset', 'refresh') }}>
+      <button className="btn wide ghost" style={{ marginTop: 8 }} onClick={() => { setTheme({ name: 'noir', accent: '#8b5cf6', accentMode: 'static', blur: true, density: 'normal', motion: true, sounds: 'glass', volume: 0.35, scale: 1, hudOpacity: 0.92, radius: 18 }); toast('Interface reset', 'refresh') }}>
         <Icon name="refresh" /> reset interface
       </button>
     </>

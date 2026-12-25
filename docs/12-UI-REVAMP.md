@@ -50,6 +50,26 @@ extracted and implemented:
 10. **Nothing is decorative that could be a state.** The badges on the rail are enabled counts;
     the chip next to search is a hit count.
 
+### 2b. Cross-checked against the rest of the genre
+
+The reference menu was compared with five other current client interfaces so the result feels
+native to the ecosystem rather than like a web dashboard wearing a Minecraft costume:
+
+| Source | Convention taken from it |
+|---|---|
+| [Hontun](https://hontun.xyz/) (Meteor addon, six GUI looks) | `Ctrl+F` finds **any module or setting**; a live `palette-color` that retints without restart; a light mode for the GUI only; a corner-radius control; dependent settings shown as an indented tree |
+| [THE Client](https://github.com/preetgori09-lang/meteor-client-THEClient-addon) (Meteor GUI redesign) | rounded glassy panels with hairline borders and soft shadows; **violet → cyan** accent gradient (`#7C5CFF → #22D3EE`) on headers, sliders, separators and pills; animated gradient state while enabled |
+| [MORGUE-CLIENT](https://github.com/quincey-ys/MORGUE-CLIENT) (standalone Fabric client) | full-screen workspace instead of a floating draggable box: left category rail + responsive one-to-four-column module cards + dedicated settings pages; eased hover, animated switches, short opening reveals |
+| [autobreakerclient](https://github.com/codeingsss/autobreakerclient) | blur from the game's own post effect rather than textures; **fixed, centred window with tabs down the left**; independently draggable HUD widgets |
+| [minecraft-clickgui-fabric](https://github.com/rendivaidevis-rgb/minecraft-clickgui-fabric) | the whole control vocabulary: `Right Shift` open/close, mouse wheel scroll, click to toggle, `Esc` out, search bar to filter |
+
+Which lands these decisions: the accent gradient's second stop is cyan (`shift()` in `theme.ts`)
+while a single accent stays monochrome; `Right Shift` **opens and closes the menu** and the game
+shows a single pill when it is closed (it does *not* dump you on the landing page);
+`Corner radius` is a live token; rows and cards reveal with a short staggered animation.
+Two conventions are still open as work: a dependency tree for `visibleWhen(...)` settings
+(§12) and draggable HUD anchors.
+
 ## 3. Anatomy
 
 ```
@@ -128,10 +148,10 @@ surface (`this.group('Timing'); this.number('Place delay', 0, 20, 0, 1)`), inclu
 |---|---|
 | Surfaces | `--bg #0a0a0b`, `--panel`, `--card #16161a`, `--card-hi`, `--field`, `--track` |
 | Ink | `--ink #f4f4f6` → `--ink-4 #4a4a52` (4 steps) |
-| Accent | default `#8b5cf6` + derived `--accent-2 / -soft / -line` (computed at runtime in `theme.ts`) |
+| Accent | default `#8b5cf6`, gradient tail `#22d3ee` (violet → cyan, the genre's pairing) + derived `-soft / -line`, computed at runtime in `theme.ts` |
 | Themes | **noir** (default), **frost** (light), **glide** (graphite) — one property block each |
 | Accent modes | static / rainbow / galaxy — animated gradient on fills, avatar and logo |
-| Geometry | `--rail 72px`, `--topbar 60px`, `--r-lg 18px`, `--row-h 40px`, `--col 380px` |
+| Geometry | `--rail 72px`, `--topbar 60px`, `--r-lg 18px` (live slider, 0–26 px), `--row-h 40px`, `--col 380px` |
 | Density | compact / normal / roomy (gap, padding, row height, radius together) |
 | Motion | 150 ms default, killable with `data-motion="0"` |
 | Glass | `--blur 18px`, `--glass` — off via `data-blur="0"` |
@@ -152,8 +172,9 @@ frame in Java.
 | switch | enable/disable, plays the sound pack's "on/off" gesture |
 | `⋯` on a row | reset to default · help text · copy value |
 | click a keycap, press any key | bind; right-click clears |
-| `Right Shift` | leave the GUI for the landing page (matches the old `ClickGuiKey` habit of a modifier-only key) |
+| `Right Shift` | **open / close the menu**, exactly like `ClickGuiKey` in the JAR — closing leaves the game with just the HUD and one pill |
 | `\` | hide/show the HUD layer |
+| `Ctrl` + `F`, then type | jumps straight into cross-category results |
 | rail badge | enabled count per category, live |
 
 ## 7. Configs, and the policy inherited from the client
@@ -234,6 +255,20 @@ Cut the major release with:
 ```bash
 git tag v2.0.0 && git push origin v2.0.0
 ```
+
+## 12. Open work, in order
+
+1. **`visibleWhen` dependency tree.** The JAR records which settings hide behind which
+   (`this.noSneak.visibleWhen([lambda: getAsBoolean(this.elytra)])`). `uigen.py` sees the call but
+   discards the lambda; resolving those field references into a parent id would let the GUI indent
+   dependent rows like Hontun does.
+2. **Draggable HUD anchors.** `ClientWidgets$Position` persisted per-widget coordinates; the web
+   `Hud.tsx` still uses fixed corners. The reducer shape is ready for it (`values` per module).
+3. **Two settings stacks → one.** 303 constructions use `dev.sober.setting.*`, 106 use
+   `dev.sober.setting.lite.*`; the UI already renders both identically, which is the argument for
+   merging them in Java.
+4. **The Java port.** §9 is the map; `MenuOptions` keeps its 39 settings and simply gains the
+   `radius`/`blur`/`accent-mode` values this design system exposes.
 
 ## 12. Running it
 
