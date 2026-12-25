@@ -30,7 +30,7 @@ jobs:
     env:
       MC: ${{ inputs.minecraft || '1.21.11' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Resolve loader + yarn
         run: |
