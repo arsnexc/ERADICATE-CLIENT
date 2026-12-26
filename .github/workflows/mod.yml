@@ -48,24 +48,7 @@ jobs:
           ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            python3 - <<'PYEOF'
-            import re
-            lines = open("build.log", encoding="utf-8", errors="replace").read().splitlines()
-            shown = 0
-            for i, line in enumerate(lines):
-                m = re.match(r".*/(mod/src/[^:]+\.java):(\d+): error: (.*)", line)
-                if not m:
-                    continue
-                extra = ""
-                if i + 1 < len(lines) and "symbol:" in lines[i + 1]:
-                    extra = " | " + lines[i + 1].strip()
-                print(f"::error file={m.group(1)},line={m.group(2)}::{m.group(3)}{extra}")
-                shown += 1
-                if shown >= 45:
-                    break
-            PYEOF
-            echo "--- gradle tail ---"
-            tail -5 build.log
+            python3 ../tools/ci-errors.py build.log
           fi
           exit "$status"
 
