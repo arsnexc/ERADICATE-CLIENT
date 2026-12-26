@@ -6,7 +6,7 @@ import dev.sober.setting.lite.NumberSetting;
 import io.eradicate.client.module.ModuleManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +27,7 @@ public final class BoatNoclip extends Module {
     private final NumberSetting speedInsideBlocks;
     private final NumberSetting verticalSpeed;
     private final NumberSetting fallSpeed;
-    private Boat noclipBoat;
+    private AbstractBoat noclipBoat;
 
     public BoatNoclip() {
         super("Boat Noclip", "Fly your boat through blocks and entities.", Category.MOVEMENT);
@@ -63,13 +63,13 @@ public final class BoatNoclip extends Module {
         if (noclipBoat != null && (mc.player == null || mc.player.getVehicle() != noclipBoat)) {
             releaseBoat();
         }
-        if (mc.player != null && mc.player.getVehicle() instanceof Boat boat) {
+        if (mc.player != null && mc.player.getVehicle() instanceof AbstractBoat boat) {
             boat.setDeltaMovement(boatMovement(boat, mc.player));
         }
     }
 
     /** The noclip velocity for this boat this tick, from the rider's input. */
-    public Vec3 boatMovement(Boat boat, net.minecraft.world.entity.player.Player player) {
+    public Vec3 boatMovement(AbstractBoat boat, net.minecraft.world.entity.player.Player player) {
         if (noclipBoat != boat) {
             releaseBoat();
             noclipBoat = boat;
@@ -126,7 +126,7 @@ public final class BoatNoclip extends Module {
         return new Vec3(x, 0.0, z);
     }
 
-    private static boolean isInsideBlock(Boat boat, net.minecraft.world.entity.player.Player player) {
+    private static boolean isInsideBlock(AbstractBoat boat, net.minecraft.world.entity.player.Player player) {
         if (mc.level == null) {
             return false;
         }

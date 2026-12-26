@@ -96,13 +96,12 @@ public final class AutoWalk extends Module {
     }
 
     private static boolean isPhysicallyDown(KeyMapping mapping) {
-        InputConstants.Key key = mapping.getKey();
-        long window = mc.getWindow().handle();
+        InputConstants.Key key = mapping.getBoundKey();
         if (key.getType() == InputConstants.Type.KEYSYM) {
-            return InputConstants.isKeyDown(window, key.getValue());
+            return InputConstants.isKeyDown(mc.getWindow(), key.getValue());
         }
         if (key.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS;
+            return GLFW.glfwGetMouseButton(mc.getWindow().handle(), key.getValue()) == GLFW.GLFW_PRESS;
         }
         return false;
     }
