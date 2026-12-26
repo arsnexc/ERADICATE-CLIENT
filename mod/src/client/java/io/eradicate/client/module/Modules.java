@@ -94,6 +94,11 @@ public final class Modules {
         out.add(new dev.sober.modules.SpawnerBeam());
         out.add(dusk.Cameras.fly());
         out.add(dusk.Cameras.look());
+        out.add(new dev.sober.modules.AutoMine());
+        out.add(new dev.sober.modules.Gamble());
+        out.add(new dev.sober.modules.HomeReset());
+        out.add(new dev.sober.modules.AutoLog());
+        out.add(new dev.sober.modules.AutoReconnect());
         return out;
     }
 }
