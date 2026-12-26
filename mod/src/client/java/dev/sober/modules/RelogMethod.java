@@ -44,9 +44,11 @@ public final class RelogMethod extends Module {
                 "Logs out when you reach a set height or press your relog key, and joins again right away.",
                 Category.DONUT);
         mode = addSetting(new ModeSetting("Mode", "Height", "Height", "Keybind"));
-        relogKey = add(new KeySetting("Relog Key",
+        KeySetting keySetting = new KeySetting("Relog Key",
                 "Relogs when you press it. Click and press a key. Right click removes it.",
-                () -> null)).visible(() -> mode.get().equals("Keybind"));
+                () -> null);
+        keySetting.visible(() -> mode.get().equals("Keybind"));
+        relogKey = add(keySetting);
         height = addSetting(new NumberSetting("Height", 0.0f, -64.0f, 320.0f));
         height.visibleWhen(() -> mode.get().equals("Height"));
         trigger = addSetting(new ModeSetting("Trigger", "Below", "Below", "Above"));
