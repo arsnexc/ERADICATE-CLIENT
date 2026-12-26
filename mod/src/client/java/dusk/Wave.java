@@ -42,7 +42,7 @@ public final class Wave extends Module {
     private final List<Ring> rings = new ArrayList<>();
     private final java.util.Map<UUID, Tracked> tracked = new java.util.HashMap<>();
     private boolean wasOnGround;
-    private float lastFallDistance;
+    private double lastFallDistance;
     private double walked;
     private Vec3 lastPos;
 
