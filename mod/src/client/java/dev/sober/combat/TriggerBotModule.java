@@ -32,6 +32,7 @@ public final class TriggerBotModule extends SoberModule {
     private final RangeOption hitDelay;
     private final ItemSetting item;
     private int cooldown;
+    private Entity lastAttackedTarget;
 
     public TriggerBotModule() {
         super("Trigger Bot", "Attack a valid target under the crosshair");
@@ -105,7 +106,7 @@ public final class TriggerBotModule extends SoberModule {
             return;
         }
         Entity target = entityHit.getEntity();
-        if (samePlayer.get() && player.getAttacking() != null && target != player.getAttacking()) {
+        if (samePlayer.get() && lastAttackedTarget != null && target != lastAttackedTarget) {
             return;
         }
         if (!(target instanceof Player || target instanceof Mob || allEntities.get())) {
@@ -124,6 +125,7 @@ public final class TriggerBotModule extends SoberModule {
         }
         mc.gameMode.attack(player, target);
         player.swing(InteractionHand.MAIN_HAND);
+        lastAttackedTarget = target;
         cooldown = hitDelay.sampleInt();
     }
 
