@@ -67,6 +67,7 @@ public final class Modules {
         out.add(new dev.sober.modules.Boatfly());
         out.add(new dev.sober.modules.EntityControl());
         out.add(new dev.sober.modules.ElytraFly());
+        out.add(new dev.sober.modules.ElytraSwap());
         return out;
     }
 }
