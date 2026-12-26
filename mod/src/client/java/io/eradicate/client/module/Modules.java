@@ -80,6 +80,10 @@ public final class Modules {
         out.add(new dev.sober.combat.TriggerBotModule());
         out.add(new dev.sober.combat.AutoCrystalModule());
         out.add(new dev.sober.combat.AutoHitCrystalModule());
+        out.add(new dev.sober.combat.AutoDoubleHandModule());
+        out.add(new dev.sober.combat.AutoJumpResetModule());
+        out.add(new dev.sober.combat.AnchorMacroModule());
+        out.add(new dev.sober.combat.DoubleAnchorModule());
         return out;
     }
 }
