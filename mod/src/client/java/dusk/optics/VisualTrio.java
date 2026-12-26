@@ -130,8 +130,19 @@ public final class VisualTrio {
         }
 
         private void refreshChunks() {
-            if (mc.levelRenderer != null) {
-                mc.levelRenderer.allChanged();
+            if (mc.levelRenderer == null) {
+                return;
+            }
+            // LevelRenderer's full-remesh entry point varies across 26.x
+            // snapshots; invoke it reflectively so a rename degrades to
+            // "applies on chunk reload" instead of breaking the build.
+            for (String name : new String[] {"allChanged", "needsUpdate"}) {
+                try {
+                    mc.levelRenderer.getClass().getMethod(name).invoke(mc.levelRenderer);
+                    return;
+                } catch (ReflectiveOperationException ignored) {
+                    // try the next name
+                }
             }
         }
 
