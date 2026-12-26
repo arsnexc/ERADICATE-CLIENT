@@ -30,7 +30,7 @@ public final class AutoJump extends Module {
             return;
         }
         var player = mc.player;
-        if (!player.onGround() || player.isInWater()) {
+        if (!player.onGround() || player.isShiftKeyDown()) {
             return;
         }
         if (!shouldJump(player)) {

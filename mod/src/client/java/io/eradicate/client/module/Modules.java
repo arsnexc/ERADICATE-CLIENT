@@ -56,6 +56,9 @@ public final class Modules {
         out.add(new dev.sober.modules.Sprint());
         out.add(new dev.sober.modules.TridentBoost());
         out.add(new dev.sober.modules.Velocity());
+        out.add(new dev.sober.modules.ClickTp());
+        out.add(new dev.sober.modules.Fly());
+        out.add(new dev.sober.modules.Speed());
         return out;
     }
 }
