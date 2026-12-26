@@ -589,7 +589,7 @@ public final class CordFinder extends Module {
             if (found >= 0) {
                 int button = (int) slotNumber.get() - 1;
                 DonutUtils.click(mc.player.inventoryMenu.containerId, found, button,
-                        ContainerInput.SWAP_ITEM_WITH_OFFHAND);
+                        ContainerInput.SWAP);
             }
         }
         if (mc.gui.screen() == screen) {
