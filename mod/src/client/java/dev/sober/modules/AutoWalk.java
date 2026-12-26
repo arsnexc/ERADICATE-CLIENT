@@ -96,14 +96,17 @@ public final class AutoWalk extends Module {
     }
 
     private static boolean isPhysicallyDown(KeyMapping mapping) {
-        InputConstants.Key key = mapping.getBoundKey();
+        if (mapping.isUnbound()) {
+            return false;
+        }
+        InputConstants.Key key = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(mapping);
         if (key.getType() == InputConstants.Type.KEYSYM) {
             return InputConstants.isKeyDown(mc.getWindow(), key.getValue());
         }
         if (key.getType() == InputConstants.Type.MOUSE) {
             return GLFW.glfwGetMouseButton(mc.getWindow().handle(), key.getValue()) == GLFW.GLFW_PRESS;
         }
-        return false;
+        return mapping.isDown();
     }
 
     private static void releaseKeys() {

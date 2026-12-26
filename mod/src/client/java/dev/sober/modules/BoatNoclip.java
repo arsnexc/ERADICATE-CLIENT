@@ -130,7 +130,7 @@ public final class BoatNoclip extends Module {
         if (mc.level == null) {
             return false;
         }
-        AABB box = boat.getBoundingBox().move(0.0, 0.05, 0.0).expand(0.5, 0.0, 0.5);
+        AABB box = boat.getBoundingBox().move(0.0, 0.05, 0.0).inflate(0.5, 0.0, 0.5);
         BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);
         BlockPos max = BlockPos.containing(box.maxX, box.maxY, box.maxZ);
         for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
