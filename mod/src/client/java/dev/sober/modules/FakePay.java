@@ -6,7 +6,6 @@ import dev.sober.module.Category;
 import dev.sober.module.Module;
 import dev.sober.setting.lite.StringSetting;
 import io.eradicate.client.config.ConfigManager;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
@@ -15,7 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.util.SharedSuggestionProvider;
+import net.minecraft.commands.SharedSuggestionProvider;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -70,27 +69,27 @@ public final class FakePay extends Module {
     }
 
     private void register(com.mojang.brigadier.CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        dispatcher.register(ClientCommandManager.literal("fakepay")
+        dispatcher.register(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("fakepay")
                 .executes(ctx -> status(ctx.getSource()))
-                .then(ClientCommandManager.literal("on")
+                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("on")
                         .executes(ctx -> intercept(ctx.getSource(), true)))
-                .then(ClientCommandManager.literal("off")
+                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("off")
                         .executes(ctx -> intercept(ctx.getSource(), false)))
-                .then(ClientCommandManager.literal("toggle")
+                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("toggle")
                         .executes(ctx -> intercept(ctx.getSource(), !isActive())))
-                .then(ClientCommandManager.literal("send")
-                        .then(ClientCommandManager.argument("player", StringArgumentType.word())
+                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("send")
+                        .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("player", StringArgumentType.word())
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                         ctx.getSource().getPlayerNames(), builder))
-                                .then(ClientCommandManager.argument("amount", StringArgumentType.greedyString())
+                                .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("amount", StringArgumentType.greedyString())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                                 amountList(), builder))
                                         .executes(ctx -> run(ctx, true)))))
-                .then(ClientCommandManager.literal("receive")
-                        .then(ClientCommandManager.argument("player", StringArgumentType.word())
+                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("receive")
+                        .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("player", StringArgumentType.word())
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                         ctx.getSource().getPlayerNames(), builder))
-                                .then(ClientCommandManager.argument("amount", StringArgumentType.greedyString())
+                                .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("amount", StringArgumentType.greedyString())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                                 amountList(), builder))
                                         .executes(ctx -> run(ctx, false))))));
