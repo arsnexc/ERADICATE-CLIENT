@@ -99,6 +99,8 @@ public final class Modules {
         out.add(new dev.sober.modules.HomeReset());
         out.add(new dev.sober.modules.AutoLog());
         out.add(new dev.sober.modules.AutoReconnect());
+        out.add(new dev.sober.modules.KeyHomesetter());
+        out.add(new dev.sober.modules.AutoSell());
         return out;
     }
 }
