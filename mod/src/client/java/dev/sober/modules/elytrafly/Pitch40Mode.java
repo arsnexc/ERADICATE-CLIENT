@@ -1,7 +1,7 @@
 package dev.sober.modules.elytrafly;
 
 import dev.sober.modules.ElytraFly;
-import net.minecraft.network.chat.Component;
+import dev.sober.gui.Notifications;
 
 /**
  * Pitch40: oscillate your pitch between the configured bounds — dive to
@@ -37,7 +37,7 @@ public final class Pitch40Mode extends ElytraFlightMode {
 
     private void warn(String message) {
         if (mc.player != null) {
-            mc.gui.getChat().addMessage(Component.literal(message));
+            Notifications.push("Elytra Fly", message, Notifications.Type.WARNING);
         }
     }
 
