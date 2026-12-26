@@ -102,14 +102,14 @@ public class AutoTool extends Module {
             speed += 1000.0;
         }
         var enchantments = mc.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        int efficiency = enchantments.get(Enchantments.EFFICIENCY.location())
+        int efficiency = enchantments.get(Enchantments.EFFICIENCY.identifier())
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
                 .orElse(0);
         if (efficiency > 0) {
             speed += (double) efficiency * efficiency + 1.0;
         }
         if (preferSilk.get()) {
-            int silk = enchantments.get(Enchantments.SILK_TOUCH.location())
+            int silk = enchantments.get(Enchantments.SILK_TOUCH.identifier())
                     .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
                     .orElse(0);
             if (silk > 0) {
