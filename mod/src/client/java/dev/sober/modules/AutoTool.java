@@ -4,6 +4,7 @@ import dev.sober.module.Category;
 import dev.sober.module.Module;
 import dev.sober.setting.BoolSetting;
 import dev.sober.setting.IntSetting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -90,7 +91,7 @@ public class AutoTool extends Module {
 
     private double score(ItemStack stack, BlockState state) {
         if (antiBreak.get() && stack.isDamageableItem()
-                && stack.getMaxDamage() - stack.getDamage() <= minDurability.intValue()) {
+                && stack.getMaxDamage() - stack.getOrDefault(DataComponents.DAMAGE, 0) <= minDurability.intValue()) {
             return -1.0;
         }
         double speed = stack.getDestroySpeed(state);
@@ -100,7 +101,7 @@ public class AutoTool extends Module {
         if (!stack.isCorrectToolForDrops(state)) {
             speed += 1000.0;
         }
-        var enchantments = mc.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        var enchantments = mc.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         int efficiency = enchantments.getHolder(Enchantments.EFFICIENCY)
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
                 .orElse(0);
