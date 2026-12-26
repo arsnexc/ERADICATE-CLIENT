@@ -118,6 +118,11 @@ public final class Modules {
         out.add(new dusk.CreamyKeys());
         out.add(new dusk.Wardrobe());
         out.add(new dusk.cord.ClearView());
+        dusk.cord.FieldKit kit = new dusk.cord.FieldKit();
+        out.add(kit.storage);
+        out.add(kit.blocks);
+        out.add(kit.debug);
+        out.add(kit.activity);
         return out;
     }
 }

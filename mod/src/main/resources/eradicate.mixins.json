@@ -24,7 +24,9 @@
     "LayerLightStorageAccessor",
     "DataLayerStorageMapAccessor",
     "TabRoleMixin",
-    "KeyboardSoundMixin"
+    "KeyboardSoundMixin",
+    "LevelBlockUpdateMixin",
+    "BlockEntityPacketMixin"
   ],
   "injectors": {
     "defaultRequire": 0
