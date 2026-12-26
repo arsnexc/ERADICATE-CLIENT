@@ -17,7 +17,7 @@ public final class BounceMode extends ElytraFlightMode {
 
     private boolean rubberbanded;
     private int tickDelay;
-    private double prevFov;
+    private int prevFov;
 
     public BounceMode(ElytraFly elytraFly) {
         super(elytraFly);
@@ -38,8 +38,8 @@ public final class BounceMode extends ElytraFlightMode {
             return;
         }
         if (!rubberbanded) {
-            if (prevFov != 0.0 && !elytraFly.sprint.get()) {
-                mc.options.fov().set(0.0);
+            if (prevFov != 0 && !elytraFly.sprint.get()) {
+                mc.options.fov().set(0);
             }
             if (elytraFly.autoJump.get()) {
                 mc.options.keyJump.setDown(true);
@@ -142,7 +142,7 @@ public final class BounceMode extends ElytraFlightMode {
     public void onDeactivate() {
         unpress();
         rubberbanded = false;
-        if (prevFov != 0.0 && !elytraFly.sprint.get()) {
+        if (prevFov != 0 && !elytraFly.sprint.get()) {
             mc.options.fov().set(prevFov);
         }
     }

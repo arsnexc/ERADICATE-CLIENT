@@ -109,8 +109,9 @@ public abstract class ElytraFlightMode {
     }
 
     static void sendStartFallFlying(net.minecraft.world.entity.player.Player player) {
-        if (mc.getConnection() != null) {
-            mc.getConnection().send(new ServerboundPlayerCommandPacket(
+        Minecraft client = Minecraft.getInstance();
+        if (client.getConnection() != null) {
+            client.getConnection().send(new ServerboundPlayerCommandPacket(
                     player, ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
         }
     }

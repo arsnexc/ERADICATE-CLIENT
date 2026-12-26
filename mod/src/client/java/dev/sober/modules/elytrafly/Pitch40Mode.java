@@ -37,7 +37,7 @@ public final class Pitch40Mode extends ElytraFlightMode {
 
     private void warn(String message) {
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.literal(message), false);
+            mc.gui.getChat().addMessage(Component.literal(message));
         }
     }
 

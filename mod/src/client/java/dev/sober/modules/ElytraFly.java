@@ -280,7 +280,7 @@ public final class ElytraFly extends Module {
         if (player.isInWater() && stopInWater.get()) {
             if (mc.getConnection() != null) {
                 mc.getConnection().send(new ServerboundPlayerCommandPacket(
-                        player, ServerboundPlayerCommandPacket.Action.STOP_FALL_FLYING));
+                        player, ServerboundPlayerCommandPacket.Action.START_FALL_FLYING));
             }
             return;
         }
