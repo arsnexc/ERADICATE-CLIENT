@@ -89,7 +89,7 @@ public class Dance extends Module {
         if (dx * dx + dy * dy + dz * dz > 0.25) {
             return false;
         }
-        float yawDiff = Math.abs(wrapDegrees(state.bodyYaw - player.getYRot()));
+        float yawDiff = Math.abs(wrapDegrees(state.bodyRot - player.getYRot()));
         return yawDiff < 10.0f;
     }
 

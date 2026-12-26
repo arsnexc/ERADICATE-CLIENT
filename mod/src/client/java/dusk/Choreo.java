@@ -7,7 +7,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
@@ -319,9 +318,12 @@ public final class Choreo {
             if (wait > 0) {
                 return;
             }
-            if (sounds.isPlaying(StreamHud.sound)) {
-                return;
-            }
+            // The original asks whether the loop finished and restarts it;
+            // 26.2's SoundManager has no isPlaying query, so restart here.
+            wait = 60;
+            sounds.stop(StreamHud.sound);
+            startLoop(current, sounds);
+            return;
         }
         if (StreamHud.sound != null) {
             sounds.stop(StreamHud.sound);
@@ -333,12 +335,16 @@ public final class Choreo {
         }
         start = current.start;
         wait = 60;
+        startLoop(current, sounds);
+    }
+
+    private static void startLoop(Dance dance, SoundManager sounds) {
         SoundEvent event = BuiltInRegistries.SOUND_EVENT.get(
-                Identifier.fromNamespaceAndPath("soberbeats", song(current)))
+                Identifier.fromNamespaceAndPath("soberbeats", song(dance)))
                 .map(ref -> ref.value())
                 .orElseGet(() -> SoundEvent.createVariableRangeEvent(
-                        Identifier.fromNamespaceAndPath("soberbeats", song(current))));
-        StreamHud.sound = new SimpleSoundInstance(event, SoundSource.MUSIC, 0.68f, 1.0f);
+                        Identifier.fromNamespaceAndPath("soberbeats", song(dance))));
+        StreamHud.sound = SimpleSoundInstance.forUI(event, 1.0f);
         sounds.play(StreamHud.sound);
     }
 }
