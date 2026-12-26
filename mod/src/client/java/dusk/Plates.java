@@ -7,7 +7,6 @@ import dev.sober.setting.lite.BooleanSetting;
 import dev.sober.setting.lite.ModeSetting;
 import dev.sober.setting.lite.NumberSetting;
 import io.eradicate.client.gui.Draw;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -150,8 +149,8 @@ public final class Plates extends Module {
     }
 
     private void frame(GuiGraphicsExtractor graphics, Minecraft client) {
-        CameraRenderState camera = client.gameRenderer.getGameRenderState()
-                .levelRenderState.cameraRenderState;
+        CameraRenderState camera = ((io.eradicate.client.mixin.GameRenderStateAccessor) client.gameRenderer)
+                .eradicate$getGameRenderState().levelRenderState.cameraRenderState;
         if (!camera.initialized) {
             return;
         }
@@ -359,7 +358,7 @@ public final class Plates extends Module {
             int nameX = 6;
             if (showFace) {
                 if (entity instanceof AbstractClientPlayer player) {
-                    Identifier skin = player.getSkin().texture();
+                    Identifier skin = player.getSkin().body().id();
                     graphics.blit(RenderPipelines.GUI_TEXTURED, skin, 5, 3, 8.0f, 8.0f,
                             10, 10, 8, 8, 64, 64, (alphaByte << 24) | 0xFFFFFF);
                 } else {
@@ -405,34 +404,31 @@ public final class Plates extends Module {
         if (teamColours.get() && entity instanceof Player player) {
             Team team = player.getTeam();
             if (team != null) {
-                return formattingRgb(team.getColor());
+                // 26.2 team colours are an Optional<TeamColor>; parse its
+                // name rather than depending on the exact record shape.
+                return teamColorRgb(team.getColor().map(Object::toString).orElse(""));
             }
         }
         return 0xFFFFFF;
     }
 
-    private static int formattingRgb(ChatFormatting formatting) {
-        if (formatting == null) {
-            return 0xFFFFFF;
-        }
-        return switch (formatting) {
-            case BLACK -> 0x000000;
-            case DARK_BLUE -> 0x0000AA;
-            case DARK_GREEN -> 0x00AA00;
-            case DARK_AQUA -> 0x00AAAA;
-            case DARK_RED -> 0xAA0000;
-            case DARK_PURPLE -> 0xAA00AA;
-            case GOLD -> 0xFFAA00;
-            case GRAY -> 0xAAAAAA;
-            case DARK_GRAY -> 0x555555;
-            case BLUE -> 0x5555FF;
-            case GREEN -> 0x55FF55;
-            case AQUA -> 0x55FFFF;
-            case RED -> 0xFF5555;
-            case LIGHT_PURPLE -> 0xFF55FF;
-            case YELLOW -> 0xFFFF55;
-            case WHITE -> 0xFFFFFF;
-            default -> 0xFFFFFF;
-        };
+    private static int teamColorRgb(String name) {
+        String n = name.toUpperCase(java.util.Locale.ROOT);
+        if (n.contains("DARK_BLUE")) return 0x0000AA;
+        if (n.contains("DARK_GREEN")) return 0x00AA00;
+        if (n.contains("DARK_AQUA")) return 0x00AAAA;
+        if (n.contains("DARK_RED")) return 0xAA0000;
+        if (n.contains("DARK_PURPLE")) return 0xAA00AA;
+        if (n.contains("DARK_GRAY") || n.contains("DARK_GREY")) return 0x555555;
+        if (n.contains("LIGHT_PURPLE")) return 0xFF55FF;
+        if (n.contains("GOLD") || n.contains("ORANGE")) return 0xFFAA00;
+        if (n.contains("YELLOW")) return 0xFFFF55;
+        if (n.contains("GREEN")) return 0x55FF55;
+        if (n.contains("AQUA")) return 0x55FFFF;
+        if (n.contains("BLUE")) return 0x5555FF;
+        if (n.contains("RED")) return 0xFF5555;
+        if (n.contains("GRAY") || n.contains("GREY")) return 0xAAAAAA;
+        if (n.contains("BLACK")) return 0x000000;
+        return 0xFFFFFF;
     }
 }

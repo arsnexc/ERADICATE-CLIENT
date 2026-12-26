@@ -27,7 +27,8 @@
     "KeyboardSoundMixin",
     "LevelBlockUpdateMixin",
     "BlockEntityPacketMixin",
-    "NameplateHideMixin"
+    "NameplateHideMixin",
+    "GameRenderStateAccessor"
   ],
   "injectors": {
     "defaultRequire": 0
