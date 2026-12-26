@@ -46,7 +46,7 @@ public abstract class ItemModelSwapMixin {
             return;
         }
         output.setOversizedInGui(this.getItemProperties(swapped).oversizedInGui());
-        this.getItemModel(swapped).update(output, item, this, displayContext,
+        this.getItemModel(swapped).update(output, item, (ItemModelResolver) (Object) this, displayContext,
                 level instanceof ClientLevel clientLevel ? clientLevel : null, owner, seed);
         ci.cancel();
     }

@@ -57,7 +57,7 @@ public abstract class GlintTypesMixin {
         }
         String key = kind + "|" + texture;
         return ERADICATE$GLINT_TYPES.computeIfAbsent(key, ignored -> {
-            RenderSetup.Builder builder = RenderSetup.builder(RenderPipelines.GLINT)
+            RenderSetup.RenderSetupBuilder builder = RenderSetup.builder(RenderPipelines.GLINT)
                     .withTexture("Sampler0", texture)
                     .setTextureTransform(transform);
             if (armorLayering) {

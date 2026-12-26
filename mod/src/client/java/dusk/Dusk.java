@@ -343,7 +343,7 @@ public final class Dusk {
             Color horizon = new Color(p[3], p[4], p[5], 255);
             Color sunTint = new Color(p[6] >> 16 & 255, p[6] >> 8 & 255, p[6] & 255, 255);
 
-            double dayTime = level.getDayTime() % 24000L + (filteredPartial(client));
+            double dayTime = level.getOverworldClockTime() % 24000L;
             double sunAng = dayTime / 24000.0 * Math.PI * 2.0;
             double elev = Math.sin(sunAng);
             Vec3 sunDir = new Vec3(Math.cos(sunAng), Math.sin(sunAng), 0.35).normalize();
