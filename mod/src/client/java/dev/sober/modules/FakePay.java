@@ -108,7 +108,7 @@ public final class FakePay extends Module {
         List<String> names = new ArrayList<>();
         if (mc.getConnection() != null) {
             mc.getConnection().getOnlinePlayers().forEach(info ->
-                    names.add(info.getGameProfile().name()));
+                    names.add(info.getProfile().name()));
         }
         return names;
     }
@@ -224,7 +224,7 @@ public final class FakePay extends Module {
                     flush(out, buffer, style);
                     if (formatting == ChatFormatting.RESET) {
                         style = Style.EMPTY;
-                    } else if (formatting.isColor()) {
+                    } else if (formatting.getColor() != null) {
                         style = Style.EMPTY.applyFormat(formatting);
                     } else {
                         style = style.applyFormat(formatting);
