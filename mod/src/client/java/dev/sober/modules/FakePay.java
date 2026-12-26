@@ -69,30 +69,48 @@ public final class FakePay extends Module {
     }
 
     private void register(com.mojang.brigadier.CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        dispatcher.register(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("fakepay")
+        dispatcher.register(literal("fakepay")
                 .executes(ctx -> status(ctx.getSource()))
-                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("on")
+                .then(literal("on")
                         .executes(ctx -> intercept(ctx.getSource(), true)))
-                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("off")
+                .then(literal("off")
                         .executes(ctx -> intercept(ctx.getSource(), false)))
-                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("toggle")
+                .then(literal("toggle")
                         .executes(ctx -> intercept(ctx.getSource(), !isActive())))
-                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("send")
-                        .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("player", StringArgumentType.word())
+                .then(literal("send")
+                        .then(argument("player", StringArgumentType.word())
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                                        ctx.getSource().getPlayerNames(), builder))
-                                .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("amount", StringArgumentType.greedyString())
+                                        playerNames(), builder))
+                                .then(argument("amount", StringArgumentType.greedyString())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                                 amountList(), builder))
                                         .executes(ctx -> run(ctx, true)))))
-                .then(com.mojang.brigadier.builder.LiteralArgumentBuilder.literal("receive")
-                        .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("player", StringArgumentType.word())
+                .then(literal("receive")
+                        .then(argument("player", StringArgumentType.word())
                                 .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                                        ctx.getSource().getPlayerNames(), builder))
-                                .then(com.mojang.brigadier.builder.RequiredArgumentBuilder.argument("amount", StringArgumentType.greedyString())
+                                        playerNames(), builder))
+                                .then(argument("amount", StringArgumentType.greedyString())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
                                                 amountList(), builder))
                                         .executes(ctx -> run(ctx, false))))));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
+        return com.mojang.brigadier.builder.LiteralArgumentBuilder.literal(name);
+    }
+
+    private static <T> com.mojang.brigadier.builder.RequiredArgumentBuilder<FabricClientCommandSource, T> argument(
+            String name, com.mojang.brigadier.arguments.ArgumentType<T> type) {
+        return com.mojang.brigadier.builder.RequiredArgumentBuilder.argument(name, type);
+    }
+
+    private List<String> playerNames() {
+        List<String> names = new ArrayList<>();
+        if (mc.getConnection() != null) {
+            mc.getConnection().getOnlinePlayers().forEach(info ->
+                    names.add(info.getGameProfile().name()));
+        }
+        return names;
     }
 
     private int run(CommandContext<FabricClientCommandSource> ctx, boolean paid) {
@@ -148,7 +166,7 @@ public final class FakePay extends Module {
             mc.gui.hud.getChat().addClientSystemMessage(parse(chatText));
         }
         if (!barText.isBlank()) {
-            mc.gui.setOverlayMessage(parse(barText), false);
+            mc.player.sendOverlayMessage(parse(barText));
         }
     }
 
