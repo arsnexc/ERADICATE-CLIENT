@@ -76,6 +76,8 @@ public final class Modules {
         out.add(new dev.sober.combat.HoverTotemModule());
         out.add(new dev.sober.combat.CrystalOptimizerModule());
         out.add(new dev.sober.combat.AutoTotemModule());
+        out.add(new dev.sober.combat.AimAssistModule());
+        out.add(new dev.sober.combat.TriggerBotModule());
         return out;
     }
 }
