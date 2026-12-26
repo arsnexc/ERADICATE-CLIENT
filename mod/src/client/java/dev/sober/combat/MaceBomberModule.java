@@ -250,7 +250,7 @@ public final class MaceBomberModule extends SoberModule {
     }
 
     private Player findTarget() {
-        if (priority.get() == TargetPriority.Named) {
+        if (priority.getEnum() == TargetPriority.Named) {
             String name = targetName.get();
             if (name == null || name.isEmpty()) {
                 return null;

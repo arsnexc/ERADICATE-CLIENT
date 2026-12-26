@@ -72,7 +72,7 @@ public final class ShieldBreakerModule extends SoberModule {
             }
             return;
         }
-        if (mode.get() != Mode.Automatic && !Combat.pressed(keyCode(activateKey))) {
+        if (mode.getEnum() != Mode.Automatic && !Combat.pressed(keyCode(activateKey))) {
             return;
         }
         if (!(mc.hitResult instanceof EntityHitResult hit)) {
