@@ -116,8 +116,8 @@ public final class HiddenDebrisScanner {
             int start = buf.readerIndex();
             long mask = (1L << paletteBits) - 1;
             for (int i = 0; i < values; i++) {
-                int index = (int) (buf.getLong(start + (long) (i / perLong) * 8)
-                        >>> ((i % perLong) * paletteBits)) & (int) mask;
+                int word = (int) (start + (long) (i / perLong) * 8);
+                int index = (int) ((buf.getLong(word) >>> ((i % perLong) * paletteBits)) & mask);
                 int value = palette == null ? index : paletteValue(palette, index);
                 if (value == target) {
                     count++;
