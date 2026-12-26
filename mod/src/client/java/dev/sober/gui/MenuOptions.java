@@ -192,8 +192,8 @@ public class MenuOptions extends Module {
     }
 
     @Override
-    protected void onEnable() {
-        Minecraft.getInstance().setScreen(new EradiGuiScreen());
+    public void onEnable() {
+        Minecraft.getInstance().gui.setScreen(new EradiGuiScreen());
         UiSounds.open();
         setEnabledSilently(false);
     }

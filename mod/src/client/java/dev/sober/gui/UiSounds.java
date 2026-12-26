@@ -36,6 +36,6 @@ public final class UiSounds {
                 return;
             }
         }
-        mc.player.playSound(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F);
+        mc.player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F, 1.0F);
     }
 }
