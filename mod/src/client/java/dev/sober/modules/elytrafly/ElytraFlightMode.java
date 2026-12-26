@@ -48,7 +48,7 @@ public abstract class ElytraFlightMode {
         if (!elytraFly.replace.get()) {
             return;
         }
-        ItemStack chest = player.getInventory().getArmor(2);
+        ItemStack chest = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
         if (!ElytraFlyInventory.isElytra(chest)) {
             return;
         }

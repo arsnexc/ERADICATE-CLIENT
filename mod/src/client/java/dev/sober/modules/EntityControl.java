@@ -5,7 +5,7 @@ import dev.sober.module.Module;
 import dev.sober.modules.entitycontrol.EntityControlVehicleHook;
 import dev.sober.setting.lite.BooleanSetting;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.Packet;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
@@ -46,11 +46,6 @@ public final class EntityControl extends Module {
         maxJump = addSetting("max-jump", new BooleanSetting("Max Jump", true));
         lockYaw = addSetting("lock-yaw", new BooleanSetting("Lock Yaw", true));
         cancelServerPackets = addSetting("cancel-server-packets", new BooleanSetting("Cancel Server Packets", false));
-    }
-
-    @Override
-    public boolean persistEnabled() {
-        return false;
     }
 
     @Override

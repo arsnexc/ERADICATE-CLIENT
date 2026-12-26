@@ -5,7 +5,7 @@ import dev.sober.modules.EntityControl;
 import dev.sober.modules.EntitySpeed;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MovementType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.phys.Vec3;
@@ -31,8 +31,8 @@ public final class EntityControlVehicleHook {
                 || BoatNoclip.active != null;
     }
 
-    public static Vec3 onEntityMove(Entity entity, MovementType type, Vec3 delta) {
-        if (type != MovementType.SELF) {
+    public static Vec3 onEntityMove(Entity entity, MoverType type, Vec3 delta) {
+        if (type != MoverType.SELF) {
             return delta;
         }
         if (entity.getControllingPassenger() == null) {

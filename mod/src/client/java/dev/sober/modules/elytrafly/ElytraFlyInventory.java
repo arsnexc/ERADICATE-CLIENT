@@ -5,9 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Equippable;
 
 import java.util.function.Predicate;
 
@@ -89,10 +87,10 @@ public final class ElytraFlyInventory {
         }
         var menu = player.inventoryMenu;
         boolean wasEmpty = menu.getCarried().isEmpty();
-        gameMode.handleInventoryMouseClick(menu.containerId, fromId, 0, ClickType.QUICK_MOVE, player);
-        gameMode.handleInventoryMouseClick(menu.containerId, toId, 0, ClickType.QUICK_MOVE, player);
+        gameMode.handleContainerInput(menu.containerId, fromId, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
+        gameMode.handleContainerInput(menu.containerId, toId, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
         if (wasEmpty && !menu.getCarried().isEmpty()) {
-            gameMode.handleInventoryMouseClick(menu.containerId, fromId, 0, ClickType.QUICK_MOVE, player);
+            gameMode.handleContainerInput(menu.containerId, fromId, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
         }
     }
 
@@ -156,7 +154,7 @@ public final class ElytraFlyInventory {
     }
 
     private static boolean isChestEquippable(ItemStack stack) {
-        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        var equippable = stack.get(DataComponents.EQUIPPABLE);
         return equippable != null && equippable.slot() == EquipmentSlot.CHEST;
     }
 

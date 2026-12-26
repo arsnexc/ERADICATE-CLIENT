@@ -101,7 +101,7 @@ public final class BounceMode extends ElytraFlightMode {
     }
 
     public static boolean checkConditions(Player player) {
-        if (!ElytraFlyInventory.isElytra(player.getInventory().getArmor(2))) {
+        if (!ElytraFlyInventory.isElytra(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))) {
             return false;
         }
         return !player.getAbilities().flying

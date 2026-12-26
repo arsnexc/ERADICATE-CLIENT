@@ -150,11 +150,6 @@ public final class ElytraFly extends Module {
         autoPilotMinimumHeight.visibleWhen(() -> autoPilot.get());
     }
 
-    @Override
-    public boolean persistEnabled() {
-        return false;
-    }
-
     private boolean steerableMode() {
         return flightMode.get().equals("Pitch40") || flightMode.get().equals("Bounce");
     }
@@ -182,7 +177,7 @@ public final class ElytraFly extends Module {
             return;
         }
         if ((chestSwap.get().equals("Always") || chestSwap.get().equals("WaitForGround"))
-                && !ElytraFlyInventory.isElytra(player.getInventory().getArmor(2))) {
+                && !ElytraFlyInventory.isElytra(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))) {
             ElytraFlyInventory.chestSwap();
         }
         active = this;
@@ -198,7 +193,7 @@ public final class ElytraFly extends Module {
                 mc.options.keyUp.setDown(false);
             }
             if (chestSwap.get().equals("Always")
-                    && ElytraFlyInventory.isElytra(player.getInventory().getArmor(2))) {
+                    && ElytraFlyInventory.isElytra(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))) {
                 ElytraFlyInventory.chestSwap();
             } else if (chestSwap.get().equals("WaitForGround")) {
                 groundSwapPending = true;
@@ -242,7 +237,7 @@ public final class ElytraFly extends Module {
             return;
         }
         if (groundSwapPending && player.onGround()
-                && ElytraFlyInventory.isElytra(player.getInventory().getArmor(2))) {
+                && ElytraFlyInventory.isElytra(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))) {
             ElytraFlyInventory.chestSwap();
             groundSwapPending = false;
         }
@@ -261,7 +256,7 @@ public final class ElytraFly extends Module {
     }
 
     private void tickMovement(Player player, ElytraFlightMode mode) {
-        if (!ElytraFlyInventory.isElytra(player.getInventory().getArmor(2))) {
+        if (!ElytraFlyInventory.isElytra(player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST))) {
             return;
         }
         mode.autoTakeoff();
