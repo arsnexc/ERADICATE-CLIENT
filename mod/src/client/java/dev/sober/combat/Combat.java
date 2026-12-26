@@ -63,6 +63,9 @@ public final class Combat {
         if (code >= 1000) {
             return GLFW.glfwGetMouseButton(mc.getWindow().handle(), code - 1000) == GLFW.GLFW_PRESS;
         }
+        if (code < 8) {
+            return GLFW.glfwGetMouseButton(mc.getWindow().handle(), code) == GLFW.GLFW_PRESS;
+        }
         return GLFW.glfwGetKey(mc.getWindow().handle(), code) == GLFW.GLFW_PRESS;
     }
 
