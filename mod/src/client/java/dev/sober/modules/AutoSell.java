@@ -63,7 +63,12 @@ public final class AutoSell extends Module {
         if (mc.player == null) {
             return;
         }
-        if (mc.player.inventoryMenu instanceof ChestMenu chest) {
+        ChestMenu chest = null;
+        if (mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> containerScreen
+                && containerScreen.getMenu() instanceof ChestMenu cm) {
+            chest = cm;
+        }
+        if (chest != null) {
             if (orderMode()) {
                 if (chest.getRowCount() == 6) {
                     pickOrder(chest);
