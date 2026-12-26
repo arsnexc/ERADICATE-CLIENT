@@ -10,6 +10,9 @@ import net.minecraft.world.entity.player.Player;
  */
 public final class AutoJumpResetModule extends SoberModule {
 
+    private Player lastAttacker;
+    private int lastHurtTime;
+
     public AutoJumpResetModule() {
         super("Auto Jump Reset", "Time jumps after combat hits");
     }
@@ -28,10 +31,16 @@ public final class AutoJumpResetModule extends SoberModule {
         if (!(mc.player.getLastHurtByMob() instanceof Player attacker)) {
             return;
         }
+        if (attacker != lastAttacker) {
+            lastAttacker = attacker;
+            lastHurtTime = 0;
+        }
+        boolean freshHit = attacker.hurtTime > lastHurtTime;
+        lastHurtTime = attacker.hurtTime;
         if (!attacker.onGround()
                 || attacker.hurtTime <= 0
                 || attacker.hurtTime >= 10
-                || attacker.hurtTime != attacker.maxHurtTime - 1
+                || !freshHit
                 || attacker.isOnFire()) {
             return;
         }
