@@ -59,6 +59,9 @@ public final class Modules {
         out.add(new dev.sober.modules.ClickTp());
         out.add(new dev.sober.modules.Fly());
         out.add(new dev.sober.modules.Speed());
+        out.add(new dev.sober.modules.AutoWalk());
+        out.add(new dev.sober.modules.BoatNoclip());
+        out.add(new dev.sober.modules.SpeedMine());
         return out;
     }
 }
