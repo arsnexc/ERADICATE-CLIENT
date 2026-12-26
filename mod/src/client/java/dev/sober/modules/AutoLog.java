@@ -32,7 +32,7 @@ public final class AutoLog extends Module {
     @Override
     public void onTick() {
         if (mc.player == null || mc.level == null || mc.getConnection() == null
-                || mc.isLocalServer() || mc.player.age < 40) {
+                || mc.isLocalServer() || mc.player.tickCount < 40) {
             return;
         }
         String reason = null;

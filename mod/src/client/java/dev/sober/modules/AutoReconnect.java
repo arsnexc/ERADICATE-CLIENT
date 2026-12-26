@@ -50,7 +50,7 @@ public final class AutoReconnect extends Module {
             if (current != null && !client.isLocalServer()) {
                 server = current;
             }
-            if (client.player != null && client.player.age > 100) {
+            if (client.player != null && client.player.tickCount > 100) {
                 tries = 0;
             }
             waitingOn = null;
@@ -89,7 +89,7 @@ public final class AutoReconnect extends Module {
         }
         reconnectAt = -1;
         tries++;
-        ConnectScreen.startConnecting(new ConnectScreen(), client,
+        ConnectScreen.startConnecting(client.gui.screen(), client,
                 ServerAddress.parseString(server.ip), server, false, null);
     }
 

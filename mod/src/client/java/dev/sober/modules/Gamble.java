@@ -2,7 +2,7 @@ package dev.sober.modules;
 
 import dev.sober.module.Category;
 import dev.sober.module.Module;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 
 import java.net.URI;
 
@@ -19,7 +19,7 @@ public final class Gamble extends Module {
     @Override
     public void onEnable() {
         setEnabledSilently(false);
-        Util.openUri(URI.create("https://donutglint.com/"));
+        Util.getPlatform().openUri(URI.create("https://donutglint.com/"));
     }
 
     @Override

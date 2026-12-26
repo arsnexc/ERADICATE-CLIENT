@@ -86,7 +86,7 @@ public final class DonutUtils {
         if (mc.level == null || mc.player == null) {
             return List.of();
         }
-        return stack.getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, TooltipFlag.Default);
+        return stack.getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, TooltipFlag.NORMAL);
     }
 
     /** Extracts the "Price: $X" value from an item's tooltip, or -1. */
@@ -190,7 +190,7 @@ public final class DonutUtils {
             donut = true;
             return true;
         }
-        var tabList = mc.gui.getTabList();
+        var tabList = mc.gui.hud.getTabList();
         if (tabList != null) {
             PlayerTabListAccessor accessor = (PlayerTabListAccessor) (Object) tabList;
             Component header = accessor.eradicate$getHeader();
