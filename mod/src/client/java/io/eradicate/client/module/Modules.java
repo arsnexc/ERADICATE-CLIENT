@@ -18,6 +18,16 @@ public final class Modules {
     public static List<ClientModule> all() {
         List<ClientModule> out = new ArrayList<>();
         out.add(new dev.sober.modules.AutoTool());
+        out.add(new dev.sober.modules.sc.NameProtect());
+        out.add(new dev.sober.modules.sc.ScClock());
+        out.add(new dev.sober.modules.sc.ScCoords());
+        out.add(new dev.sober.modules.sc.ScEffects());
+        out.add(new dev.sober.modules.sc.ScFps());
+        out.add(new dev.sober.modules.sc.ScModuleList());
+        out.add(new dev.sober.modules.sc.ScPing());
+        out.add(new dev.sober.modules.sc.ScSpeed());
+        out.add(new dev.sober.modules.sc.ScTps());
+        out.add(new dev.sober.modules.sc.ScWatermark());
         return out;
     }
 }
