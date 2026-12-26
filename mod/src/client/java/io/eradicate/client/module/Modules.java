@@ -105,6 +105,7 @@ public final class Modules {
         out.add(new dev.sober.modules.RtpMethod());
         out.add(new dev.sober.modules.StaffLive());
         out.add(new dev.sober.modules.FakePay());
+        out.add(new dev.sober.modules.FakeStats());
         return out;
     }
 }

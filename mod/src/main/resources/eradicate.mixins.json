@@ -16,7 +16,10 @@
     "MouseMixin",
     "KeyboardInputMixin"
     ,
-    "PlayerTabListAccessor"
+    "PlayerTabListAccessor",
+    "HudSidebarMixin",
+    "PlayerTeamNameMixin",
+    "PlayerScoreEntryMixin"
   ],
   "injectors": {
     "defaultRequire": 0
