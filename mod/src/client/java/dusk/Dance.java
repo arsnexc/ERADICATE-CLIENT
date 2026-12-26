@@ -4,8 +4,8 @@ import dev.sober.module.Category;
 import dev.sober.module.Module;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.ModelPart;
-import net.minecraft.client.model.entity.LivingEntityRenderState;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -89,7 +89,7 @@ public class Dance extends Module {
         if (dx * dx + dy * dy + dz * dz > 0.25) {
             return false;
         }
-        float yawDiff = Math.abs(wrapDegrees(state.yRot - player.getYRot()));
+        float yawDiff = Math.abs(wrapDegrees(state.bodyYaw - player.getYRot()));
         return yawDiff < 10.0f;
     }
 
