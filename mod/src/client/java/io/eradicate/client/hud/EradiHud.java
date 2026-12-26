@@ -162,9 +162,11 @@ public final class EradiHud {
         } else {
             on.sort((a, b) -> Integer.compare(font.width(b.getName()), font.width(a.getName())));
         }
+        boolean uppercase = ModuleManager.byId("click-gui") instanceof dev.sober.gui.MenuOptions menu
+                && menu.uppercase.get();
         int ly = 8;
         for (ClientModule module : on) {
-            String name = module.getName();
+            String name = uppercase ? module.getName().toUpperCase(Locale.ROOT) : module.getName();
             Draw.textShadow(graphics, font, name, rightEdge - font.width(name), ly, Theme.INK_2);
             if (showInfo && module instanceof dev.sober.module.Module sober) {
                 String info = sober.getInfoString();

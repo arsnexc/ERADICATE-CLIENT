@@ -18,6 +18,7 @@ public final class Modules {
     public static List<ClientModule> all() {
         List<ClientModule> out = new ArrayList<>();
         out.add(new dev.sober.modules.AutoTool());
+        out.add(new dev.sober.gui.MenuOptions());
         out.add(new dev.sober.modules.sc.NameProtect());
         out.add(new dev.sober.modules.sc.ScClock());
         out.add(new dev.sober.modules.sc.ScCoords());
