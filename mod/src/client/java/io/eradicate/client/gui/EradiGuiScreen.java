@@ -25,6 +25,8 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.CharacterEvent;
+import dev.sober.gui.ConfigPanel;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
@@ -92,6 +94,12 @@ public class EradiGuiScreen extends Screen {
     private boolean dragging;
     private double dragGrabX;
     private double dragGrabY;
+
+    private boolean configPanelVisible;
+    private int cfgX;
+    private int cfgY;
+    private int cfgW;
+    private int cfgH;
 
     private ClientModule bindingModule;
     private Setting.KeySetting bindingSetting;
@@ -211,6 +219,10 @@ public class EradiGuiScreen extends Screen {
                     searchBox.getY() + (searchBox.getHeight() - Theme.TEXT_H) / 2, Theme.INK_4);
         }
 
+        if (configPanelVisible) {
+            ConfigPanel.draw(graphics, cfgX, cfgY, cfgW, cfgH, mouseX, mouseY);
+        }
+
         // Scrollbar thumb.
         if (maxScroll > 0) {
             int viewH = panelH - TOP_H - FOOTER_H;
@@ -265,6 +277,27 @@ public class EradiGuiScreen extends Screen {
 
         int innerX = panelX + RAIL_W + PAD;
         int innerW = panelW - RAIL_W - PAD * 2;
+        int top0 = panelY + TOP_H + PAD;
+        ClientModule configsModule = ModuleManager.byId("configs");
+        boolean wantPanel = tab == Category.INTERFACE && expanded.contains("configs")
+                && configsModule != null
+                && (query.isEmpty() || configsModule.getName().toLowerCase(Locale.ROOT).contains(query.toLowerCase(Locale.ROOT)));
+        if (wantPanel) {
+            int cardH = buildCard(configsModule, innerX, top0, innerW, true);
+            configPanelVisible = true;
+            cfgX = innerX;
+            cfgY = top0 + cardH + GAP;
+            cfgW = innerW;
+            cfgH = Math.max(80, panelY + panelH - FOOTER_H - PAD - cfgY);
+            maxScroll = 0;
+            scrollY = 0;
+            applyScroll();
+            return;
+        }
+        if (configPanelVisible) {
+            configPanelVisible = false;
+            ConfigPanel.reset();
+        }
         int cols = innerW >= 430 ? 2 : 1;
         int colW = (innerW - GAP * (cols - 1)) / cols;
         int top = panelY + TOP_H + PAD;
@@ -552,6 +585,9 @@ public class EradiGuiScreen extends Screen {
             clearBinding();
             return true;
         }
+        if (configPanelVisible && ConfigPanel.click(event.x(), event.y(), event.button(), doubled)) {
+            return true;
+        }
         if (event.button() == 0 && isInDragArea(event.x(), event.y())) {
             dragging = true;
             dragGrabX = event.x() - panelX;
@@ -575,7 +611,18 @@ public class EradiGuiScreen extends Screen {
             clearBinding();
             return true;
         }
+        if (configPanelVisible && ConfigPanel.key(event)) {
+            return true;
+        }
         return super.keyPressed(event);
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent event) {
+        if (configPanelVisible && ConfigPanel.typed(event)) {
+            return true;
+        }
+        return super.charTyped(event);
     }
 
     @Override

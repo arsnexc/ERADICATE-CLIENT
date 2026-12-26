@@ -131,6 +131,7 @@ public final class Modules {
         out.add(new dusk.optics.VisualTrio.Particles());
         dusk.Dusk.registerAll(out);
         out.add(new dusk.cord.CordFinder());
+        out.add(new dev.sober.gui.ConfigPanel());
         return out;
     }
 }
