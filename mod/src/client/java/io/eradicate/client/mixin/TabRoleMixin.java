@@ -1,7 +1,7 @@
 package io.eradicate.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import dusk.FakeRoles;
+import dusk.PlayerTools;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
@@ -14,6 +14,6 @@ public abstract class TabRoleMixin {
 
     @ModifyReturnValue(method = "getNameForDisplay", at = @At("RETURN"))
     private Component eradicate$previewRole(Component original, PlayerInfo info) {
-        return FakeRoles.label(info, original);
+        return PlayerTools.label(info, original);
     }
 }

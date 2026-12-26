@@ -113,8 +113,8 @@ public final class Modules {
         out.add(new dusk.Wave());
         out.add(new dusk.Atmosphere());
         out.add(new dev.sober.modules.LightFinder());
-        out.add(new dusk.FakeRoles());
-        out.add(new dusk.LowFire());
+        out.add(new dusk.PlayerTools.Roles());
+        out.add(new dusk.PlayerTools.Fire());
         out.add(new dusk.CreamyKeys());
         out.add(new dusk.Wardrobe());
         return out;
