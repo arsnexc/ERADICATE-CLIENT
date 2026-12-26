@@ -7,13 +7,10 @@ import dev.sober.setting.lite.StringSetting;
 import dev.sober.util.DonutUtils;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.Container;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -110,7 +107,7 @@ public final class PanicPay extends Module {
             setEnabled(false);
             return;
         }
-        if (name.equalsIgnoreCase(mc.player.getGameProfile().name())) {
+        if (name.equalsIgnoreCase(mc.player.getName().getString())) {
             warning("Pay To is your own name.");
             setEnabled(false);
             return;
@@ -239,7 +236,7 @@ public final class PanicPay extends Module {
             case WAIT_DEPOSIT -> {
                 if (now >= phaseDeadline) {
                     if (sellMenuOpen() && mc.player.containerMenu.getSlot(CONFIRM_SLOT) != null) {
-                        DonutUtils.click(CONFIRM_SLOT, 0, ClickType.PICKUP);
+                        clickMenu(CONFIRM_SLOT, ContainerInput.PICKUP);
                     }
                     phase = Phase.WAIT_AFTER_SELL;
                     phaseDeadline = now + 700;
@@ -273,7 +270,7 @@ public final class PanicPay extends Module {
                 } else {
                     closeAll();
                     for (int slot : slots) {
-                        DonutUtils.click(slot, 0, ClickType.QUICK_MOVE);
+                        clickMenu(slot, ContainerInput.QUICK_MOVE);
                     }
                     phase = Phase.TAKE_OFF_WAIT;
                     phaseDeadline = now + 200; // ~4 ticks
@@ -282,7 +279,8 @@ public final class PanicPay extends Module {
             case TAKE_OFF_WAIT -> {
                 if (now >= phaseDeadline) {
                     mc.player.closeContainer();
-                    nextAfterSellRounds();
+                    sellRound = 0;
+                    phase = Phase.SELL_SNAPSHOT;
                 }
             }
             case READ_BALANCE -> {
@@ -329,7 +327,7 @@ public final class PanicPay extends Module {
                     fail("Could not pay " + target + " " + balanceText + ": not enough money");
                 } else if (result == Payment.FAILED) {
                     fail(errorText);
-                } else if (result == Payment.RETRY && now >= phaseDeadline) {
+                } else if (result == Payment.RETRY && (now >= phaseDeadline || holdUntil > sentAt)) {
                     payTries++;
                     if (payTries >= 3) {
                         fail("Could not pay " + target + " " + balanceText);
@@ -361,18 +359,9 @@ public final class PanicPay extends Module {
 
     private void nextAfterSellRounds() {
         if (!secondSellPass && (wantArmor || wantOffhand)) {
+            secondSellPass = true;
             phase = Phase.TAKE_OFF;
             return;
-        }
-        if (phase == Phase.TAKE_OFF || phase == Phase.TAKE_OFF_WAIT || secondSellPass) {
-            // fall through to the paid message once, then pay
-            if (!secondSellPass) {
-                secondSellPass = true;
-                phase = Phase.SELL_SNAPSHOT;
-                sellRound = 0;
-                announceSold();
-                return;
-            }
         }
         announceSold();
         balanceTries = 0;
@@ -405,6 +394,10 @@ public final class PanicPay extends Module {
         lastCommandAt = System.currentTimeMillis();
     }
 
+    private void clickMenu(int slot, ContainerInput input) {
+        DonutUtils.click(mc.player.containerMenu.containerId, slot, 0, input);
+    }
+
     private void closeAll() {
         if (mc.gui.screen() instanceof AbstractContainerScreen) {
             mc.player.closeContainer();
@@ -435,7 +428,7 @@ public final class PanicPay extends Module {
                 int strikesNow = strikes.merge(entry.getKey(), 1, Integer::sum);
                 if (strikesNow == MAX_STRIKES) {
                     warning("Could not sell %s, skipping it.",
-                            entry.getKey().getDescription().getString());
+                            new net.minecraft.world.item.ItemStack(entry.getKey()).getHoverName().getString());
                 }
             } else {
                 soldTotal += entry.getValue() - now;
@@ -445,20 +438,17 @@ public final class PanicPay extends Module {
 
     private void depositItems() {
         List<Integer> toClick = new ArrayList<>();
+        int menuIndex = 0;
         for (Slot slot : mc.player.containerMenu.slots) {
-            if (!(slot.container instanceof Container)) {
-                continue;
+            if (slot.container instanceof net.minecraft.world.entity.player.Inventory
+                    && !slot.getItem().isEmpty() && slot.index < 36
+                    && strikes.getOrDefault(slot.getItem().getItem(), 0) < MAX_STRIKES) {
+                toClick.add(menuIndex);
             }
-            if (slot.getItem().isEmpty() || slot.index >= 36) {
-                continue;
-            }
-            if (strikes.getOrDefault(slot.getItem().getItem(), 0) >= MAX_STRIKES) {
-                continue;
-            }
-            toClick.add(slot.index);
+            menuIndex++;
         }
         for (int menuSlot : toClick) {
-            DonutUtils.click(menuSlot, 0, ClickType.QUICK_MOVE);
+            clickMenu(menuSlot, ContainerInput.QUICK_MOVE);
         }
     }
 
