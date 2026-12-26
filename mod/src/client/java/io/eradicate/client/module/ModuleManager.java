@@ -1,7 +1,6 @@
 package io.eradicate.client.module;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import io.eradicate.client.catalog.Catalogue;
 import io.eradicate.client.catalog.Category;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
@@ -35,7 +34,7 @@ public final class ModuleManager {
     private static final Map<String, ClientModule> BY_ID = new LinkedHashMap<>();
 
     static {
-        List<ClientModule> built = Catalogue.build();
+        List<ClientModule> built = Modules.all();
         for (ClientModule module : built) {
             BY_ID.put(module.getId(), module);
         }
@@ -114,10 +113,11 @@ public final class ModuleManager {
             int index = 0;
             for (Setting<?> setting : module.getSettings()) {
                 if (setting instanceof Setting.KeySetting keySetting) {
+                    int defaultCode = keySetting.getDefaultKeyCode();
                     KeyMapping keyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                             "key.eradicate." + slug + "_key_" + index,
                             InputConstants.Type.KEYSYM,
-                            GLFW.GLFW_KEY_UNKNOWN,
+                            defaultCode >= 0 ? defaultCode : GLFW.GLFW_KEY_UNKNOWN,
                             KEY_CATEGORY));
                     keySetting.setKeyMapping(keyMapping);
                 }

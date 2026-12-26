@@ -3,12 +3,14 @@ package io.eradicate.client.module;
 import io.eradicate.client.catalog.Category;
 import net.minecraft.client.KeyMapping;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * One catalogue module: identity, description, enabled state, its settings
  * and its keybind. Instances are created by the generated
- * {@code io.eradicate.client.catalog.Catalogue}.
+ * the module registry (Modules).
  */
 public class ClientModule {
 
@@ -25,7 +27,7 @@ public class ClientModule {
         this.name = name;
         this.category = Category.fromId(categoryId);
         this.description = description == null ? "" : description;
-        this.settings = settings == null ? List.of() : List.copyOf(settings);
+        this.settings = settings == null ? new ArrayList<>() : new ArrayList<>(settings);
     }
 
     public String getId() {
@@ -45,7 +47,11 @@ public class ClientModule {
     }
 
     public List<Setting<?>> getSettings() {
-        return settings;
+        return Collections.unmodifiableList(settings);
+    }
+
+    public void addSetting(Setting<?> setting) {
+        settings.add(setting);
     }
 
     public boolean isEnabled() {

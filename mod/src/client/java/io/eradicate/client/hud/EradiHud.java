@@ -95,5 +95,7 @@ public final class EradiHud {
                 ly += 11;
             }
         }
+
+        dev.sober.gui.Notifications.render(graphics);
     }
 }

@@ -64,7 +64,12 @@ public final class ConfigManager {
 
             if (moduleObj.has("enabled") && moduleObj.get("enabled").isJsonPrimitive()) {
                 try {
-                    module.setEnabled(moduleObj.get("enabled").getAsBoolean());
+                    boolean enabled = moduleObj.get("enabled").getAsBoolean();
+                    if (module instanceof dev.sober.module.Module soberModule) {
+                        soberModule.setEnabledSilently(enabled);
+                    } else {
+                        module.setEnabled(enabled);
+                    }
                 } catch (RuntimeException ignored) {
                     // Keep the seed/default state for malformed entries.
                 }

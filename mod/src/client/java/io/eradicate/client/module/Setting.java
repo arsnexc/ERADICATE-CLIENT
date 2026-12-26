@@ -4,6 +4,8 @@ import net.minecraft.client.KeyMapping;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 
 /**
  * One typed setting on a module. The subclasses mirror the setting kinds of
@@ -16,9 +18,11 @@ public abstract class Setting<T> {
 
     private final String label;
     private final String help;
-    private final String section;
+    private String section;
     private final T defaultValue;
     protected T value;
+    private BooleanSupplier visible = () -> true;
+    private Consumer<? super T> onChanged;
 
     protected Setting(String label, String help, String section, T defaultValue) {
         this.label = label;
@@ -38,6 +42,29 @@ public abstract class Setting<T> {
 
     public String getSection() {
         return section;
+    }
+
+    public void setSection(String section) {
+        this.section = section == null ? "" : section;
+    }
+
+    /** Extra visibility gate (framework-level; the GUI shows every setting regardless). */
+    public boolean isVisible() {
+        return visible.getAsBoolean();
+    }
+
+    public void setVisible(BooleanSupplier visible) {
+        this.visible = visible == null ? () -> true : visible;
+    }
+
+    public void setOnChanged(Consumer<? super T> onChanged) {
+        this.onChanged = onChanged;
+    }
+
+    protected void fireChanged() {
+        if (onChanged != null) {
+            onChanged.accept(value);
+        }
     }
 
     public T get() {
@@ -341,9 +368,20 @@ public abstract class Setting<T> {
      */
     public static final class KeySetting extends Setting<String> {
         private KeyMapping keyMapping;
+        private final int defaultKeyCode;
 
         public KeySetting(String label, String help, String section, String def) {
+            this(label, help, section, def, -1);
+        }
+
+        public KeySetting(String label, String help, String section, String def, int defaultKeyCode) {
             super(label, help, section, def == null ? "" : def);
+            this.defaultKeyCode = defaultKeyCode;
+        }
+
+        /** GLFW key code the bind starts with, or -1 for unbound. */
+        public int getDefaultKeyCode() {
+            return defaultKeyCode;
         }
 
         public KeyMapping getKeyMapping() {
