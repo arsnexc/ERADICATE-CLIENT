@@ -2,8 +2,8 @@ package io.eradicate.client.mixin;
 
 import dev.sober.modules.Freecam;
 import dusk.Cameras;
-import net.minecraft.client.input.KeyInput;
-import net.minecraft.client.player.Input;
+import net.minecraft.client.KeyInput;
+import net.minecraft.client.input.Input;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.world.phys.Vec2;
 import org.spongepowered.asm.mixin.Mixin;

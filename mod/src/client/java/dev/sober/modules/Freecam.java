@@ -7,7 +7,7 @@ import dev.sober.setting.lite.NumberSetting;
 import dusk.Cameras;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyInput;
+import net.minecraft.client.KeyInput;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
