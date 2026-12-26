@@ -110,7 +110,7 @@ public final class SeedGeodes {
                     .getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE,
                             Identifier.withDefaultNamespace("amethyst_geode")));
             int step = GenerationStep.Decoration.UNDERGROUND_ORES.ordinal();
-            var featuresPerStep = ((ChunkGeneratorFeaturesAccessor) SeedWorld.generator())
+            var featuresPerStep = ((ChunkGeneratorFeaturesAccessor) (Object) SeedWorld.generator())
                     .eradicate$featuresPerStep().get();
             index = featuresPerStep.get(step).indexMapping().applyAsInt(holder.value());
             feature = holder;
@@ -334,7 +334,7 @@ public final class SeedGeodes {
                 case "testBlockState":
                     return ((Predicate<BlockState>) args[1]).test(state((BlockPos) args[0]));
                 case "testFluidState":
-                    return ((Predicate<?>) args[1]).test(state((BlockPos) args[0]).getFluidState());
+                    return ((Predicate) args[1]).test(state((BlockPos) args[0]).getFluidState());
                 case "isAir":
                     return state((BlockPos) args[0]).isAir();
                 case "getMinY":

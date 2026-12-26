@@ -1,6 +1,7 @@
 package dev.sober.util;
 
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunctions;
 
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,12 +22,14 @@ public final class ExactDensity {
     }
 
     private static DensityFunction apply(DensityFunction function) {
-        if (function instanceof DensityFunctions.Marker marker) {
-            if (marker.type() == DensityFunctions.Marker.Type.Interpolated) {
-                return new Interpolated(marker.function());
+        if (function instanceof DensityFunctions.MarkerOrMarked marker) {
+            // Marker.Type is not accessible outside its nest; compare by enum name.
+            String type = ((Enum<?>) marker.type()).name();
+            if (type.equals("Interpolated")) {
+                return new Interpolated(marker.wrapped());
             }
-            if (marker.type() == DensityFunctions.Marker.Type.FlatCache) {
-                return new Flat(marker.function());
+            if (type.equals("FlatCache")) {
+                return new Flat(marker.wrapped());
             }
         }
         return function;
@@ -92,8 +95,13 @@ public final class ExactDensity {
         }
 
         @Override
-        public void fillArray(double[] array, ContextProvider context) {
-            context.fillArray(array, this);
+        public void fillArray(double[] output, ContextProvider contextProvider) {
+            contextProvider.fillAllDirectly(output, this);
+        }
+
+        @Override
+        public KeyDispatchDataCodec<? extends DensityFunction> codec() {
+            return wrapped.codec();
         }
 
         @Override
@@ -139,8 +147,13 @@ public final class ExactDensity {
         }
 
         @Override
-        public void fillArray(double[] array, ContextProvider context) {
-            context.fillArray(array, this);
+        public void fillArray(double[] output, ContextProvider contextProvider) {
+            contextProvider.fillAllDirectly(output, this);
+        }
+
+        @Override
+        public KeyDispatchDataCodec<? extends DensityFunction> codec() {
+            return wrapped.codec();
         }
 
         @Override
