@@ -22,7 +22,9 @@
     "PlayerScoreEntryMixin",
     "LightmapMixin",
     "LayerLightStorageAccessor",
-    "DataLayerStorageMapAccessor"
+    "DataLayerStorageMapAccessor",
+    "TabRoleMixin",
+    "KeyboardSoundMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -1,0 +1,674 @@
+{
+ "creamy/press_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_1"
+   }
+  ]
+ },
+ "creamy/release_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_1"
+   }
+  ]
+ },
+ "creamy/press_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_2"
+   }
+  ]
+ },
+ "creamy/release_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_2"
+   }
+  ]
+ },
+ "creamy/press_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_3"
+   }
+  ]
+ },
+ "creamy/release_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_3"
+   }
+  ]
+ },
+ "creamy/press_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_4"
+   }
+  ]
+ },
+ "creamy/release_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_4"
+   }
+  ]
+ },
+ "creamy/press_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_5"
+   }
+  ]
+ },
+ "creamy/release_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_5"
+   }
+  ]
+ },
+ "creamy/press_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_6"
+   }
+  ]
+ },
+ "creamy/release_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_6"
+   }
+  ]
+ },
+ "creamy/press_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_7"
+   }
+  ]
+ },
+ "creamy/release_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_7"
+   }
+  ]
+ },
+ "creamy/press_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_8"
+   }
+  ]
+ },
+ "creamy/release_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_8"
+   }
+  ]
+ },
+ "creamy/press_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_9"
+   }
+  ]
+ },
+ "creamy/release_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_9"
+   }
+  ]
+ },
+ "creamy/press_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_10"
+   }
+  ]
+ },
+ "creamy/release_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_10"
+   }
+  ]
+ },
+ "creamy/press_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_11"
+   }
+  ]
+ },
+ "creamy/release_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_11"
+   }
+  ]
+ },
+ "creamy/press_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/press_12"
+   }
+  ]
+ },
+ "creamy/release_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:creamy/release_12"
+   }
+  ]
+ },
+ "clacky/press_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_1"
+   }
+  ]
+ },
+ "clacky/release_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_1"
+   }
+  ]
+ },
+ "clacky/press_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_2"
+   }
+  ]
+ },
+ "clacky/release_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_2"
+   }
+  ]
+ },
+ "clacky/press_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_3"
+   }
+  ]
+ },
+ "clacky/release_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_3"
+   }
+  ]
+ },
+ "clacky/press_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_4"
+   }
+  ]
+ },
+ "clacky/release_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_4"
+   }
+  ]
+ },
+ "clacky/press_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_5"
+   }
+  ]
+ },
+ "clacky/release_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_5"
+   }
+  ]
+ },
+ "clacky/press_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_6"
+   }
+  ]
+ },
+ "clacky/release_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_6"
+   }
+  ]
+ },
+ "clacky/press_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_7"
+   }
+  ]
+ },
+ "clacky/release_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_7"
+   }
+  ]
+ },
+ "clacky/press_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_8"
+   }
+  ]
+ },
+ "clacky/release_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_8"
+   }
+  ]
+ },
+ "clacky/press_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_9"
+   }
+  ]
+ },
+ "clacky/release_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_9"
+   }
+  ]
+ },
+ "clacky/press_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_10"
+   }
+  ]
+ },
+ "clacky/release_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_10"
+   }
+  ]
+ },
+ "clacky/press_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_11"
+   }
+  ]
+ },
+ "clacky/release_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_11"
+   }
+  ]
+ },
+ "clacky/press_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/press_12"
+   }
+  ]
+ },
+ "clacky/release_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:clacky/release_12"
+   }
+  ]
+ },
+ "thocky/press_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_1"
+   }
+  ]
+ },
+ "thocky/release_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_1"
+   }
+  ]
+ },
+ "thocky/press_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_2"
+   }
+  ]
+ },
+ "thocky/release_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_2"
+   }
+  ]
+ },
+ "thocky/press_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_3"
+   }
+  ]
+ },
+ "thocky/release_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_3"
+   }
+  ]
+ },
+ "thocky/press_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_4"
+   }
+  ]
+ },
+ "thocky/release_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_4"
+   }
+  ]
+ },
+ "thocky/press_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_5"
+   }
+  ]
+ },
+ "thocky/release_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_5"
+   }
+  ]
+ },
+ "thocky/press_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_6"
+   }
+  ]
+ },
+ "thocky/release_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_6"
+   }
+  ]
+ },
+ "thocky/press_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_7"
+   }
+  ]
+ },
+ "thocky/release_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_7"
+   }
+  ]
+ },
+ "thocky/press_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_8"
+   }
+  ]
+ },
+ "thocky/release_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_8"
+   }
+  ]
+ },
+ "thocky/press_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_9"
+   }
+  ]
+ },
+ "thocky/release_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_9"
+   }
+  ]
+ },
+ "thocky/press_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_10"
+   }
+  ]
+ },
+ "thocky/release_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_10"
+   }
+  ]
+ },
+ "thocky/press_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_11"
+   }
+  ]
+ },
+ "thocky/release_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_11"
+   }
+  ]
+ },
+ "thocky/press_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/press_12"
+   }
+  ]
+ },
+ "thocky/release_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:thocky/release_12"
+   }
+  ]
+ },
+ "honey_creamy/press_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_1"
+   }
+  ]
+ },
+ "honey_creamy/release_1": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_1"
+   }
+  ]
+ },
+ "honey_creamy/press_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_2"
+   }
+  ]
+ },
+ "honey_creamy/release_2": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_2"
+   }
+  ]
+ },
+ "honey_creamy/press_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_3"
+   }
+  ]
+ },
+ "honey_creamy/release_3": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_3"
+   }
+  ]
+ },
+ "honey_creamy/press_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_4"
+   }
+  ]
+ },
+ "honey_creamy/release_4": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_4"
+   }
+  ]
+ },
+ "honey_creamy/press_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_5"
+   }
+  ]
+ },
+ "honey_creamy/release_5": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_5"
+   }
+  ]
+ },
+ "honey_creamy/press_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_6"
+   }
+  ]
+ },
+ "honey_creamy/release_6": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_6"
+   }
+  ]
+ },
+ "honey_creamy/press_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_7"
+   }
+  ]
+ },
+ "honey_creamy/release_7": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_7"
+   }
+  ]
+ },
+ "honey_creamy/press_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_8"
+   }
+  ]
+ },
+ "honey_creamy/release_8": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_8"
+   }
+  ]
+ },
+ "honey_creamy/press_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_9"
+   }
+  ]
+ },
+ "honey_creamy/release_9": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_9"
+   }
+  ]
+ },
+ "honey_creamy/press_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_10"
+   }
+  ]
+ },
+ "honey_creamy/release_10": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_10"
+   }
+  ]
+ },
+ "honey_creamy/press_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_11"
+   }
+  ]
+ },
+ "honey_creamy/release_11": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_11"
+   }
+  ]
+ },
+ "honey_creamy/press_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/press_12"
+   }
+  ]
+ },
+ "honey_creamy/release_12": {
+  "sounds": [
+   {
+    "name": "soberkeys:honey_creamy/release_12"
+   }
+  ]
+ }
+}
