@@ -41,8 +41,9 @@ public class ItemSetting extends Setting.TextSetting {
             return Items.AIR;
         }
         try {
-            Item item = BuiltInRegistries.ITEM.get(Identifier.parse(value));
-            return item == null ? Items.AIR : item;
+            return BuiltInRegistries.ITEM.get(Identifier.parse(value))
+                    .map(holder -> holder.value())
+                    .orElse(Items.AIR);
         } catch (RuntimeException e) {
             return Items.AIR;
         }
@@ -57,7 +58,9 @@ public class ItemSetting extends Setting.TextSetting {
     public void set(String value) {
         if (filter != null && value != null && !value.isEmpty()) {
             try {
-                Item item = BuiltInRegistries.ITEM.get(Identifier.parse(value));
+                Item item = BuiltInRegistries.ITEM.get(Identifier.parse(value))
+                        .map(holder -> holder.value())
+                        .orElse(null);
                 if (item == null || !filter.test(item)) {
                     return;
                 }

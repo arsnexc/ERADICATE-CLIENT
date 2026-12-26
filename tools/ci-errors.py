@@ -27,8 +27,10 @@ def main() -> None:
         if not match:
             continue
         extra = ""
-        if i + 1 < len(lines) and "symbol:" in lines[i + 1]:
-            extra = " | " + lines[i + 1].strip()
+        for j in range(i + 1, min(i + 4, len(lines))):
+            if "symbol:" in lines[j]:
+                extra = " | " + lines[j].strip()
+                break
         print(f"::error file={match.group(1)},line={match.group(2)}::{match.group(3)}{extra}")
         shown += 1
         if shown >= 30:
