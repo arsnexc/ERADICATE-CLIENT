@@ -41,12 +41,12 @@ public final class ClientWidgets {
 
     boolean ready;
 
-    final Hud hud;
-    final Frames fps;
-    final Position coords;
-    final Clicks cps;
-    final Keyboard keyboard;
-    final Creamy creamy;
+    public final Hud hud;
+    public final Frames fps;
+    public final Position coords;
+    public final Clicks cps;
+    public final Keyboard keyboard;
+    public final Creamy creamy;
 
     private final List<Widget> widgets = new ArrayList<>();
 
