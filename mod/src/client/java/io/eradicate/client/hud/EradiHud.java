@@ -9,6 +9,7 @@ import io.eradicate.client.gui.Draw;
 import io.eradicate.client.gui.Theme;
 import io.eradicate.client.module.ClientModule;
 import io.eradicate.client.module.ModuleManager;
+import dusk.cord.ClientWidgets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -35,7 +36,7 @@ public final class EradiHud {
 
     private static final Set<String> WIDGET_MODULES = Set.of(
             "watermark", "module-list", "fps", "ping", "tps", "coordinates", "clock",
-            "speed", "effects", "fps-interface", "coordinates-interface");
+            "speed", "effects", "fps-interface", "coordinates-interface", "cps", "keyboard");
     private static final DateTimeFormatter CLOCK_24 = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final DateTimeFormatter CLOCK_12 = DateTimeFormatter.ofPattern("h:mm:ss a");
     private static final String[] DIRS = {
@@ -76,6 +77,7 @@ public final class EradiHud {
             speedInit = false;
             speed = 0;
         }
+        ClientWidgets.tick();
     }
 
     public static void render(GuiGraphicsExtractor graphics) {
@@ -118,6 +120,15 @@ public final class EradiHud {
         }
         if (ModuleManager.isEnabled("speed")) {
             lines.add(String.format(Locale.ROOT, "SPEED %.1f", speed));
+        }
+        if (ModuleManager.isEnabled("cps")) {
+            lines.add("CPS " + ClientWidgets.cpsLeft() + " | " + ClientWidgets.cpsRight());
+        }
+        if (ModuleManager.isEnabled("keyboard")) {
+            String keys = ClientWidgets.keyboardLine();
+            if (!keys.isEmpty()) {
+                lines.add(keys);
+            }
         }
         if (ModuleManager.isEnabled("clock")) {
             boolean twelveHour = ModuleManager.byId("clock") instanceof ScClock clock && clock.twelveHour.get();

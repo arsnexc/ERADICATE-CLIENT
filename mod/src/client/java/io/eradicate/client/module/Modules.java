@@ -29,6 +29,13 @@ public final class Modules {
         out.add(new dev.sober.modules.sc.ScSpeed());
         out.add(new dev.sober.modules.sc.ScTps());
         out.add(new dev.sober.modules.sc.ScWatermark());
+        dusk.cord.ClientWidgets widgets = new dusk.cord.ClientWidgets();
+        out.add(widgets.hud);
+        out.add(widgets.fps);
+        out.add(widgets.coords);
+        out.add(widgets.cps);
+        out.add(widgets.keyboard);
+        out.add(widgets.creamy);
         return out;
     }
 }
