@@ -44,6 +44,18 @@ public final class Modules {
             out.add(move);
         }
         out.add(new dusk.StreamHud.Songs());
+        out.add(new dev.sober.modules.AutoJump());
+        out.add(new dev.sober.modules.Criticals());
+        out.add(new dev.sober.modules.EntitySpeed());
+        out.add(new dev.sober.modules.FlySpeed());
+        out.add(new dev.sober.modules.NoFall());
+        out.add(new dev.sober.modules.NoJumpDelay());
+        out.add(new dev.sober.modules.Reach());
+        out.add(new dev.sober.modules.Sneak());
+        out.add(new dev.sober.modules.Spider());
+        out.add(new dev.sober.modules.Sprint());
+        out.add(new dev.sober.modules.TridentBoost());
+        out.add(new dev.sober.modules.Velocity());
         return out;
     }
 }

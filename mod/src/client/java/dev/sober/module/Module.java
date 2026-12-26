@@ -180,4 +180,14 @@ public abstract class Module extends io.eradicate.client.module.ClientModule {
     protected final void error(String format, Object... args) {
         Chat.error(getName(), String.format(format, args));
     }
+
+    /** Registers a lite setting's built GUI setting (BusModule-style). */
+    public final <T extends dev.sober.setting.lite.LiteSetting> T addSetting(String id, T setting) {
+        add(setting.build());
+        return setting;
+    }
+
+    public final <T extends dev.sober.setting.lite.LiteSetting> T addSetting(T setting) {
+        return addSetting(setting.name(), setting);
+    }
 }
