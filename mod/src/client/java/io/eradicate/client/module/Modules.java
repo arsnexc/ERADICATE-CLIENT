@@ -84,6 +84,11 @@ public final class Modules {
         out.add(new dev.sober.combat.AutoJumpResetModule());
         out.add(new dev.sober.combat.AnchorMacroModule());
         out.add(new dev.sober.combat.DoubleAnchorModule());
+        out.add(new dev.sober.combat.MaceSwapModule());
+        out.add(new dev.sober.combat.SpearSwapModule());
+        out.add(new dev.sober.combat.ShieldBreakerModule());
+        out.add(new dev.sober.combat.ElytraSwapModule());
+        out.add(new dev.sober.combat.MaceBomberModule());
         return out;
     }
 }
