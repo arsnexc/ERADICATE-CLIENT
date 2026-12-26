@@ -13,17 +13,17 @@ import dev.sober.util.LightLeak;
 import dev.sober.util.SeedCarvers;
 import dev.sober.util.SeedGeodes;
 import dev.sober.util.SeedWorld;
-import io.eradicate.client.gui.Draw;
-import io.eradicate.client.mixin.GameRenderStateAccessor;
+import io.eradicate.mc.gui.Draw;
+import io.eradicate.mc.mixin.GameRenderStateAccessor;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.mc.Minecraft;
+import net.minecraft.mc.gui.GuiGraphicsExtractor;
+import net.minecraft.mc.multiplayer.ClientLevel;
+import net.minecraft.mc.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
@@ -128,10 +128,10 @@ public final class SusChunks extends Module {
     }
 
     private int sim() {
-        if (client.level == null) {
+        if (mc.level == null) {
             return 2;
         }
-        return Math.max(2, Math.min(12, client.level.getServerSimulationDistance()));
+        return Math.max(2, Math.min(12, mc.level.getServerSimulationDistance()));
     }
 
     private long seed() {
@@ -144,8 +144,8 @@ public final class SusChunks extends Module {
 
     @Override
     public void onTick() {
-        ClientLevel level = client.level;
-        if (level == null || client.player == null) {
+        ClientLevel level = mc.level;
+        if (level == null || mc.player == null) {
             return;
         }
         SeedWorld.use(seed());
@@ -153,12 +153,12 @@ public final class SusChunks extends Module {
             return;
         }
         ticks++;
-        int pcx = client.player.blockPosition().getX() >> 4;
-        int pcz = client.player.blockPosition().getZ() >> 4;
+        int pcx = mc.player.blockPosition().getX() >> 4;
+        int pcz = mc.player.blockPosition().getZ() >> 4;
         int sim = sim();
         for (int dx = -sim; dx <= sim; dx++) {
             for (int dz = -sim; dz <= sim; dz++) {
-                own.addTo(ChunkPos.asLong(pcx + dx, pcz + dz), 1.388888888888889e-05);
+                own.addTo(ChunkPos.pack(pcx + dx, pcz + dz), 1.388888888888889e-05);
             }
         }
         for (Flag flag : flags.values()) {
@@ -167,7 +167,7 @@ public final class SusChunks extends Module {
         if (ticks % 20 != 0) {
             return;
         }
-        int radius = Math.min(16, client.options.renderDistance().get());
+        int radius = Math.min(16, mc.options.renderDistance().get());
         List<int[]> offsets = offsets(radius);
         List<Read> current = new ArrayList<>();
         int working = 0;
@@ -213,7 +213,7 @@ public final class SusChunks extends Module {
             for (long chunkKey : area.chunks) {
                 flag(chunkKey, "Sus area", text, false);
             }
-            long centerKey = ChunkPos.asLong(((int) area.cx) >> 4, ((int) area.cz) >> 4);
+            long centerKey = ChunkPos.pack(((int) area.cx) >> 4, ((int) area.cz) >> 4);
             if (area.chunks.contains(centerKey)) {
                 flag(centerKey, "Sus area", text, true);
             }
@@ -264,7 +264,7 @@ public final class SusChunks extends Module {
         double need = needed();
         for (Obs o : obs) {
             GeodeClock.Measure m = o.m();
-            double adj = own.get(ChunkPos.asLong(o.cx(), o.cz())) * 1.5 + 0.1;
+            double adj = own.get(ChunkPos.pack(o.cx(), o.cz())) * 1.5 + 0.1;
             boolean minedEligible = mined.get() && m.mined() >= 3 && m.confirmed() >= 2;
             if (minedEligible && m.known() && m.low() - adj >= need) {
                 strong.add(o);
@@ -321,7 +321,7 @@ public final class SusChunks extends Module {
             LinkedHashSet<Long> chunks = new LinkedHashSet<>();
             for (int x = minX; x <= maxX; x++) {
                 for (int z = minZ; z <= maxZ; z++) {
-                    chunks.add(ChunkPos.asLong(x, z));
+                    chunks.add(ChunkPos.pack(x, z));
                 }
             }
             for (Obs w : weak) {
@@ -370,7 +370,7 @@ public final class SusChunks extends Module {
                     break;
                 }
             }
-            long notifyKey = ChunkPos.asLong(((int) area.cx) >> 4, ((int) area.cz) >> 4);
+            long notifyKey = ChunkPos.pack(((int) area.cx) >> 4, ((int) area.cz) >> 4);
             if (notify.get() && told.add(notifyKey)) {
                 info(String.format(Locale.ROOT, "Sus area at %d %d: %s hours activity, %d geodes%s",
                         (int) area.cx, (int) area.cz, hours(area.hours, area.atLeast), area.geodes,
@@ -389,12 +389,12 @@ public final class SusChunks extends Module {
         }
         lightScan = now;
         lightsIn.clear();
-        if (client.player == null) {
+        if (mc.player == null) {
             return;
         }
-        int pcx = client.player.blockPosition().getX() >> 4;
-        int pcz = client.player.blockPosition().getZ() >> 4;
-        int radius = Math.min(16, client.options.renderDistance().get());
+        int pcx = mc.player.blockPosition().getX() >> 4;
+        int pcz = mc.player.blockPosition().getZ() >> 4;
+        int radius = Math.min(16, mc.options.renderDistance().get());
         LongArrayList sections = new LongArrayList(LightLeak.sections());
         sections.sort((a, b) -> {
             int da = Math.max(Math.abs(SectionPos.x(a) - pcx), Math.abs(SectionPos.z(a) - pcz));
@@ -415,7 +415,7 @@ public final class SusChunks extends Module {
             if (--budget <= 0) {
                 break;
             }
-            long[] acc = lightsIn.computeIfAbsent(ChunkPos.asLong(sx, sz), k -> new long[6]);
+            long[] acc = lightsIn.computeIfAbsent(ChunkPos.pack(sx, sz), k -> new long[6]);
             for (int i = 1; i < 6; i++) {
                 acc[i - 1] += counts[i];
             }
@@ -523,8 +523,8 @@ public final class SusChunks extends Module {
     private void silentGeodes(List<Read> current) {
         long now = System.currentTimeMillis();
         int sim = sim();
-        int pcx = client.player.blockPosition().getX() >> 4;
-        int pcz = client.player.blockPosition().getZ() >> 4;
+        int pcx = mc.player.blockPosition().getX() >> 4;
+        int pcz = mc.player.blockPosition().getZ() >> 4;
         Map<Long, Long> lastLight = new HashMap<>();
         int freshCount = 0;
         for (Read read : current) {
@@ -572,7 +572,7 @@ public final class SusChunks extends Module {
             if (m.known() && m.high() >= 1.0) {
                 continue;
             }
-            flag(ChunkPos.asLong(read.geode.x() >> 4, read.geode.z() >> 4),
+            flag(ChunkPos.pack(read.geode.x() >> 4, read.geode.z() >> 4),
                     "Sus · geode fully grown",
                     (state[0] / 1000) + " seconds silent · " + freshCount + " fresh lights", true);
         }
@@ -646,7 +646,7 @@ public final class SusChunks extends Module {
             // four sides: [dx, dz]
             int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
             for (int[] side : sides) {
-                if (area.chunks.contains(ChunkPos.asLong(cx + side[0], cz + side[1]))) {
+                if (area.chunks.contains(ChunkPos.pack(cx + side[0], cz + side[1]))) {
                     continue;
                 }
                 int x0;
@@ -697,8 +697,8 @@ public final class SusChunks extends Module {
 
     @Override
     public void onRender(Render3D render) {
-        ClientLevel level = client.level;
-        if (level == null || client.player == null) {
+        ClientLevel level = mc.level;
+        if (level == null || mc.player == null) {
             return;
         }
         long now = System.currentTimeMillis();
@@ -751,7 +751,7 @@ public final class SusChunks extends Module {
                     base.withAlpha((int) (217 * flag.shown)));
         }
         if (showGeodes.get()) {
-            Vec3 eye = client.player.position();
+            Vec3 eye = mc.player.position();
             Color glow = Color.fromPacked(0xFFB47FFF).withAlpha(128);
             for (Read read : reads.values()) {
                 SeedGeodes.Geode geode = read.geode;

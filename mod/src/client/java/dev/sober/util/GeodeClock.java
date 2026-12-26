@@ -61,7 +61,7 @@ public final class GeodeClock {
     public static Long2ObjectOpenHashMap<Measure> byChunk(SeedGeodes.Geode geode, ClientLevel level) {
         LongOpenHashSet chunks = new LongOpenHashSet();
         for (long packed : geode.buddingBlocks()) {
-            chunks.add(net.minecraft.world.level.ChunkPos.asLong(
+            chunks.add(net.minecraft.world.level.ChunkPos.pack(
                     BlockPos.getX(packed) >> 4, BlockPos.getZ(packed) >> 4));
         }
         Long2ObjectOpenHashMap<Measure> out = new Long2ObjectOpenHashMap<>();
@@ -79,7 +79,7 @@ public final class GeodeClock {
             Direction facing = state.getValue(BlockStateProperties.FACING);
             long back = BlockPos.asLong(x - facing.getStepX(), y - facing.getStepY(), z - facing.getStepZ());
             if (budding.contains(back)) {
-                return net.minecraft.world.level.ChunkPos.asLong(
+                return net.minecraft.world.level.ChunkPos.pack(
                         BlockPos.getX(back) >> 4, BlockPos.getZ(back) >> 4);
             }
         }
@@ -87,7 +87,7 @@ public final class GeodeClock {
             long candidate = BlockPos.asLong(
                     x + direction.getStepX(), y + direction.getStepY(), z + direction.getStepZ());
             if (budding.contains(candidate)) {
-                return net.minecraft.world.level.ChunkPos.asLong(
+                return net.minecraft.world.level.ChunkPos.pack(
                         BlockPos.getX(candidate) >> 4, BlockPos.getZ(candidate) >> 4);
             }
         }
@@ -107,7 +107,7 @@ public final class GeodeClock {
             if (!level.hasChunk(x >> 4, z >> 4)) {
                 continue;
             }
-            if (only && net.minecraft.world.level.ChunkPos.asLong(x >> 4, z >> 4) != onlyChunk) {
+            if (only && net.minecraft.world.level.ChunkPos.pack(x >> 4, z >> 4) != onlyChunk) {
                 continue;
             }
             BlockState state = level.getBlockState(cursor.set(x, y, z));

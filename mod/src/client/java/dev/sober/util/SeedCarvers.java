@@ -65,7 +65,7 @@ public final class SeedCarvers {
         if (!SeedWorld.ready() || Minecraft.getInstance().level == null) {
             return null;
         }
-        long key = ChunkPos.asLong(chunkX, chunkZ);
+        long key = ChunkPos.pack(chunkX, chunkZ);
         synchronized (CHUNKS) {
             if (forSeed != SeedWorld.seed()) {
                 forSeed = SeedWorld.seed();

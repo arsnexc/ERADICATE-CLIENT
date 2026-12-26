@@ -19,7 +19,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.WorldGenLevel;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.slf4j.Logger;
@@ -127,7 +127,7 @@ public final class SeedGeodes {
         if (!prepare()) {
             return null;
         }
-        long key = net.minecraft.world.level.ChunkPos.asLong(chunkX, chunkZ);
+        long key = net.minecraft.world.level.ChunkPos.pack(chunkX, chunkZ);
         synchronized (CHUNKS) {
             Optional<Geode> cached = CHUNKS.get(key);
             if (cached != null) {
