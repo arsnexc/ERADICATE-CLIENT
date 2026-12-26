@@ -44,7 +44,22 @@ jobs:
         working-directory: mod
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          set +e
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E '\.java:[0-9]+: error:' build.log | head -45 | while IFS= read -r line; do
+              loc="${line%%: error:*}"
+              file="${loc%:*}"
+              ln="${loc##*:}"
+              msg="${line#*: error: }"
+              rel="${file##*/ERADICATE-CLIENT/}"
+              echo "::error file=${rel},line=${ln}::${msg}"
+            done
+            echo "--- gradle tail ---"
+            tail -5 build.log
+          fi
+          exit "$status"
 
       - name: Upload the JAR artifact
         uses: actions/upload-artifact@v4
