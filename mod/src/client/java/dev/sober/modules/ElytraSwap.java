@@ -11,12 +11,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.lwjgl.glfw.GLFW;
 
@@ -265,14 +265,15 @@ public final class ElytraSwap extends Module {
     }
 
     private static boolean inventoryReady(Player player) {
-        return player.currentMenu == player.inventoryMenu && player.inventoryMenu.getCarried().isEmpty();
+        return player.inventoryMenu.getCarried().isEmpty();
     }
 
     private static boolean isBound(Player player, ItemStack stack) {
         if (player.hasInfiniteMaterials() || stack.isEmpty()) {
             return false;
         }
-        return EnchantmentHelper.has(stack, Enchantments.BINDING_CURSE);
+        return stack.getEnchantments().keySet().stream()
+                .anyMatch(holder -> holder.is(Enchantments.BINDING_CURSE));
     }
 
     private static int findElytra(Player player) {
@@ -325,7 +326,7 @@ public final class ElytraSwap extends Module {
                 DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         double score = 0.0;
         for (var entry : modifiers.modifiers()) {
-            if (entry.slot() != EquipmentSlot.CHEST) {
+            if (entry.slot() != EquipmentSlotGroup.CHEST) {
                 continue;
             }
             if (entry.attribute() == Attributes.ARMOR || entry.attribute() == Attributes.ARMOR_TOUGHNESS) {
@@ -336,7 +337,7 @@ public final class ElytraSwap extends Module {
     }
 
     private static int durabilityLeft(ItemStack stack) {
-        if (!stack.isDamageable()) {
+        if (!stack.isDamageableItem()) {
             return Integer.MAX_VALUE;
         }
         return stack.getMaxDamage() - stack.getDamageValue();
