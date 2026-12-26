@@ -91,6 +91,7 @@ public final class Modules {
         out.add(new dev.sober.combat.MaceBomberModule());
         out.add(new dev.sober.modules.FastUse());
         out.add(new dev.sober.modules.PlayerESP());
+        out.add(new dev.sober.modules.SpawnerBeam());
         return out;
     }
 }
