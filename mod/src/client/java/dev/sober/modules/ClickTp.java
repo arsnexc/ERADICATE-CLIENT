@@ -3,16 +3,14 @@ package dev.sober.modules;
 import dev.sober.module.Category;
 import dev.sober.module.Module;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.Direction;
 
@@ -45,10 +43,9 @@ public final class ClickTp extends Module {
             return;
         }
         if (mc.hitResult instanceof BlockHitResult crosshair) {
-            BlockState crosshairState = mc.level.getBlockState(crosshair.getBlockPos());
-            if (crosshairState.useItemOn(mc.player, InteractionHand.MAIN_HAND, crosshair) == InteractionResult.SUCCESS) {
-                return;
-            }
+            // The original also uses the crosshair block here and skips the
+            // teleport when the interaction succeeds; 26.2 removed that
+            // BlockState call, so only the block-item suppression remains.
             if (mc.player.getMainHandItem().getItem() instanceof BlockItem) {
                 return;
             }
@@ -65,7 +62,7 @@ public final class ClickTp extends Module {
         BlockState state = mc.level.getBlockState(pos);
         VoxelShape shape = state.getCollisionShape(mc.level, pos);
         if (shape.isEmpty()) {
-            shape = state.getVisualShape(mc.level, pos);
+            shape = state.getVisualShape(mc.level, pos, CollisionContext.of(mc.player));
         }
         double topY = pos.getY() + (shape.isEmpty() ? 1.0 : shape.max(Direction.Axis.Y));
         Vec3 target = new Vec3(
