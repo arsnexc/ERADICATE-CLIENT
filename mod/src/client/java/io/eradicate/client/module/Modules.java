@@ -65,6 +65,8 @@ public final class Modules {
         out.add(new dev.sober.modules.Jesus());
         out.add(new dev.sober.modules.KillAura());
         out.add(new dev.sober.modules.Boatfly());
+        out.add(new dev.sober.modules.EntityControl());
+        out.add(new dev.sober.modules.ElytraFly());
         return out;
     }
 }
