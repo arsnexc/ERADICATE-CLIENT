@@ -180,8 +180,9 @@ final class NetheriteVisuals {
     private void drawSparks(Render3D r3d) {
         for (Spark spark : sparks) {
             float fade = 1.0f - spark.age / spark.life;
+            Color glow = color(withAlpha(spark.argb, fade));
             r3d.billboardGlow(spark.x, spark.y, spark.z, spark.size * 4.0f,
-                    color(withAlpha(spark.argb, fade)));
+                    glow, glow.scaleAlpha(0.0), 10);
         }
     }
 
@@ -295,9 +296,11 @@ final class NetheriteVisuals {
                             int near, int lifted, float pulse) {
         int missingColor = mix(lifted, 0xFFFFFFFF, 0.5f);
         finder.forEachMissing(eye, MISSING_RADIUS, MISSING_LIMIT, options.missingFrom(),
-                (x, y, z) -> r3d.billboardGlow(x + 0.5, y + 0.5, z + 0.5,
-                        (0.11 + 0.05 * pulse) * 4.0,
-                        color(withAlpha(missingColor, 0.5f + 0.45f * pulse))));
+                (x, y, z) -> {
+                    Color glow = color(withAlpha(missingColor, 0.5f + 0.45f * pulse));
+                    r3d.billboardGlow(x + 0.5, y + 0.5, z + 0.5,
+                            (0.11 + 0.05 * pulse) * 4.0, glow, glow.scaleAlpha(0.0), 10);
+                });
 
         int freshBase = mix(lifted, 0xFFFFFFFF, 0.6f);
         String style = options.probeStyle();
@@ -313,11 +316,13 @@ final class NetheriteVisuals {
                         r3d.boxSides(cx - half, cy - half, cz - half, cx + half, cy + half, cz + half,
                                 color(withAlpha(probeColor, 0.65f - 0.3f * fresh)));
                     } else {
+                        Color glow = color(withAlpha(probeColor, 0.95f - 0.5f * fresh));
                         r3d.billboardGlow(cx, cy, cz, (0.13 - 0.06 * fresh) * 4.0,
-                                color(withAlpha(probeColor, 0.95f - 0.5f * fresh)));
+                                glow, glow.scaleAlpha(0.0), 10);
                         if (PULSES.equals(style) && fresh < 1.0f) {
+                            Color halo = color(withAlpha(near, 0.55f * (1.0f - fresh)));
                             r3d.billboardGlow(cx, cy, cz, (0.15 + 0.55 * fresh) * 4.0,
-                                    color(withAlpha(near, 0.55f * (1.0f - fresh))));
+                                    halo, halo.scaleAlpha(0.0), 10);
                         }
                     }
                 });

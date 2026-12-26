@@ -33,7 +33,7 @@ public final class NetheriteChunkTracker {
 
     static final int MAXIMUM_CANDIDATES = 512;
     private static final int ANCIENT_STATE_ID =
-            Block.getIdFromBlockState(Blocks.ANCIENT_DEBRIS.defaultBlockState());
+            Block.BLOCK_STATE_REGISTRY.getId(Blocks.ANCIENT_DEBRIS.defaultBlockState());
     private static final ResourceKey<Level> DONUT_NETHER = ResourceKey.create(
             Registries.DIMENSION, Identifier.fromNamespaceAndPath("worlds", "smp_nether"));
     private static final Set<Candidate> CANDIDATES = new LinkedHashSet<>();
@@ -78,7 +78,7 @@ public final class NetheriteChunkTracker {
     }
 
     private static void onBlockUpdate(BlockPos pos, BlockState state) {
-        if (Block.getIdFromBlockState(state) != ANCIENT_STATE_ID) {
+        if (Block.BLOCK_STATE_REGISTRY.getId(state) != ANCIENT_STATE_ID) {
             return;
         }
         if (revealListener != null) {

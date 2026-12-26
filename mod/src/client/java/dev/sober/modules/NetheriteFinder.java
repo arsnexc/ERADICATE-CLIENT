@@ -79,7 +79,6 @@ public final class NetheriteFinder extends Module {
     }
 
     @Override
-    @Override
     public void onEnable() {
         clearPending();
         lastNotifyAt = 0L;
@@ -87,7 +86,6 @@ public final class NetheriteFinder extends Module {
         NetheriteChunkTracker.setRevealListener(this::onRevealed);
     }
 
-    @Override
     @Override
     public void onDisable() {
         NetheriteChunkTracker.setListener(null);

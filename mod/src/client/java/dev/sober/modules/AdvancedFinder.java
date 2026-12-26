@@ -274,7 +274,7 @@ final class AdvancedFinder {
             return;
         }
         lastReason = "";
-        if (client.screen != null || player.isSpectator() || client.gameMode == null) {
+        if (client.gui.screen() != null || player.isSpectator() || client.gameMode == null) {
             return;
         }
         Vec3 eye = player.getEyePosition();
@@ -443,13 +443,13 @@ final class AdvancedFinder {
         if (state.isAir()) {
             return false;
         }
-        if (!state.canOcclude()) {
+        if (!state.isSolid()) {
             return false;
         }
         if (state.is(Blocks.ANCIENT_DEBRIS)) {
             return false;
         }
-        return state.getLightDampening(level, pos) > 0;
+        return true;
     }
 
     private void hold(String reason) {
