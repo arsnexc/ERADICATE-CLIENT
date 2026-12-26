@@ -224,7 +224,7 @@ public final class FakePay extends Module {
                     flush(out, buffer, style);
                     if (formatting == ChatFormatting.RESET) {
                         style = Style.EMPTY;
-                    } else if (formatting.getColor() != null) {
+                    } else if (isColorCode(formatting)) {
                         style = Style.EMPTY.applyFormat(formatting);
                     } else {
                         style = style.applyFormat(formatting);
@@ -237,6 +237,14 @@ public final class FakePay extends Module {
         }
         flush(out, buffer, style);
         return out;
+    }
+
+    private static boolean isColorCode(ChatFormatting formatting) {
+        return switch (formatting) {
+            case BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY,
+                 DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE -> true;
+            default -> false;
+        };
     }
 
     private static void flush(MutableComponent out, StringBuilder buffer, Style style) {
