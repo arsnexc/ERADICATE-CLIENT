@@ -81,7 +81,11 @@ public final class Atmosphere extends Module {
             return;
         }
         if (rainMode()) {
-            level.setRainLevel(1.0f);
+            level.setRainLevel(dusk.cord.ClearView.weather(true, true) ? 1.0f : 0.0f);
+            if (!dusk.cord.ClearView.weather(true, true)) {
+                level.setThunderLevel(0.0f);
+                return;
+            }
             long now = System.currentTimeMillis();
             if (storm.get() && lightningAmt.get() > 0 && now >= nextThunder) {
                 level.setThunderLevel(lightningAmt.get() / 100.0f);

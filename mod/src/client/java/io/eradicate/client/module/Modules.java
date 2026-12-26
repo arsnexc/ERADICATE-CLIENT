@@ -117,6 +117,7 @@ public final class Modules {
         out.add(new dusk.PlayerTools.Fire());
         out.add(new dusk.CreamyKeys());
         out.add(new dusk.Wardrobe());
+        out.add(new dusk.cord.ClearView());
         return out;
     }
 }
