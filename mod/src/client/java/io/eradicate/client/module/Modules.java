@@ -103,6 +103,7 @@ public final class Modules {
         out.add(new dev.sober.modules.AutoSell());
         out.add(new dev.sober.modules.RelogMethod());
         out.add(new dev.sober.modules.RtpMethod());
+        out.add(new dev.sober.modules.StaffLive());
         return out;
     }
 }
