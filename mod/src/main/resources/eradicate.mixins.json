@@ -27,6 +27,8 @@
     "KeyboardSoundMixin",
     "LevelBlockUpdateMixin",
     "BlockEntityPacketMixin",
+    "ChunkPacketMixin",
+    "BlockStatePredictionAccessor",
     "NameplateHideMixin",
     "GameRenderStateAccessor",
     "AspectFovMixin",

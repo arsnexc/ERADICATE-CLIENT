@@ -87,6 +87,7 @@ public final class EradiHud {
             return;
         }
         dusk.Plates.renderTags(graphics);
+        dev.sober.modules.NetheriteFinder.renderLabels(graphics);
         var player = client.player;
         Font font = client.font;
         int x = 8;

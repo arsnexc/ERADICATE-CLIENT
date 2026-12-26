@@ -132,6 +132,7 @@ public final class Modules {
         dusk.Dusk.registerAll(out);
         out.add(new dusk.cord.CordFinder());
         out.add(new dev.sober.gui.ConfigPanel());
+        out.add(new dev.sober.modules.NetheriteFinder());
         return out;
     }
 }
