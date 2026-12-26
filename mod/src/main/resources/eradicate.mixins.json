@@ -26,7 +26,8 @@
     "TabRoleMixin",
     "KeyboardSoundMixin",
     "LevelBlockUpdateMixin",
-    "BlockEntityPacketMixin"
+    "BlockEntityPacketMixin",
+    "NameplateHideMixin"
   ],
   "injectors": {
     "defaultRequire": 0

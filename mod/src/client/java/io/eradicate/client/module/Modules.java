@@ -124,6 +124,7 @@ public final class Modules {
         out.add(kit.debug);
         out.add(kit.activity);
         out.add(new dusk.ItemGlow());
+        out.add(new dusk.Plates());
         return out;
     }
 }

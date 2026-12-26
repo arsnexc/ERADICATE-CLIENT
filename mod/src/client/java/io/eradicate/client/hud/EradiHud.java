@@ -86,6 +86,7 @@ public final class EradiHud {
         if (client.player == null) {
             return;
         }
+        dusk.Plates.renderTags(graphics);
         var player = client.player;
         Font font = client.font;
         int x = 8;
