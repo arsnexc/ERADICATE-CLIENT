@@ -68,6 +68,13 @@ public final class Modules {
         out.add(new dev.sober.modules.EntityControl());
         out.add(new dev.sober.modules.ElytraFly());
         out.add(new dev.sober.modules.ElytraSwap());
+        out.add(new dev.sober.combat.TotemOffhandModule());
+        out.add(new dev.sober.combat.StaticHitBoxesModule());
+        out.add(new dev.sober.combat.HitBoxModule());
+        out.add(new dev.sober.combat.NoHitDelayModule());
+        out.add(new dev.sober.combat.AutoInvTotemModule());
+        out.add(new dev.sober.combat.HoverTotemModule());
+        out.add(new dev.sober.combat.CrystalOptimizerModule());
         return out;
     }
 }
