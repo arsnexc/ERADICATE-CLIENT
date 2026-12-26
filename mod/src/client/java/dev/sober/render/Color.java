@@ -37,4 +37,22 @@ public record Color(int r, int g, int b, int a) {
     public static Color fromAwt(java.awt.Color color) {
         return new Color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
     }
+
+    public Color withAlpha(int alpha) {
+        return new Color(r, g, b, alpha);
+    }
+
+    /** Scales the alpha channel by {@code factor} (clamped to 0..255). */
+    public Color scaleAlpha(double factor) {
+        return new Color(r, g, b, (int) Math.round(a * factor));
+    }
+
+    /** Linear interpolation towards {@code other}; {@code t} of 0 keeps this colour. */
+    public Color lerp(Color other, double t) {
+        return new Color(
+                (int) Math.round(r + (other.r - r) * t),
+                (int) Math.round(g + (other.g - g) * t),
+                (int) Math.round(b + (other.b - b) * t),
+                (int) Math.round(a + (other.a - a) * t));
+    }
 }

@@ -131,4 +131,13 @@ public final class ModuleManager {
             module.tick();
         }
     }
+
+    /** Dispatches the world-space render hook to every active sober module. */
+    public static void renderAll(dev.sober.render.Render3D render3D) {
+        for (ClientModule module : MODULES) {
+            if (module instanceof dev.sober.module.Module sober && sober.isActive()) {
+                sober.onRender(render3D);
+            }
+        }
+    }
 }

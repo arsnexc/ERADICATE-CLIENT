@@ -89,6 +89,8 @@ public final class Modules {
         out.add(new dev.sober.combat.ShieldBreakerModule());
         out.add(new dev.sober.combat.ElytraSwapModule());
         out.add(new dev.sober.combat.MaceBomberModule());
+        out.add(new dev.sober.modules.FastUse());
+        out.add(new dev.sober.modules.PlayerESP());
         return out;
     }
 }
