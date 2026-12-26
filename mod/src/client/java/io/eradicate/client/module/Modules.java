@@ -125,6 +125,10 @@ public final class Modules {
         out.add(kit.activity);
         out.add(new dusk.ItemGlow());
         out.add(new dusk.Plates());
+        out.add(new dusk.optics.VisualTrio.Tiny());
+        out.add(new dusk.optics.VisualTrio.Fire());
+        out.add(new dusk.optics.VisualTrio.Aspect());
+        out.add(new dusk.optics.VisualTrio.Particles());
         return out;
     }
 }

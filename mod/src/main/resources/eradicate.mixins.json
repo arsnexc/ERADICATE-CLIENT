@@ -28,7 +28,11 @@
     "LevelBlockUpdateMixin",
     "BlockEntityPacketMixin",
     "NameplateHideMixin",
-    "GameRenderStateAccessor"
+    "GameRenderStateAccessor",
+    "AspectFovMixin",
+    "ParticleFilterMixin",
+    "FireHideMixin",
+    "TotemPopMixin"
   ],
   "injectors": {
     "defaultRequire": 0
