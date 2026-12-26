@@ -521,9 +521,6 @@ public final class FieldKit {
                 continue;
             }
             LevelChunkSection section = chunk.getSection(sectionIndex);
-            if (section.isEmpty()) {
-                continue;
-            }
             for (int i = 0; i < 4096; i++) {
                 int lx = i & 15;
                 int ly = i >> 8;
@@ -605,7 +602,14 @@ public final class FieldKit {
                 if (now - entry.getValue() > activity.window.get() * 1_000_000_000L) {
                     continue;
                 }
-                if (BlockPos.fromLong(entry.getKey()).distSqr(pos) > 64.0) {
+                long packed = entry.getKey();
+                int px = (int) (packed >> 38);
+                int pz = (int) ((packed << 26) >> 38);
+                int py = (int) ((packed << 52) >> 52);
+                double dx = px - pos.getX();
+                double dy = py - pos.getY();
+                double dz = pz - pos.getZ();
+                if (dx * dx + dy * dy + dz * dz > 64.0) {
                     continue;
                 }
                 if (++count >= activity.amount.get()) {
