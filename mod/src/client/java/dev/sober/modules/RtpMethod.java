@@ -249,7 +249,7 @@ public final class RtpMethod extends Module {
                     SoundEvents.EXPERIENCE_ORB_PICKUP, 1.2f, 0.7f));
         }
         if (copy.get()) {
-            mc.keyboard.setClipboard(p.getX() + " " + p.getY() + " " + p.getZ());
+            mc.keyboardHandler.setClipboard(p.getX() + " " + p.getY() + " " + p.getZ());
         }
         setEnabled(false);
     }
