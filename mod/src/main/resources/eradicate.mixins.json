@@ -32,7 +32,13 @@
     "AspectFovMixin",
     "ParticleFilterMixin",
     "FireHideMixin",
-    "TotemPopMixin"
+    "TotemPopMixin",
+    "ItemModelSwapMixin",
+    "GlintFoilMixin",
+    "GlintFoilSpecialMixin",
+    "GlintTypesMixin",
+    "SkinMixin",
+    "SkyCloudsMixin"
   ],
   "injectors": {
     "defaultRequire": 0

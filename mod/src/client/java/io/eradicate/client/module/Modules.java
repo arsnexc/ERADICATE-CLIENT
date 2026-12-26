@@ -129,6 +129,7 @@ public final class Modules {
         out.add(new dusk.optics.VisualTrio.Fire());
         out.add(new dusk.optics.VisualTrio.Aspect());
         out.add(new dusk.optics.VisualTrio.Particles());
+        dusk.Dusk.registerAll(out);
         return out;
     }
 }
