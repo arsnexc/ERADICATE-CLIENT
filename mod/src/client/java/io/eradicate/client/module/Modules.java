@@ -107,6 +107,7 @@ public final class Modules {
         out.add(new dev.sober.modules.FakePay());
         out.add(new dev.sober.modules.FakeStats());
         out.add(new dev.sober.modules.PanicPay());
+        out.add(new dev.sober.modules.AuctionSniper());
         return out;
     }
 }
