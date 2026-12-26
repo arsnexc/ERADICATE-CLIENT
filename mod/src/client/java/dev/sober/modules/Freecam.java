@@ -7,7 +7,7 @@ import dev.sober.setting.lite.NumberSetting;
 import dusk.Cameras;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.KeyInput;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -20,8 +20,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Freecam extends Module {
 
-    private static final KeyInput SNEAKING = new KeyInput(false, false, false, false, false, true, false);
-    private static final KeyInput EMPTY = new KeyInput(false, false, false, false, false, false, false);
+    private static final Input SNEAKING = new Input(false, false, false, false, false, true, false);
+    private static final Input EMPTY = new Input(false, false, false, false, false, false, false);
 
     private final NumberSetting speed;
     private final BooleanSetting scrollSpeed;
@@ -157,7 +157,7 @@ public final class Freecam extends Module {
     }
 
     /** Input forced on the player while the camera flies (sneak-only or empty). */
-    public KeyInput frozenInput() {
+    public Input frozenInput() {
         return sneak.get() ? SNEAKING : EMPTY;
     }
 
