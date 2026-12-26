@@ -84,7 +84,7 @@ public final class TotemOffhandModule extends SoberModule {
         }
         if (!swapped) {
             mc.getConnection().send(new ServerboundPlayerActionPacket(
-                    ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_MAINHAND, BlockPos.ZERO, Direction.UP));
+                    ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND, BlockPos.ZERO, Direction.UP));
             swapped = true;
             if (switchBack.get()) {
                 remainingTicks = switchDelay.getIntValue();
