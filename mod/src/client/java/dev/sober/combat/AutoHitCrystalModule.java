@@ -86,7 +86,7 @@ public final class AutoHitCrystalModule extends SoberModule {
         if (mc.gui.screen() != null || mc.player == null || mc.level == null || mc.gameMode == null) {
             return;
         }
-        if (!Combat.pressed(activateKey.get())) {
+        if (!Combat.pressed(keyCode(activateKey))) {
             reset();
             return;
         }
@@ -180,7 +180,7 @@ public final class AutoHitCrystalModule extends SoberModule {
         }
         var held = mc.player.getMainHandItem();
         if (held.is(Items.END_CRYSTAL) || held.is(Blocks.OBSIDIAN.asItem())) {
-            if (!Combat.pressed(activateKey.get())) {
+            if (!Combat.pressed(keyCode(activateKey))) {
                 action.cancel();
             }
         }
@@ -194,7 +194,7 @@ public final class AutoHitCrystalModule extends SoberModule {
         if (!mc.player.getMainHandItem().is(Items.END_CRYSTAL)) {
             return;
         }
-        if (!Combat.pressed(activateKey.get())) {
+        if (!Combat.pressed(keyCode(activateKey))) {
             action.cancel();
         }
     }

@@ -94,7 +94,7 @@ public final class AutoCrystalModule extends SoberModule {
         if (mc.player.isUsingItem()) {
             return;
         }
-        int code = activateKey.get();
+        int code = keyCode(activateKey);
         if (code != 1 && !Combat.pressed(code)) {
             resetCooldowns();
             return;

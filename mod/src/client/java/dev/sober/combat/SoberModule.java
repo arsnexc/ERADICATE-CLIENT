@@ -93,6 +93,22 @@ public abstract class SoberModule extends Module {
         return option(new BlockListSetting(name, "Allow normal mining for these blocks"));
     }
 
+    /**
+     * The setting's bound key as a code in the combat encoding: mouse
+     * buttons are 0-7 (1 = right mouse, the default), keyboard keys are
+     * GLFW key codes. Falls back to the setting's default code.
+     */
+    protected int keyCode(KeySetting setting) {
+        var mapping = setting.getKeyMapping();
+        if (mapping != null) {
+            var bound = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(mapping);
+            if (bound != null) {
+                return bound.getValue();
+            }
+        }
+        return setting.getDefaultKeyCode();
+    }
+
     protected StringSetting text(String name) {
         String description = name.equals("Skip players") ? "Comma-separated player names" : name;
         return option(new StringSetting(name, description, ""));
