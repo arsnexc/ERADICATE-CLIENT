@@ -109,6 +109,9 @@ public final class Modules {
         out.add(new dev.sober.modules.PanicPay());
         out.add(new dev.sober.modules.AuctionSniper());
         out.add(new dev.sober.modules.AutoShop());
+        out.add(new dusk.Fullbright());
+        out.add(new dusk.Wave());
+        out.add(new dusk.Atmosphere());
         return out;
     }
 }

@@ -19,7 +19,8 @@
     "PlayerTabListAccessor",
     "HudSidebarMixin",
     "PlayerTeamNameMixin",
-    "PlayerScoreEntryMixin"
+    "PlayerScoreEntryMixin",
+    "LightmapMixin"
   ],
   "injectors": {
     "defaultRequire": 0
