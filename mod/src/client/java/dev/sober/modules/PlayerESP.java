@@ -127,7 +127,7 @@ public final class PlayerESP extends Module {
             if (player == mc.player) {
                 continue;
             }
-            if (player.isInvisible() && !player.isGlowing() && !invisible.get()) {
+            if (player.isInvisible() && !invisible.get()) {
                 continue;
             }
             Vec3 lerped = new Vec3(

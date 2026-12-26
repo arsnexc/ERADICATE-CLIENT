@@ -9,8 +9,7 @@
     "JesusCollisionMixin",
     "JesusEntityMixin",
     "JesusFluidMixin",
-    "JesusPowderSnowMixin",
-    "LevelRenderMixin"
+    "JesusPowderSnowMixin"
   ],
   "injectors": {
     "defaultRequire": 0
