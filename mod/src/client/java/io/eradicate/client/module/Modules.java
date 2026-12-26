@@ -36,6 +36,14 @@ public final class Modules {
         out.add(widgets.cps);
         out.add(widgets.keyboard);
         out.add(widgets.creamy);
+        out.add(dusk.Dance.kick);
+        out.add(dusk.Dance.bounce);
+        out.add(dusk.Dance.wave);
+        out.add(dusk.Dance.slide);
+        for (dusk.Dance move : dusk.Choreo.moves) {
+            out.add(move);
+        }
+        out.add(new dusk.StreamHud.Songs());
         return out;
     }
 }

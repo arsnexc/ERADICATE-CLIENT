@@ -1,27 +1,30 @@
 {
-	"schemaVersion": 1,
-	"id": "eradicate",
-	"version": "${version}",
-	"name": "Eradicate Client",
-	"description": "Client-side Fabric mod for Minecraft 26.2 carrying the redesigned Eradicate ClickGUI: all 130 modules with their settings, keybinds and saved config, plus an in-game HUD.",
-	"authors": [
-		"arsnexc"
-	],
-	"contact": {
-		"sources": "https://github.com/arsnexc/ERADICATE-CLIENT"
-	},
-	"license": "MIT",
-	"icon": "assets/eradicate/icon.png",
-	"environment": "client",
-	"entrypoints": {
-		"client": [
-			"io.eradicate.client.EradicateClient"
-		]
-	},
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "eradicate",
+  "version": "${version}",
+  "name": "Eradicate Client",
+  "description": "Client-side Fabric mod for Minecraft 26.2 carrying the redesigned Eradicate ClickGUI: all 130 modules with their settings, keybinds and saved config, plus an in-game HUD.",
+  "authors": [
+    "arsnexc"
+  ],
+  "contact": {
+    "sources": "https://github.com/arsnexc/ERADICATE-CLIENT"
+  },
+  "license": "MIT",
+  "icon": "assets/eradicate/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.eradicate.client.EradicateClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "eradicate.mixins.json"
+  ]
 }

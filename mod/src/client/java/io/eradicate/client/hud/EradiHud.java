@@ -78,6 +78,7 @@ public final class EradiHud {
             speed = 0;
         }
         ClientWidgets.tick();
+        dusk.Choreo.tick();
     }
 
     public static void render(GuiGraphicsExtractor graphics) {
