@@ -14,7 +14,7 @@ import dev.sober.setting.lite.StringSetting;
 import dev.sober.util.DonutUtils;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
@@ -144,8 +144,8 @@ public final class AuctionSniper extends Module {
             }
             return;
         }
-        StringBuilder command = new StringBuilder(item.getItem().getDescription().getString());
-        for (ResourceLocation id : enchantmentIds(enchantments.get())) {
+        StringBuilder command = new StringBuilder(new ItemStack(item.getItem()).getHoverName().getString());
+        for (Identifier id : enchantmentIds(enchantments.get())) {
             command.append(' ').append(id.getPath().replace('_', ' '));
         }
         DonutUtils.command("ah " + command);
@@ -319,12 +319,12 @@ public final class AuctionSniper extends Module {
     }
 
     private boolean matches(ItemStack stack) {
-        for (ResourceLocation id : enchantmentIds(enchantments.get())) {
+        for (Identifier id : enchantmentIds(enchantments.get())) {
             if (!hasEnchantment(stack, id)) {
                 return false;
             }
         }
-        for (ResourceLocation id : enchantmentIds(blacklist.get())) {
+        for (Identifier id : enchantmentIds(blacklist.get())) {
             if (hasEnchantment(stack, id)) {
                 return false;
             }
@@ -337,8 +337,8 @@ public final class AuctionSniper extends Module {
         return price / stack.getCount() <= max;
     }
 
-    private static List<ResourceLocation> enchantmentIds(String text) {
-        List<ResourceLocation> out = new ArrayList<>();
+    private static List<Identifier> enchantmentIds(String text) {
+        List<Identifier> out = new ArrayList<>();
         for (String part : text.split(",")) {
             String cleaned = part.trim().toLowerCase(Locale.ROOT).replace(' ', '_');
             if (cleaned.isEmpty()) {
@@ -347,7 +347,7 @@ public final class AuctionSniper extends Module {
             if (!cleaned.contains(":")) {
                 cleaned = "minecraft:" + cleaned;
             }
-            ResourceLocation id = ResourceLocation.tryParse(cleaned);
+            Identifier id = Identifier.tryParse(cleaned);
             if (id != null) {
                 out.add(id);
             }
@@ -355,12 +355,12 @@ public final class AuctionSniper extends Module {
         return out;
     }
 
-    private static boolean hasEnchantment(ItemStack stack, ResourceLocation id) {
+    private static boolean hasEnchantment(ItemStack stack, Identifier id) {
         return hasEnchantment(stack.get(net.minecraft.core.component.DataComponents.ENCHANTMENTS), id)
                 || hasEnchantment(stack.get(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS), id);
     }
 
-    private static boolean hasEnchantment(ItemEnchantments enchantments, ResourceLocation id) {
+    private static boolean hasEnchantment(ItemEnchantments enchantments, Identifier id) {
         if (enchantments == null) {
             return false;
         }
