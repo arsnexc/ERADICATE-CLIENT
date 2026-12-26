@@ -10,6 +10,11 @@
     "JesusEntityMixin",
     "JesusFluidMixin",
     "JesusPowderSnowMixin"
+    ,
+    "CameraMixin",
+    "EntityLookMixin",
+    "MouseMixin",
+    "KeyboardInputMixin"
   ],
   "injectors": {
     "defaultRequire": 0

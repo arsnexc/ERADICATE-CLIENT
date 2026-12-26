@@ -92,6 +92,8 @@ public final class Modules {
         out.add(new dev.sober.modules.FastUse());
         out.add(new dev.sober.modules.PlayerESP());
         out.add(new dev.sober.modules.SpawnerBeam());
+        out.add(dusk.Cameras.fly());
+        out.add(dusk.Cameras.look());
         return out;
     }
 }

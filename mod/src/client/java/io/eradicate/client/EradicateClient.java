@@ -29,6 +29,7 @@ public class EradicateClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             KeybindManager.onClientTick(client);
             ModuleManager.tickAll();
+            dusk.Cameras.tick(client);
             EradiHud.tick();
         });
 
