@@ -110,6 +110,11 @@ public final class ExactDensity {
         }
 
         @Override
+        public DensityFunction mapChildren(Visitor visitor) {
+            return visitor.apply(new Interpolated(wrapped.mapChildren(visitor)));
+        }
+
+        @Override
         public double minValue() {
             return wrapped.minValue();
         }
@@ -159,6 +164,11 @@ public final class ExactDensity {
         @Override
         public DensityFunction mapAll(Visitor visitor) {
             return visitor.apply(new Flat(wrapped.mapAll(visitor)));
+        }
+
+        @Override
+        public DensityFunction mapChildren(Visitor visitor) {
+            return visitor.apply(new Flat(wrapped.mapChildren(visitor)));
         }
 
         @Override

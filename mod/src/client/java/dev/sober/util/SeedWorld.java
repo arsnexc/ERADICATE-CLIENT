@@ -119,7 +119,7 @@ public final class SeedWorld {
             Holder<WorldPreset> preset = access.lookupOrThrow(Registries.WORLD_PRESET)
                     .getOrThrow(WorldPresets.NORMAL);
             net.minecraft.world.level.dimension.LevelStem stem = preset.value().createWorldDimensions()
-                    .get(net.minecraft.world.level.dimension.LevelStem.OVERWORLD);
+                    .get(net.minecraft.world.level.dimension.LevelStem.OVERWORLD).orElseThrow();
             ChunkGenerator presetGenerator = stem.generator();
             NoiseGeneratorSettings settings = access.lookupOrThrow(Registries.NOISE_SETTINGS)
                     .getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
