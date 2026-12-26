@@ -83,8 +83,8 @@ public final class SpawnerBeam extends Module {
             return;
         }
         int range = scanRange();
-        int pcx = mc.player.chunkPosition().x;
-        int pcz = mc.player.chunkPosition().z;
+        int pcx = mc.player.chunkPosition().x();
+        int pcz = mc.player.chunkPosition().z();
         for (int cx = pcx - range; cx <= pcx + range; cx++) {
             for (int cz = pcz - range; cz <= pcz + range; cz++) {
                 LevelChunk chunk = chunkAt(cx, cz);
@@ -132,8 +132,8 @@ public final class SpawnerBeam extends Module {
         }
         if (queue.isEmpty() && ticks % 100 == 0) {
             int range = scanRange();
-            int pcx = mc.player.chunkPosition().x;
-            int pcz = mc.player.chunkPosition().z;
+            int pcx = mc.player.chunkPosition().x();
+            int pcz = mc.player.chunkPosition().z();
             for (int cx = pcx - range; cx <= pcx + range; cx++) {
                 for (int cz = pcz - range; cz <= pcz + range; cz++) {
                     if (mc.level.getChunkSource().hasChunk(cx, cz)) {
@@ -148,15 +148,15 @@ public final class SpawnerBeam extends Module {
             if (pos == null) {
                 break;
             }
-            LevelChunk chunk = chunkAt(pos.x, pos.z);
+            LevelChunk chunk = chunkAt(pos.x(), pos.z());
             if (chunk != null) {
                 scan(chunk, true);
             }
         }
         if (ticks % 40 == 0) {
             int range = scanRange();
-            int pcx = mc.player.chunkPosition().x;
-            int pcz = mc.player.chunkPosition().z;
+            int pcx = mc.player.chunkPosition().x();
+            int pcz = mc.player.chunkPosition().z();
             Iterator<BlockPos> it = spawners.keySet().iterator();
             while (it.hasNext()) {
                 BlockPos pos = it.next();
