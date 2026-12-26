@@ -133,6 +133,7 @@ public final class Modules {
         out.add(new dusk.cord.CordFinder());
         out.add(new dev.sober.gui.ConfigPanel());
         out.add(new dev.sober.modules.NetheriteFinder());
+        out.add(new dev.sober.modules.SusChunks());
         return out;
     }
 }

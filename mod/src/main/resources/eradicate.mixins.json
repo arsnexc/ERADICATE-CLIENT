@@ -29,6 +29,8 @@
     "BlockEntityPacketMixin",
     "ChunkPacketMixin",
     "BlockStatePredictionAccessor",
+    "PortedLightFeedMixin",
+    "ChunkGeneratorFeaturesAccessor",
     "NameplateHideMixin",
     "GameRenderStateAccessor",
     "AspectFovMixin",
