@@ -113,7 +113,7 @@ public final class AutoInvTotemModule extends SoberModule {
             return;
         }
         if (needsInventory() && autoOpen.get()) {
-            mc.setScreen(new AutomatedInventoryScreen(mc.player));
+            mc.gui.setScreen(new AutomatedInventoryScreen(mc.player));
         }
         if (!(mc.gui.screen() instanceof AbstractContainerScreen<?> screen)) {
             closeTicks = -1;

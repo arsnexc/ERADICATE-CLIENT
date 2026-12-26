@@ -4,7 +4,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.ContainerInput;
-import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.KeyEvent;
 
 /**
  * Headless inventory screen used by AutoInvTotem so its container clicks
@@ -22,7 +22,7 @@ public class AutomatedInventoryScreen extends InventoryScreen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event, boolean isRepeat) {
         return false;
     }
 }
