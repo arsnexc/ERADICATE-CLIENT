@@ -62,6 +62,9 @@ public final class Modules {
         out.add(new dev.sober.modules.AutoWalk());
         out.add(new dev.sober.modules.BoatNoclip());
         out.add(new dev.sober.modules.SpeedMine());
+        out.add(new dev.sober.modules.Jesus());
+        out.add(new dev.sober.modules.KillAura());
+        out.add(new dev.sober.modules.Boatfly());
         return out;
     }
 }

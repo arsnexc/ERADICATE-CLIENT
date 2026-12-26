@@ -5,7 +5,11 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "DancePoseMixin",
-    "SpeedMineAccessor"
+    "SpeedMineAccessor",
+    "JesusCollisionMixin",
+    "JesusEntityMixin",
+    "JesusFluidMixin",
+    "JesusPowderSnowMixin"
   ],
   "injectors": {
     "defaultRequire": 0
