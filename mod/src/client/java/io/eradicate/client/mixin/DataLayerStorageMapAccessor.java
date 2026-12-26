@@ -1,0 +1,15 @@
+package io.eradicate.client.mixin;
+
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.minecraft.world.level.chunk.DataLayer;
+import net.minecraft.world.level.lighting.DataLayerStorageMap;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+/** Exposes the section-key -> DataLayer map (LightFinder). */
+@Mixin(DataLayerStorageMap.class)
+public interface DataLayerStorageMapAccessor {
+
+    @Accessor("map")
+    Long2ObjectOpenHashMap<DataLayer> eradicate$getMap();
+}

@@ -20,7 +20,9 @@
     "HudSidebarMixin",
     "PlayerTeamNameMixin",
     "PlayerScoreEntryMixin",
-    "LightmapMixin"
+    "LightmapMixin",
+    "LayerLightStorageAccessor",
+    "DataLayerStorageMapAccessor"
   ],
   "injectors": {
     "defaultRequire": 0

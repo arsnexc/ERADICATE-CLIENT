@@ -112,6 +112,7 @@ public final class Modules {
         out.add(new dusk.Fullbright());
         out.add(new dusk.Wave());
         out.add(new dusk.Atmosphere());
+        out.add(new dev.sober.modules.LightFinder());
         return out;
     }
 }
