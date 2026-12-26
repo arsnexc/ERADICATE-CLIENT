@@ -259,7 +259,7 @@ public final class StaffLive extends Module {
                             .withStyle(style -> style.withClickEvent(click).withHoverEvent(hover)
                                     .applyFormats(ChatFormatting.AQUA)))
                     .append(link);
-            mc.gui.hud.getChat().addMessage(message);
+            mc.player.displayClientMessage(message, false);
         });
     }
 
