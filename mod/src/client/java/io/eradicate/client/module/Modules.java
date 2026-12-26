@@ -102,6 +102,7 @@ public final class Modules {
         out.add(new dev.sober.modules.KeyHomesetter());
         out.add(new dev.sober.modules.AutoSell());
         out.add(new dev.sober.modules.RelogMethod());
+        out.add(new dev.sober.modules.RtpMethod());
         return out;
     }
 }
