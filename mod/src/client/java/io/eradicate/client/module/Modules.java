@@ -123,6 +123,7 @@ public final class Modules {
         out.add(kit.blocks);
         out.add(kit.debug);
         out.add(kit.activity);
+        out.add(new dusk.ItemGlow());
         return out;
     }
 }
