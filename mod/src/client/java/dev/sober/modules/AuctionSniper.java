@@ -430,7 +430,7 @@ public final class AuctionSniper extends Module {
                     mc.player.getInventory().getSelectedSlot(), ContainerInput.SWAP);
             return true;
         }
-        mc.player.getInventory().getSelectedSlot() = hotbar;
+        mc.player.getInventory().setSelectedSlot(hotbar);
         int count = mc.player.getInventory().getItem(hotbar).getCount();
         DonutUtils.command("sellitem " + (long) (price * count));
         resellQueued = false;
