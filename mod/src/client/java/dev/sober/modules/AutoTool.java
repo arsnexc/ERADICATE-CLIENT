@@ -69,7 +69,7 @@ public class AutoTool extends Module {
         }
 
         var inventory = mc.player.getInventory();
-        int selected = inventory.getSelected();
+        int selected = inventory.getSelectedSlot();
         int best = selected;
         double bestScore = score(inventory.getItem(selected), state);
         for (int i = 0; i < 9; i++) {
@@ -85,7 +85,7 @@ public class AutoTool extends Module {
         if (previousSlot == -1) {
             previousSlot = selected;
         }
-        inventory.setSelected(best);
+        inventory.setSelectedSlot(best);
     }
 
     private double score(ItemStack stack, BlockState state) {
@@ -120,7 +120,7 @@ public class AutoTool extends Module {
 
     private void restore() {
         if (previousSlot != -1 && switchBack.get() && mc.player != null) {
-            mc.player.getInventory().setSelected(previousSlot);
+            mc.player.getInventory().setSelectedSlot(previousSlot);
         }
         previousSlot = -1;
     }

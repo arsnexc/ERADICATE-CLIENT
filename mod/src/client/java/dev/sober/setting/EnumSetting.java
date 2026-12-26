@@ -73,7 +73,7 @@ public class EnumSetting<E extends Enum<E>> extends Setting.EnumSetting {
         }
     }
 
-    public EnumSetting<E> visible(BooleanSupplier visible) {
+    public dev.sober.setting.EnumSetting<E> visible(BooleanSupplier visible) {
         setVisible(visible);
         return this;
     }

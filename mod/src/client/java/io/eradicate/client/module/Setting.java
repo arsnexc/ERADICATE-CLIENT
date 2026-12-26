@@ -99,7 +99,7 @@ public abstract class Setting<T> {
         return Math.max(min, Math.min(max, snapped));
     }
 
-    public static final class BooleanSetting extends Setting<Boolean> {
+    public static class BooleanSetting extends Setting<Boolean> {
         public BooleanSetting(String label, String help, String section, boolean def) {
             super(label, help, section, def);
         }
@@ -115,7 +115,7 @@ public abstract class Setting<T> {
         }
     }
 
-    public static final class DoubleSetting extends Setting<Double> {
+    public static class DoubleSetting extends Setting<Double> {
         private final double min;
         private final double max;
         private final double step;
@@ -156,7 +156,7 @@ public abstract class Setting<T> {
         }
     }
 
-    public static final class RangeSetting extends Setting<double[]> {
+    public static class RangeSetting extends Setting<double[]> {
         private final double min;
         private final double max;
         private final double step;
@@ -232,7 +232,7 @@ public abstract class Setting<T> {
         }
     }
 
-    public static final class EnumSetting extends Setting<String> {
+    public static class EnumSetting extends Setting<String> {
         private final List<String> options;
 
         public EnumSetting(String label, String help, String section, String def, List<String> options) {
@@ -272,7 +272,7 @@ public abstract class Setting<T> {
         }
     }
 
-    public static final class ColorSetting extends Setting<String> {
+    public static class ColorSetting extends Setting<String> {
         private final double alpha;
 
         public ColorSetting(String label, String help, String section, String defHex, double alpha) {
@@ -331,7 +331,7 @@ public abstract class Setting<T> {
         }
     }
 
-    public static final class TextSetting extends Setting<String> {
+    public static class TextSetting extends Setting<String> {
         private final String placeholder;
         private final boolean item;
 
@@ -366,7 +366,7 @@ public abstract class Setting<T> {
      * vanilla persists in options.txt. The mapping is created and attached by
      * {@link ModuleManager#registerKeybinds()}.
      */
-    public static final class KeySetting extends Setting<String> {
+    public static class KeySetting extends Setting<String> {
         private KeyMapping keyMapping;
         private final int defaultKeyCode;
 
